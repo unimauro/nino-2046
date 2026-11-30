@@ -196,8 +196,14 @@ $$("#respuesta .conmutador button").forEach((b) => (b.onclick = () => {
   estado.reg = b.dataset.reg; $$("#respuesta .conmutador button").forEach((x) => x.classList.toggle("on", x === b)); tarjetasObservadas();
 }));
 $$("#conm-diag button").forEach((b) => (b.onclick = () => {
-  $("#diagrama").dataset.est = b.dataset.est; $$("#conm-diag button").forEach((x) => x.classList.toggle("on", x === b));
+  $("#diagrama").dataset.est = b.dataset.est; $$("#conm-diag button").forEach((x) => x.classList.toggle("on", x === b)); pieDiagrama();
 }));
+function pieDiagrama() {
+  $("#pie-diag").innerHTML = $("#diagrama").dataset.est === "nino"
+    ? "<b>El Niño:</b> los alisios se debilitan, el agua caliente vuelve al este y las lluvias se mudan con ella. Frente al Perú deja de aflorar agua fría: llueve en el desierto, bajan los huaicos y la anchoveta se aleja."
+    : "<b>Año normal:</b> los alisios apilan el agua caliente junto a Indonesia, donde llueve. Frente al Perú aflora agua fría y rica en nutrientes: mar con anchoveta y costa seca.";
+}
+pieDiagrama();
 
 // ---------- 3. sucesos por década ----------
 const decadas = lienzo("#c-dec", (ctx, w, h) => {
@@ -205,14 +211,14 @@ const decadas = lienzo("#c-dec", (ctx, w, h) => {
   const pilas = Array.from({ length: ND }, () => []);
   for (const e of obs.eventos34) pilas[Math.floor((e.pico_t - D0) / 10)]?.push({ n: NIVEL[e.cat], hueco: false });
   for (const e of destacada().ev) if (!e.abierto) pilas[Math.floor((e.pico_t - D0) / 10)]?.push({ n: NIVEL[e.cat], hueco: true });
-  const maxPila = Math.max(...pilas.map((p) => p.length)), paso = Math.min((base - mt - 8) / maxPila, cw * 1.05, 34);
+  const maxPila = Math.max(...pilas.map((p) => p.length)), paso = Math.min((base - mt - 22) / maxPila, 38);
   const rMax = Math.min(cw * 0.42, paso * 0.46);
   const xHoy = ml + ((HOY - D0) / 10) * cw;
   ctx.fillStyle = "#ffffff08"; ctx.fillRect(xHoy, mt, w - ml - xHoy, base - mt);
   for (let i = 0; i < ND; i++) {
     const x = ml + (i + 0.5) * cw, dec = D0 + i * 10;
     ctx.strokeStyle = BORDE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ml + i * cw, base); ctx.lineTo(ml + i * cw, base + 5); ctx.stroke();
-    if (cw > 36 || i % 2 === 1) texto(ctx, cw > 36 ? dec : "’" + String(dec).slice(2), x, h - 8, { alin: "center", color: dec >= 2030 ? "#fbbf24" : TENUE });
+    if (cw > 36 || dec % 50 === 0) texto(ctx, dec, x, h - 8, { alin: "center", color: dec >= 2030 ? "#fbbf24" : TENUE });
     pilas[i].forEach((p, j) => punto(ctx, x, base - paso * (j + 0.5) - 2, rMax * (0.5 + p.n * 0.166), p.n, p.hueco));
   }
   ctx.strokeStyle = "#ffffff55"; ctx.beginPath(); ctx.moveTo(ml, base); ctx.lineTo(w - ml, base); ctx.stroke();
