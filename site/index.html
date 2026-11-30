@@ -42,7 +42,7 @@
 </header>
 
 <nav class="indice" aria-label="Secciones">
-  <a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#decadas">Décadas</a><a href="#aumenta">¿Aumenta?</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
+  <a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#calor">Mapa del calor</a><a href="#decadas">Décadas</a><a href="#aumenta">¿Aumenta?</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
 </nav>
 
 <main>
@@ -87,6 +87,22 @@
   </div>
   <p class="nota">Esquema ilustrativo: las temperaturas son valores típicos redondeados y las proporciones están exageradas para que se vea el mecanismo.</p>
   <p class="nota">El índice <b>Niño 3.4</b> mide la temperatura del Pacífico central; el <b>Niño 1+2</b>, la del mar frente a Piura y Tumbes. No siempre suben juntos: en 2017 la costa se calentó sola (“Niño costero”) mientras el Pacífico central estaba neutro.</p>
+</section>
+
+<section id="calor">
+  <h2>El calor moviéndose, con datos reales</h2>
+  <p class="intro">Así se movió la masa de agua caliente por el Pacífico, mes a mes, en los grandes Niños. Rojo y púrpura: mar más caliente de lo normal; azul: más frío. Mira cómo el calor viaja de Asia hacia el Perú.</p>
+  <div class="chips" id="calor-ev" aria-label="Elegir evento"></div>
+  <div class="lienzo-caja alto-calor" id="calor-caja"><canvas id="c-calor" aria-label="Mapa animado de la anomalía de temperatura del mar en el Pacífico tropical"></canvas><p class="cargando" id="calor-estado"></p></div>
+  <div class="leyenda-grad" id="calor-ley"></div>
+  <div class="fila-ctrl">
+    <button class="btn" id="calor-play">▶ Reproducir</button>
+    <label class="desliz"><span id="calor-fecha">mes</span> <input type="range" id="calor-mes" min="0" max="17" step="1" value="0" aria-label="Mes"></label>
+    <span class="conmutador mini" id="calor-modo"><button data-modo="anom" class="on">Anomalía</button><button data-modo="abs">Temperatura</button></span>
+    <button class="btn sec" id="calor-video">● Grabar video</button>
+  </div>
+  <p class="pie-diag" id="calor-texto"></p>
+  <p class="nota">Datos: NOAA ERSST v5, rejilla de 2°, anomalía contra el promedio 1991-2020 (dominio público). Es una reconstrucción suavizada: muestra el patrón de gran escala, no el detalle de la costa. La rejilla y la escala horizontal se estiran en pantallas angostas.</p>
 </section>
 
 <section id="decadas">
@@ -208,5 +224,6 @@
 <script type="module" src="js/app.js?v=6"></script>
 <script type="module" src="js/oceano.js?v=6"></script>
 <script type="module" src="js/mapa.js?v=6"></script>
+<script type="module" src="js/calor.js?v=6"></script>
 </body>
 </html>
