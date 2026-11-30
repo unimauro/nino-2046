@@ -20,14 +20,33 @@ const ESC = {
   hist: { nombre: "Promedio 1950-2025", k: 1, nota: "El Pacífico se comporta como el promedio de 1950 a 2025. Es la calibración del modelo, pero queda por debajo de lo observado en las últimas décadas." },
   inter: { nombre: "Como las últimas décadas (+9 %)", k: mod.escala_ruido["1.5"], nota: "El Pacífico sigue tan variable como desde 1990: entre 5 % y 15 % más que el promedio 1950-2025, según la ventana que se mida. También es del orden de lo que promedian los modelos climáticos para este siglo." },
   altas: { nombre: "Si sigue subiendo (+17 %)", k: mod.escala_ruido["2.0"], nota: "Supuesto: la variabilidad sigue subiendo hasta 17 % sobre el promedio 1950-2025, algo más que los últimos 30 años con 2026 incluido. Es una cota alta, no la proyección central." },
+  tend: { nombre: "Si la tendencia sigue", k: null, nota: "" },
   estres: { nombre: "Prueba de estrés", k: 1.4, nota: "No es una proyección. Sube la energía del Pacífico más allá de lo que plantea la literatura para ver cuánto haría falta para tener un Niño fuerte cada pocos años." },
 };
 const estado = { esc: "inter", destacado: 0, reg: "34", rec: 5 };
 
+// ---------- escenario "si la tendencia sigue" ----------
+// La variabilidad (desviación estándar en ventanas de 30 años) se ajusta con una recta desde 1945
+// y se prolonga hasta 2100. Se traduce a un multiplicador k(t) con la relación del propio modelo
+// entre k y la desviación estándar (k = 1, 1.13, 1.26, 1.40 → +0 %, +9 %, +17 %, +25 %).
+const TEND = (() => {
+  const pts = obs.sd30.filter(([a]) => a >= 1945), n = pts.length;
+  const mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+  const pend = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
+  const sd0 = mod.modelo_100k_anios.sd, sdEn = (a) => my + pend * (a - mx);
+  const kEn = (a) => Math.max(0.5, 1 + (sdEn(a) / sd0 - 1) / 0.65);
+  const f = (m) => kEn(T0F + m / 12);
+  f.id = "tend"; f.kEn = kEn; f.sdEn = sdEn; f.pend = pend; f.sd0 = sd0;
+  return f;
+})();
+ESC.tend.k = TEND;
+ESC.tend.nota = `Supuesto, no proyección: la variabilidad sigue creciendo al ritmo observado desde 1945 (+${(TEND.pend * 1000).toFixed(1)} milésimas de °C por año). En 2030 sería ${Math.round((TEND.sdEn(2030) / TEND.sd0 - 1) * 100)} % mayor que el promedio 1950-2025; en 2060, ${Math.round((TEND.sdEn(2060) / TEND.sd0 - 1) * 100)} %; en 2100, ${Math.round((TEND.sdEn(2100) / TEND.sd0 - 1) * 100)} %. Ninguna proyección publicada respalda prolongar esta recta: es lo que pasaría si nada la frena.`;
+const idK = (k) => (typeof k === "function" ? k.id : k.toFixed(3));
+
 // ---------- simulación (con caché por nivel de energía) ----------
 const cacheF = new Map(), cacheL = new Map();
 function futuros(k) {
-  const id = k.toFixed(3);
+  const id = idK(k);
   if (cacheF.has(id)) return cacheF.get(id);
   const rng = crearRng(20261130), ini = mod.estados_iniciales, corridas = [];
   for (let i = 0; i < N; i++) {
@@ -39,8 +58,13 @@ function futuros(k) {
   return corridas;
 }
 function esperasLargas(k) {
-  const id = k.toFixed(3);
+  const id = idK(k);
   if (cacheL.has(id)) return cacheL.get(id);
+  if (typeof k === "function") { // escenario que cambia: esperas dentro de los 400 futuros 2027-2100
+    const g = [];
+    for (const { ev } of futuros(k)) { let ant = null; for (const e of ev) if (e.pico >= 1.5 && !e.abierto) { if (ant !== null) g.push(e.pico_t - ant); ant = e.pico_t; } }
+    cacheL.set(id, g); return g;
+  }
   const A = 40000, x = media3(simular(P, k, A * 12, 0, 0, 0, crearRng(77)));
   const g = []; let ant = null;
   for (const e of eventos(x, 0)) if (e.pico >= 1.5) { if (ant !== null) g.push(e.pico_t - ant); ant = e.pico_t; }
@@ -49,7 +73,8 @@ function esperasLargas(k) {
 }
 const cache3 = new Map();
 function cada3(k) { // cada cuántos años el modelo produce un pico trimestral de +3 °C o más
-  const id = k.toFixed(3);
+  const id = idK(k);
+  if (typeof k === "function" && !cache3.has(id)) { const n = futuros(k).reduce((s, f) => s + f.ev.filter((e) => !e.abierto && e.pico >= 3).length, 0); cache3.set(id, (N * ANIOS_F) / Math.max(1, n)); }
   if (!cache3.has(id)) { const A = 60000, x = media3(simular(P, k, A * 12, 0, 0, 0, crearRng(31))); cache3.set(id, A / Math.max(1, eventos(x, 0).filter((e) => e.pico >= 3).length)); }
   return cache3.get(id);
 }
@@ -366,11 +391,19 @@ function tarjetasFuturo() {
     t("Niños fuertes de aquí a 2046", `${s.med46} <small>(${s.p10} a ${s.p90})</small>`, "mediana y rango de 8 de cada 10 futuros", 1) +
     t("Tan fuerte como 2026 (+3 °C)", `${Math.round(cada3(kActual()))} <small>años</small>`, `uno cada tantos años · otro muy fuerte antes de 2046: <b>${pct(s.pMF46)}</b>`, 0);
   $("#nota-esc").textContent = ESC[estado.esc].nota;
+  // ¿por qué los Niños futuros no superan al de 2026? Picos por periodo, mediana de los 400 futuros
+  const periodos = [[2027, 2050], [2051, 2075], [2076, 2101]], c = futuros(kActual()), rec = obs.eventos34.find((e) => e.en_curso)?.pico ?? 3;
+  const filas = periodos.map(([a, b]) => {
+    const maxes = c.map((f) => Math.max(0, ...f.ev.filter((e) => !e.abierto && e.pico_t >= a && e.pico_t < b).map((e) => e.pico))).sort((x, y) => x - y);
+    const supera = maxes.filter((v) => v > rec).length / N;
+    return `<tr><td>${a}-${Math.min(b, 2100)}</td><td>+${maxes[N >> 1].toFixed(1)} °C</td><td>${pct(supera)}</td></tr>`;
+  }).join("");
+  $("#t-picos").innerHTML = `<caption>El Niño más fuerte de cada periodo (mediana de los 400 futuros) y probabilidad de superar a 2026 (+${rec.toFixed(1)} °C)</caption><tr><th>Periodo</th><th>Pico más alto</th><th>Supera a 2026</th></tr>${filas}`;
 }
 
 // ---------- 6. recuperación ----------
 const recup = lienzo("#c-rec", (ctx, w, h) => {
-  const ids = ["menos", "hist", "inter", "altas", ...(estado.esc === "estres" ? ["estres"] : [])];
+  const ids = ["menos", "hist", "inter", "altas", "tend", ...(estado.esc === "estres" ? ["estres"] : [])];
   const ml = w < 520 ? 150 : 190, mr = 46, mt = 30, fila = (h - mt - 8) / ids.length, X = (p) => ml + p * (w - ml - mr);
   texto(ctx, "Probabilidad de un golpe sobre golpe", ml, 14, { color: TINTA, peso: 600 });
   ids.forEach((id, i) => {

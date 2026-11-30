@@ -122,6 +122,8 @@ section { scroll-margin-top: 54px; }
 .tres p { margin: 6px 0 0; color: var(--tenue); font-size: 0.93rem; }
 
 .alto-calor { height: clamp(210px, 40vw, 470px); }
+.alto-serie { height: 96px; margin-top: 8px; }
+#c-calor-serie { cursor: pointer; touch-action: pan-y; }
 .cargando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--tenue); font-size: 0.9rem; pointer-events: none; }
 .leyenda-grad { margin: 10px 0 4px; max-width: 520px; }
 .leyenda-grad .barra { height: 12px; border-radius: 6px; }

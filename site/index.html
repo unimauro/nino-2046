@@ -8,7 +8,7 @@
 <meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
 <meta property="og:description" content="156 años de datos y 400 futuros simulados: la frecuencia de El Niño hoy y hacia 2046.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/estilo.css?v=8">
+<link rel="stylesheet" href="css/estilo.css?v=10">
 </head>
 <body>
 
@@ -94,6 +94,7 @@
   <p class="intro">Así se movió la masa de agua caliente por el Pacífico, mes a mes, en los grandes Niños. Naranja, rojo y rosa: mar más caliente de lo normal (cuanto más brillante, más caliente); azul: más frío; oscuro: normal. Mira cómo el calor viaja de Asia hacia el Perú.</p>
   <div class="chips" id="calor-ev" aria-label="Elegir evento"></div>
   <div class="lienzo-caja alto-calor" id="calor-caja"><canvas id="c-calor" aria-label="Mapa animado de la anomalía de temperatura del mar en el Pacífico tropical"></canvas><p class="cargando" id="calor-estado"></p></div>
+  <div class="lienzo-caja alto-serie"><canvas id="c-calor-serie" aria-label="Temperatura del Pacífico central y de la costa del Perú a lo largo del evento; toca para ir a un mes"></canvas></div>
   <div class="leyenda-grad" id="calor-ley"></div>
   <div class="fila-ctrl">
     <button class="btn" id="calor-play">▶ Reproducir</button>
@@ -143,6 +144,8 @@
   <p class="nota" id="nota-esc"></p>
   <div class="lienzo-caja alto-l"><canvas id="c-lluvia" aria-label="Sesenta futuros simulados con sus episodios de El Niño entre 2027 y 2100"></canvas></div>
   <div class="tarjetas" id="stats"></div>
+  <div class="tabla-caja"><table id="t-picos"></table></div>
+  <p class="nota"><b>¿Por qué los Niños futuros no superan al de 2026?</b> Porque 2026 es un récord, y un récord es por definición raro: si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes sean parecidos a los de 1982, 1997 o 2015, no más fuertes. Para que cada Niño sea más fuerte que el anterior hace falta que el Pacífico siga volviéndose más variable con los años. Eso es lo que muestra el escenario <b>“Si la tendencia sigue”</b>: compara la tabla con el resto.</p>
 </section>
 
 <section id="recuperar">
@@ -221,9 +224,9 @@
   <p>Carlos Cárdenas Fernández · <a href="https://unimauro.github.io">unimauro.github.io</a> · Elaborado con apoyo de IA. Datos al <span id="f-fecha"></span>.</p>
 </footer>
 
-<script type="module" src="js/app.js?v=8"></script>
-<script type="module" src="js/oceano.js?v=8"></script>
-<script type="module" src="js/mapa.js?v=8"></script>
-<script type="module" src="js/calor.js?v=8"></script>
+<script type="module" src="js/app.js?v=10"></script>
+<script type="module" src="js/oceano.js?v=10"></script>
+<script type="module" src="js/mapa.js?v=10"></script>
+<script type="module" src="js/calor.js?v=10"></script>
 </body>
 </html>

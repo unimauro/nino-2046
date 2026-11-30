@@ -29,12 +29,14 @@ export function crearRng(semilla) {
   return { u, normal };
 }
 
-// p: {a,c,w,r,d,s,b}; k: multiplicador del forzamiento (1 = clima histórico)
+// p: {a,c,w,r,d,s,b}; k: multiplicador del forzamiento (1 = clima histórico).
+// k puede ser un número o una función del mes simulado (escenarios que cambian con el tiempo).
 export function simular(p, k, meses, mes0, T0, h0, rng, sub = 4) {
   const out = new Float32Array(meses);
-  const dt = 1 / sub, raiz = Math.sqrt(dt), s = p.s * k;
+  const dt = 1 / sub, raiz = Math.sqrt(dt), kf = typeof k === "function" ? k : () => k;
   let T = T0, h = h0;
   for (let m = 0; m < meses; m++) {
+    const s = p.s * kf(m);
     const mes = (mes0 + m) % 12;
     const g = p.a + p.c * Math.cos((2 * Math.PI * (mes - 11)) / 12);
     for (let i = 0; i < sub; i++) {
