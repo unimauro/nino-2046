@@ -8,7 +8,7 @@
 <meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
 <meta property="og:description" content="156 años de datos y 400 futuros simulados: la frecuencia de El Niño hoy y hacia 2046.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/estilo.css?v=10">
+<link rel="stylesheet" href="css/estilo.css?v=11">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
 </header>
 
 <nav class="indice" aria-label="Secciones">
-  <a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#calor">Mapa del calor</a><a href="#decadas">Décadas</a><a href="#aumenta">¿Aumenta?</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
+  <a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#calor">Mapa del calor</a><a href="#decadas">Décadas</a><a href="#aumenta">¿Aumenta?</a><a href="#ysi">¿Y si…?</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
 </nav>
 
 <main>
@@ -131,6 +131,25 @@
   <p class="intro">Sí en los datos; la causa todavía no se puede probar con ellos. La línea roja mide qué tan fuertes son las oscilaciones del Pacífico central en ventanas de 30 años.</p>
   <div class="lienzo-caja alto-s"><canvas id="c-sd" aria-label="Variabilidad del Niño 3.4 en ventanas de 30 años desde 1885"></canvas></div>
   <p class="nota" id="nota-sd"></p>
+</section>
+
+<section id="ysi">
+  <h2>¿Y si llega a +8 o +10 °C?</h2>
+  <p class="intro">Lo que hace daño no es la anomalía sino la temperatura real del mar, y esa depende del mes. Elige una zona, un mes y una anomalía: la página te dice a qué temperatura real equivale y si alguna vez se midió algo así.</p>
+  <div class="chips" id="ysi-rap" aria-label="Casos rápidos">
+    <button data-caso="n12,9,5.3">Costa hoy (oct, +5.3)</button>
+    <button data-caso="n12,2,5.3">Si +5.3 llega a marzo</button>
+    <button data-caso="n12,2,8">Costa +8 en marzo</button>
+    <button data-caso="n34,10,8">Pacífico central +8</button>
+    <button data-caso="n34,10,10">Pacífico central +10</button>
+  </div>
+  <div class="conmutador" id="ysi-reg"><button data-reg="n12">Costa del Perú</button><button data-reg="n34">Pacífico central</button></div>
+  <div class="chips" id="ysi-mes" aria-label="Mes"></div>
+  <div class="estres"><label for="ysi-a">Anomalía: <b id="ysi-v">+5.3 °C</b></label><input type="range" id="ysi-a" min="0" max="10" step="0.1" value="5.3"></div>
+  <div class="lienzo-caja alto-ysi"><canvas id="c-ysi" aria-label="Temperatura real del mar implicada frente al récord medido"></canvas></div>
+  <div id="ysi-ver" aria-live="polite"></div>
+  <div class="tabla-caja" id="ysi-mod"></div>
+  <p class="nota">Temperaturas normales por mes y récords: NOAA CPC (OISST, 1982-2026), promedios de cada zona. Los umbrales de ~26 °C (costa) y ~28 °C (Pacífico central) son aproximados y referenciales. Ningún escenario publicado proyecta anomalías de +8 o +10 °C en el Pacífico central: en el modelo de esta página hace falta triplicar la energía del Pacífico para acercarse a +8.</p>
 </section>
 
 <section id="futuros">
@@ -228,5 +247,6 @@
 <script type="module" src="js/oceano.js?v=10"></script>
 <script type="module" src="js/mapa.js?v=10"></script>
 <script type="module" src="js/calor.js?v=11"></script>
+<script type="module" src="js/ysi.js?v=11"></script>
 </body>
 </html>

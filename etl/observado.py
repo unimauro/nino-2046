@@ -152,6 +152,20 @@ def main():
         "eventos34": ev34,
         "eventos12": ev12,
     }
+    # temperatura real (no anomalía): climatología mensual 1991-2020 y récords, desde NOAA CPC (OISST)
+    filas = [[float(x) for x in ln.split()] for ln in (RAW / "sstoi.indices").read_text().splitlines()[1:]]
+    arr = np.array(filas)
+    clima = {}
+    for nombre, ia, ib in (("n12", 2, 3), ("n34", 8, 9)):
+        clim = [round(float(np.mean(arr[arr[:, 1] == m, ia] - arr[arr[:, 1] == m, ib])), 2) for m in range(1, 13)]
+        k = int(np.argmax(arr[:, ia])); ka = int(np.argmax(arr[:, ib]))
+        hist = {f"{int(y)}-{int(m):02d}": [round(float(v), 2), round(float(w), 2)] for y, m, v, w in arr[:, [0, 1, ia, ib]]
+                if (int(y), int(m)) in {(1983, 3), (1983, 5), (1998, 3), (2017, 3), (2023, 3), (1997, 12), (2015, 12), (2026, 10)}}
+        clima[nombre] = {"clim": clim, "record_abs": [round(float(arr[k, ia]), 2), f"{int(arr[k, 0])}-{int(arr[k, 1]):02d}"],
+                         "record_anom": [round(float(arr[ka, ib]), 2), f"{int(arr[ka, 0])}-{int(arr[ka, 1]):02d}"], "hitos": hist}
+    clima["fuente"] = "NOAA CPC, sstoi.indices (OISST v2.1), 1982-hoy; climatología = temperatura - anomalía, por mes"
+    datos["clima"] = clima
+
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "observado.json").write_text(json.dumps(datos, separators=(",", ":")))
 
