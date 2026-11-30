@@ -1,0 +1,330 @@
+import { crearRng, simular, media3, eventos, mediana, NOMBRE, NIVEL } from "./modelo.js";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const COLOR = ["#fde68a", "#fb923c", "#ef4444", "#f0abfc"];
+const TENUE = "#93a7b8", TINTA = "#e8eef4", BORDE = "#1c3549", FRIO = "#38bdf8";
+const FUENTE = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+const f1 = (v) => v.toLocaleString("es-PE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pct = (v) => Math.round(v * 100) + " %";
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const [obs, mod] = await Promise.all(["data/observado.json", "data/modelo.json"].map((u) => fetch(u).then((r) => r.json())));
+const P = mod.parametros;
+const T0F = mod.inicio_futuro.anio + mod.inicio_futuro.mes / 12; // primer mes simulado
+const FIN = 2101, MESES = Math.round((FIN - T0F) * 12), N = 400, HOY = T0F;
+const ANIOS_F = FIN - 2027;
+
+const ESC = {
+  hist: { nombre: "Clima histórico", k: 1, nota: "El Pacífico se sigue comportando como entre 1950 y 2025. Es la línea de base: lo que ya es normal." },
+  inter: { nombre: "Intermedio ×1.5", k: mod.escala_ruido["1.5"], nota: "Supuesto: los Niños muy fuertes se vuelven 1.5 veces más frecuentes. Un punto medio entre no cambiar y el escenario de emisiones altas." },
+  altas: { nombre: "Emisiones altas ×2", k: mod.escala_ruido["2.0"], nota: "Supuesto: los Niños muy fuertes se duplican, como proyectan Cai et al. (2014) para los eventos extremos si las emisiones siguen altas." },
+  estres: { nombre: "Prueba de estrés", k: 1.4, nota: "No es una proyección. Sube la energía del Pacífico más allá de lo que plantea la literatura para ver cuánto haría falta para tener un Niño fuerte cada pocos años." },
+};
+const estado = { esc: "hist", destacado: 0, reg: "34", rec: 5 };
+
+// ---------- simulación (con caché por nivel de energía) ----------
+const cacheF = new Map(), cacheL = new Map();
+function futuros(k) {
+  const id = k.toFixed(3);
+  if (cacheF.has(id)) return cacheF.get(id);
+  const rng = crearRng(20261130), ini = mod.estados_iniciales, corridas = [];
+  for (let i = 0; i < N; i++) {
+    const [T0, h0] = ini[i % ini.length];
+    const x = media3(simular(P, k, MESES, mod.inicio_futuro.mes, T0, h0, rng));
+    corridas.push({ x, ev: eventos(x, T0F) });
+  }
+  cacheF.set(id, corridas);
+  return corridas;
+}
+function esperasLargas(k) {
+  const id = k.toFixed(3);
+  if (cacheL.has(id)) return cacheL.get(id);
+  const A = 40000, x = media3(simular(P, k, A * 12, 0, 0, 0, crearRng(77)));
+  const g = []; let ant = null;
+  for (const e of eventos(x, 0)) if (e.pico >= 1.5) { if (ant !== null) g.push(e.pico_t - ant); ant = e.pico_t; }
+  cacheL.set(id, g);
+  return g;
+}
+function resumen(k) {
+  const c = futuros(k);
+  let nF = 0, nMF = 0, conMF46 = 0; const hasta46 = [];
+  for (const { ev } of c) {
+    const nuevos = ev.filter((e) => !e.abierto);
+    nF += nuevos.filter((e) => e.pico >= 1.5).length;
+    nMF += nuevos.filter((e) => e.pico >= 2).length;
+    hasta46.push(nuevos.filter((e) => e.pico >= 1.5 && e.pico_t < 2047).length);
+    if (nuevos.some((e) => e.pico >= 2 && e.pico_t < 2047)) conMF46++;
+  }
+  hasta46.sort((a, b) => a - b);
+  return { cadaF: (N * ANIOS_F) / nF, cadaMF: (N * ANIOS_F) / nMF, pMF46: conMF46 / N,
+    med46: hasta46[N >> 1], p10: hasta46[Math.floor(N * 0.1)], p90: hasta46[Math.floor(N * 0.9)] };
+}
+function recuperacion(k, R) {
+  const c = futuros(k);
+  let g50 = 0, g100 = 0, enRec = 0;
+  for (const { ev } of c) {
+    const t = ev.filter((e) => e.pico >= 1.5).map((e) => e.pico_t);
+    let a50 = false, a100 = false, cubierto = 0, finPrev = 2027;
+    for (let i = 0; i < t.length; i++) {
+      if (i > 0 && t[i] - t[i - 1] < R) { a100 = true; if (t[i] < 2051) a50 = true; }
+      const ini = Math.max(t[i], finPrev), fin = Math.min(t[i] + R, FIN);
+      if (fin > ini) { cubierto += fin - ini; finPrev = fin; }
+    }
+    g50 += a50; g100 += a100; enRec += cubierto / ANIOS_F;
+  }
+  return { p50: g50 / N, p100: g100 / N, enRec: enRec / N };
+}
+const kActual = () => ESC[estado.esc].k;
+const destacada = () => futuros(kActual())[estado.destacado % N];
+
+// ---------- utilidades de lienzo ----------
+const lienzos = [];
+function lienzo(id, dibujar) {
+  const c = $(id), ctx = c.getContext("2d");
+  const o = { c, ctx, w: 0, h: 0, pintar() { if (o.w) { ctx.setTransform(o.dpr, 0, 0, o.dpr, 0, 0); ctx.clearRect(0, 0, o.w, o.h); dibujar(ctx, o.w, o.h); } } };
+  new ResizeObserver(() => {
+    const r = c.parentElement.getBoundingClientRect();
+    o.dpr = Math.min(devicePixelRatio || 1, 2.5); o.w = r.width; o.h = r.height;
+    c.width = Math.round(r.width * o.dpr); c.height = Math.round(r.height * o.dpr);
+    o.pintar();
+  }).observe(c.parentElement);
+  lienzos.push(o);
+  return o;
+}
+function texto(ctx, s, x, y, { color = TENUE, tam = 11, alin = "left", peso = 400 } = {}) {
+  ctx.font = `${peso} ${tam}px ${FUENTE}`; ctx.fillStyle = color; ctx.textAlign = alin; ctx.fillText(s, x, y);
+}
+function punto(ctx, x, y, r, nivel, hueco = false) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+  if (hueco) { ctx.lineWidth = 1.6; ctx.strokeStyle = COLOR[nivel]; ctx.stroke(); }
+  else { ctx.fillStyle = COLOR[nivel]; ctx.fill(); }
+  if (nivel === 3) { ctx.beginPath(); ctx.arc(x, y, r + 2.5, 0, 7); ctx.lineWidth = 1; ctx.strokeStyle = COLOR[3] + "88"; ctx.stroke(); }
+}
+
+// ---------- 1. héroe: el pulso 1870 → 2100 ----------
+const serieObs = obs.n34.map((v) => (v === null ? 0 : v));
+let avance = quieto ? 1 : 0;
+const heroe = lienzo("#c-hero", (ctx, w, h) => {
+  const ml = 4, mr = 4, mt = 22, mb = 24, A0 = obs.inicio, A1 = FIN;
+  const X = (t) => ml + ((t - A0) / (A1 - A0)) * (w - ml - mr);
+  const Y = (v) => mt + ((3.2 - v) / 5.8) * (h - mt - mb);
+  const y0 = Y(0), xHoy = X(HOY), xLim = X(A0 + avance * (A1 - A0));
+  ctx.lineWidth = 1; ctx.strokeStyle = BORDE;
+  for (let a = 1880; a < A1; a += 20) { ctx.beginPath(); ctx.moveTo(X(a), mt); ctx.lineTo(X(a), h - mb); ctx.stroke(); if (w > 560 || a % 40 === 0) texto(ctx, a, X(a), h - 8, { alin: "center" }); }
+  ctx.setLineDash([3, 5]); ctx.strokeStyle = "#ef444477"; ctx.beginPath(); ctx.moveTo(ml, Y(1.5)); ctx.lineTo(w - mr, Y(1.5)); ctx.stroke(); ctx.setLineDash([]);
+  texto(ctx, "fuerte: +1.5 °C", ml + 6, Y(1.5) - 5, { color: "#ef4444cc", tam: 10 });
+  ctx.strokeStyle = "#ffffff33"; ctx.beginPath(); ctx.moveTo(ml, y0); ctx.lineTo(w - mr, y0); ctx.stroke();
+
+  const area = (pts, alfa) => {
+    for (const [color, y, alto] of [["#ef4444", mt - 20, y0 - mt + 20], [FRIO, y0, h - y0]]) {
+      ctx.save(); ctx.beginPath(); ctx.rect(ml, y, Math.max(0, xLim - ml), alto); ctx.clip();
+      ctx.beginPath(); ctx.moveTo(pts[0][0], y0); for (const [x, yy] of pts) ctx.lineTo(x, yy); ctx.lineTo(pts[pts.length - 1][0], y0); ctx.closePath();
+      ctx.globalAlpha = alfa; ctx.fillStyle = color; ctx.fill(); ctx.restore();
+    }
+  };
+  area(serieObs.map((v, i) => [X(A0 + i / 12), Y(v)]), 0.85);
+  const d = destacada();
+  area([[xHoy, Y(serieObs[serieObs.length - 1])], ...Array.from(d.x, (v, i) => [X(T0F + i / 12), Y(v)])], 0.45);
+
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, xLim, h); ctx.clip();
+  const ancho = w > 560;
+  for (const e of obs.eventos34) if (e.pico >= 1) {
+    const n = NIVEL[e.cat]; punto(ctx, X(e.pico_t), Y(e.pico) - 5, n + 2, n);
+    if (n === 3 || (n === 2 && ancho)) texto(ctx, Math.floor(e.pico_t + 0.3), X(e.pico_t), Y(e.pico) - 13, { color: TINTA, tam: 10, alin: "center" });
+  }
+  for (const e of d.ev) if (!e.abierto && e.pico >= 1) punto(ctx, X(e.pico_t), Y(e.pico) - 5, NIVEL[e.cat] + 2, NIVEL[e.cat], true);
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xHoy, mt - 6); ctx.lineTo(xHoy, h - mb); ctx.stroke();
+  texto(ctx, "hoy", xHoy - 5, mt + 2, { color: "#fff", alin: "right", peso: 600 });
+  texto(ctx, "simulado →", xHoy + 6, mt + 2, { color: TENUE });
+  ctx.setLineDash([2, 4]); ctx.strokeStyle = "#fbbf24"; ctx.beginPath(); ctx.moveTo(X(2046), mt + 10); ctx.lineTo(X(2046), h - mb); ctx.stroke(); ctx.setLineDash([]);
+  texto(ctx, "2046", X(2046), mt + 16, { color: "#fbbf24", alin: "center", tam: 10 });
+  ctx.restore();
+  texto(ctx, "Niño 3.4 (°C) · caliente arriba, frío abajo", w - mr - 6, h - mb - 8, { alin: "right", tam: 10 });
+});
+let animando = 0;
+function reproducir(alTerminar) {
+  cancelAnimationFrame(animando);
+  if (quieto) { avance = 1; heroe.pintar(); alTerminar?.(); return; }
+  const t0 = performance.now(), DUR = 11000;
+  const paso = (t) => {
+    avance = Math.min(1, (t - t0) / DUR); heroe.pintar();
+    if (avance < 1) animando = requestAnimationFrame(paso); else alTerminar?.();
+  };
+  animando = requestAnimationFrame(paso);
+}
+$("#b-replay").onclick = () => reproducir();
+const otroFuturo = () => { estado.destacado++; pintarTodo(); };
+$("#b-otro").onclick = otroFuturo;
+$$(".b-otro2").forEach((b) => (b.onclick = otroFuturo));
+$("#b-video").onclick = (ev) => {
+  const b = ev.currentTarget;
+  if (!window.MediaRecorder || !heroe.c.captureStream) { b.textContent = "Este navegador no graba video"; return; }
+  const tipo = ["video/mp4", "video/webm;codecs=vp9", "video/webm"].find((t) => MediaRecorder.isTypeSupported(t));
+  const rec = new MediaRecorder(heroe.c.captureStream(30), { mimeType: tipo, videoBitsPerSecond: 6e6 }), trozos = [];
+  rec.ondataavailable = (e) => trozos.push(e.data);
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(trozos, { type: tipo }));
+    a.download = "el-nino-1870-2100." + (tipo.includes("mp4") ? "mp4" : "webm"); a.click();
+    b.textContent = "● Grabar video"; b.classList.remove("grabando");
+  };
+  b.textContent = "Grabando…"; b.classList.add("grabando");
+  rec.start(); reproducir(() => setTimeout(() => rec.stop(), 900));
+};
+
+// ---------- 2. tarjetas observadas ----------
+function tarjetasObservadas() {
+  const costa = estado.reg === "12", ev = (costa ? obs.eventos12 : obs.eventos34).filter((e) => e.pico_t >= 1950);
+  const anios = obs.inicio + obs.n34.length / 12 - 1950;
+  const grupos = costa
+    ? [["Cualquier evento cálido", 0.4, 0], ["Moderado o mayor", 1.0, 1], ["Fuerte o mayor", 1.7, 2], ["Extraordinario", 3.0, 3]]
+    : [["Cualquier Niño", 0.5, 0], ["Moderado o mayor", 1.0, 1], ["Fuerte o mayor", 1.5, 2], ["Muy fuerte", 2.0, 3]];
+  $("#tarjetas").innerHTML = grupos.map(([nombre, u, n]) => {
+    const t = ev.filter((e) => e.pico >= u).map((e) => e.pico_t), d = t.slice(1).map((v, i) => v - t[i]);
+    return `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${nombre}</div>
+      <div class="v">${f1(anios / t.length)} <small>años</small></div>
+      <div class="d"><b>${t.length}</b> episodios desde 1950 · esperas de ${f1(Math.min(...d))} a ${f1(Math.max(...d))} años</div></div>`;
+  }).join("");
+  const f34 = obs.eventos34.filter((e) => e.pico_t >= 1950 && e.pico >= 1.5);
+  const juntos = f34.filter((a) => obs.eventos12.some((b) => b.pico >= 1.7 && b.inicio < a.fin && b.fin > a.inicio)).length;
+  $("#nota-reg").innerHTML = costa
+    ? `Índice Niño 1+2 con umbrales tipo ICEN del ENFEN (0.4 / 1.0 / 1.7 / 3.0 °C), recalculado aquí con HadISST: es una aproximación, no el ICEN oficial. Los tres extraordinarios son 1982-83, 1997-98 y 2026 (en curso). De los ${f34.length} Niños fuertes del Pacífico central desde 1950, <b>${juntos}</b> coincidieron con un evento fuerte o extraordinario en la costa.`
+    : `Umbrales del pico trimestral: 0.5 / 1.0 / 1.5 / 2.0 °C. Muy fuertes desde 1950: 1982-83, 1997-98, 2015-16 y 2026 (en curso). El promedio engaña: entre dos Niños fuertes han pasado desde menos de 3 hasta 15 años.`;
+}
+$$("#respuesta .conmutador button").forEach((b) => (b.onclick = () => {
+  estado.reg = b.dataset.reg; $$("#respuesta .conmutador button").forEach((x) => x.classList.toggle("on", x === b)); tarjetasObservadas();
+}));
+$$("#conm-diag button").forEach((b) => (b.onclick = () => {
+  $("#diagrama").dataset.est = b.dataset.est; $$("#conm-diag button").forEach((x) => x.classList.toggle("on", x === b));
+}));
+
+// ---------- 3. sucesos por década ----------
+const decadas = lienzo("#c-dec", (ctx, w, h) => {
+  const D0 = 1870, ND = 23, ml = 6, mb = 26, mt = 14, cw = (w - ml * 2) / ND, base = h - mb;
+  const pilas = Array.from({ length: ND }, () => []);
+  for (const e of obs.eventos34) pilas[Math.floor((e.pico_t - D0) / 10)]?.push({ n: NIVEL[e.cat], hueco: false });
+  for (const e of destacada().ev) if (!e.abierto) pilas[Math.floor((e.pico_t - D0) / 10)]?.push({ n: NIVEL[e.cat], hueco: true });
+  const maxPila = Math.max(...pilas.map((p) => p.length)), paso = Math.min((base - mt - 8) / maxPila, cw * 1.05, 34);
+  const rMax = Math.min(cw * 0.42, paso * 0.46);
+  const xHoy = ml + ((HOY - D0) / 10) * cw;
+  ctx.fillStyle = "#ffffff08"; ctx.fillRect(xHoy, mt, w - ml - xHoy, base - mt);
+  for (let i = 0; i < ND; i++) {
+    const x = ml + (i + 0.5) * cw, dec = D0 + i * 10;
+    ctx.strokeStyle = BORDE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ml + i * cw, base); ctx.lineTo(ml + i * cw, base + 5); ctx.stroke();
+    if (cw > 36 || i % 2 === 1) texto(ctx, cw > 36 ? dec : "’" + String(dec).slice(2), x, h - 8, { alin: "center", color: dec >= 2030 ? "#fbbf24" : TENUE });
+    pilas[i].forEach((p, j) => punto(ctx, x, base - paso * (j + 0.5) - 2, rMax * (0.5 + p.n * 0.166), p.n, p.hueco));
+  }
+  ctx.strokeStyle = "#ffffff55"; ctx.beginPath(); ctx.moveTo(ml, base); ctx.lineTo(w - ml, base); ctx.stroke();
+  ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.moveTo(xHoy, mt); ctx.lineTo(xHoy, base); ctx.stroke();
+  texto(ctx, "hoy", xHoy - 4, mt + 10, { color: "#fff", alin: "right", peso: 600 });
+  texto(ctx, "simulado", xHoy + 5, mt + 10, {});
+});
+$("#lista-fuertes").innerHTML = "Fuertes y muy fuertes (★) desde 1870: " +
+  obs.eventos34.filter((e) => e.pico >= 1.5).map((e) => Math.floor(e.pico_t + 0.3) + (e.pico >= 2 ? "★" : "")).join(" · ") +
+  ". El año es el del pico; varios se extienden al verano siguiente.";
+
+// ---------- 4. histograma de esperas ----------
+const esperasObs = (() => { const t = obs.eventos34.filter((e) => e.pico >= 1.5).map((e) => e.pico_t); return t.slice(1).map((v, i) => v - t[i]); })();
+const histo = lienzo("#c-hist", (ctx, w, h) => {
+  const g = esperasLargas(kActual()), ml = 10, mr = 10, mt = 30, mb = 28, MAX = 40, BIN = 2, nb = MAX / BIN;
+  const cuenta = new Array(nb).fill(0); for (const v of g) if (v < MAX) cuenta[Math.floor(v / BIN)]++;
+  const tope = Math.max(...cuenta), X = (v) => ml + (v / MAX) * (w - ml - mr), bw = (w - ml - mr) / nb;
+  cuenta.forEach((c, i) => { const bh = (c / tope) * (h - mt - mb); ctx.fillStyle = "#ef4444cc"; ctx.fillRect(X(i * BIN) + 1, h - mb - bh, bw - 2, bh); });
+  ctx.strokeStyle = "#ffffff55"; ctx.beginPath(); ctx.moveTo(ml, h - mb); ctx.lineTo(w - mr, h - mb); ctx.stroke();
+  for (let v = 0; v <= MAX; v += 5) texto(ctx, v + (v === MAX ? " años" : ""), X(v), h - 9, { alin: v === MAX ? "right" : v === 0 ? "left" : "center" });
+  const med = mediana(g);
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = "#fbbf24"; ctx.beginPath(); ctx.moveTo(X(med), mt - 6); ctx.lineTo(X(med), h - mb); ctx.stroke(); ctx.setLineDash([]);
+  texto(ctx, `mediana ${f1(med)} años`, X(med) + 6, mt - 14, { color: "#fbbf24", peso: 600 });
+  for (const v of esperasObs) { ctx.fillStyle = "#fff"; ctx.fillRect(X(Math.min(v, MAX)) - 1, mt - 4, 2, 12); }
+  const p10 = [...g].sort((a, b) => a - b)[Math.floor(g.length * 0.1)];
+  $("#nota-hist").innerHTML = `Con <b>${ESC[estado.esc].nombre.toLowerCase()}</b>: la mitad de las veces el siguiente Niño fuerte llega antes de <b>${f1(med)} años</b>, y una de cada diez veces antes de <b>${f1(p10)} años</b>. Esa cola corta es la que importa para la reconstrucción: dos golpes seguidos son raros, pero ya ocurren (1896 y 1899-1902; 2023 y 2026).`;
+});
+
+// ---------- 5. lluvia de futuros ----------
+const lluvia = lienzo("#c-lluvia", (ctx, w, h) => {
+  const c = futuros(kActual()), FILAS = h < 460 ? 44 : 60, ml = 8, mr = 8, mt = 26, mb = 26;
+  const X = (t) => ml + ((t - 2027) / (FIN - 2027)) * (w - ml - mr), alto = (h - mt - mb) / FILAS;
+  for (let a = 2030; a <= 2100; a += 10) { ctx.strokeStyle = BORDE; ctx.beginPath(); ctx.moveTo(X(a), mt); ctx.lineTo(X(a), h - mb); ctx.stroke(); if (w > 520 || a % 20 === 0) texto(ctx, a, X(a), h - 8, { alin: "center" }); }
+  ctx.fillStyle = "#fbbf2412"; ctx.fillRect(X(2027), mt, X(2047) - X(2027), h - mt - mb);
+  texto(ctx, "de aquí a 2046", X(2027) + 4, mt - 9, { color: "#fbbf24", peso: 600 });
+  for (let f = 0; f < FILAS; f++) {
+    const y = mt + (f + 0.5) * alto, corrida = c[(estado.destacado + f) % N];
+    ctx.strokeStyle = f === 0 ? "#ffffff66" : "#ffffff10"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ml, y); ctx.lineTo(w - mr, y); ctx.stroke();
+    for (const e of corrida.ev) if (!e.abierto && e.pico >= 1) { const n = NIVEL[e.cat]; ctx.globalAlpha = n === 1 ? 0.55 : 1; ctx.beginPath(); ctx.arc(X(e.pico_t), y, Math.min(alto * 0.48, 1.2 + n * 1.1), 0, 7); ctx.fillStyle = COLOR[n]; ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  texto(ctx, "↑ primera fila: el futuro de los gráficos de arriba", w - mr, mt - 9, { alin: "right", tam: 10 });
+});
+function tarjetasFuturo() {
+  const s = resumen(kActual()), b = resumen(1), dif = estado.esc !== "hist";
+  const t = (k, v, d, n) => `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  $("#stats").innerHTML =
+    t("Niño fuerte o mayor", `${f1(s.cadaF)} <small>años</small>`, dif ? `con clima histórico: cada <b>${f1(b.cadaF)}</b>` : "uno cada tantos años, en promedio", 2) +
+    t("Muy fuerte, como 2026", `${f1(s.cadaMF)} <small>años</small>`, dif ? `con clima histórico: cada <b>${f1(b.cadaMF)}</b>` : "uno cada tantos años, en promedio", 3) +
+    t("Niños fuertes de aquí a 2046", `${s.med46} <small>(${s.p10} a ${s.p90})</small>`, "mediana y rango de 8 de cada 10 futuros", 1) +
+    t("Otro muy fuerte antes de 2046", pct(s.pMF46), dif ? `con clima histórico: <b>${pct(b.pMF46)}</b>` : "probabilidad de al menos uno", 0);
+  $("#nota-esc").textContent = ESC[estado.esc].nota;
+}
+
+// ---------- 6. recuperación ----------
+const recup = lienzo("#c-rec", (ctx, w, h) => {
+  const ids = ["hist", "inter", "altas", ...(estado.esc === "estres" ? ["estres"] : [])];
+  const ml = w < 520 ? 118 : 160, mr = 46, mt = 30, fila = (h - mt - 8) / ids.length, X = (p) => ml + p * (w - ml - mr);
+  texto(ctx, "Probabilidad de un golpe sobre golpe", ml, 14, { color: TINTA, peso: 600 });
+  ids.forEach((id, i) => {
+    const r = recuperacion(ESC[id].k, estado.rec), y = mt + i * fila, bh = Math.min(16, fila / 2 - 5);
+    texto(ctx, ESC[id].nombre, ml - 8, y + bh + 3, { alin: "right", color: id === estado.esc ? "#fbbf24" : TINTA, tam: 12, peso: id === estado.esc ? 600 : 400 });
+    [[r.p50, "#fb923c", "antes de 2050"], [r.p100, "#ef4444", "antes de 2100"]].forEach(([p, col, et], j) => {
+      const yy = y + j * (bh + 3);
+      ctx.fillStyle = "#ffffff0d"; ctx.fillRect(ml, yy, w - ml - mr, bh);
+      ctx.fillStyle = col; ctx.fillRect(ml, yy, X(p) - ml, bh);
+      texto(ctx, pct(p), X(p) + 5, yy + bh - 3, { color: TINTA, tam: 11, peso: 600 });
+      if (i === 0 && X(p) - ml > 96) texto(ctx, et, ml + 5, yy + bh - 4, { color: "#1a1200", tam: 10, peso: 600 });
+    });
+  });
+});
+function tarjetasRec() {
+  const r = recuperacion(kActual(), estado.rec), R = estado.rec;
+  const t = (k, v, d, n) => `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  $("#stats-rec").innerHTML =
+    t("Golpe sobre golpe antes de 2050", pct(r.p50), `otro Niño fuerte a menos de ${R} años del anterior`, 1) +
+    t("Golpe sobre golpe antes de 2100", pct(r.p100), "al menos una vez en el siglo", 2) +
+    t("Tiempo reconstruyendo", pct(r.enRec), `de los años entre 2027 y 2100`, 0) +
+    t("Tiempo sin emergencia", pct(1 - r.enRec), "años para adaptar con calma", 3);
+  const base = recuperacion(1, R);
+  $("#nota-rec").innerHTML = `Naranja: antes de 2050. Rojo: antes de 2100. Con ${R} años de reconstrucción, ${ESC[estado.esc].nombre.toLowerCase()} deja al norte del Perú reconstruyendo el <b>${pct(r.enRec)}</b> del tiempo${estado.esc !== "hist" ? ` (con clima histórico: ${pct(base.enRec)})` : ""}. Reconstruir más rápido y mejor mueve este número más que cualquier escenario climático: prueba bajar el control a 2 años.`;
+}
+$("#r-rec").oninput = (e) => { estado.rec = +e.target.value; $("#v-rec").textContent = estado.rec; recup.pintar(); tarjetasRec(); };
+
+// ---------- escenarios ----------
+$$(".esc-chips").forEach((caja) => {
+  caja.innerHTML = Object.entries(ESC).map(([id, e]) => `<button data-esc="${id}">${e.nombre}</button>`).join("");
+  caja.onclick = (ev) => { const id = ev.target.dataset?.esc; if (id) { estado.esc = id; pintarTodo(); } };
+});
+let pendiente = 0;
+$("#r-k").oninput = (e) => {
+  ESC.estres.k = +e.target.value; $("#v-k").textContent = "+" + Math.round((ESC.estres.k - 1) * 100) + " %";
+  cancelAnimationFrame(pendiente); pendiente = requestAnimationFrame(pintarTodo);
+};
+function pintarTodo() {
+  $$(".esc-chips button").forEach((b) => b.classList.toggle("on", b.dataset.esc === estado.esc));
+  $("#estres").hidden = estado.esc !== "estres";
+  lienzos.forEach((l) => l.pintar());
+  tarjetasFuturo(); tarjetasRec();
+}
+
+// ---------- validación y pie ----------
+const o = mod.observado_1950_2025, m = mod.modelo_100k_anios;
+$("#t-valid").innerHTML = `<caption>¿El modelo se parece al Pacífico real? Observado 1950-2025 frente a 100 000 años simulados.</caption>
+  <tr><th></th><th>Observado</th><th>Modelo</th></tr>
+  <tr><td>Desviación estándar (°C)</td><td>${o.sd.toFixed(2)}</td><td>${m.sd.toFixed(2)}</td></tr>
+  <tr><td>Asimetría (Niño más intenso que Niña)</td><td>${o.asimetria.toFixed(2)}</td><td>${m.asimetria.toFixed(2)}</td></tr>` +
+  ["Niños por siglo (todos)", "Moderados o más por siglo", "Fuertes o más por siglo", "Muy fuertes por siglo"]
+    .map((n, i) => `<tr><td>${n}</td><td>${f1(o.por_siglo[i])}</td><td>${f1(m.por_siglo[i])}</td></tr>`).join("");
+const ult = obs.inicio * 12 + obs.n34.length - 1;
+$("#f-fecha").textContent = new Date(Math.floor(ult / 12), ult % 12, 1).toLocaleDateString("es-PE", { month: "long", year: "numeric" });
+
+tarjetasObservadas();
+pintarTodo();
+new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { reproducir(); io.disconnect(); } }).observe(heroe.c);
