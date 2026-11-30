@@ -8,7 +8,7 @@
 <meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
 <meta property="og:description" content="156 años de datos y 400 futuros simulados: la frecuencia de El Niño hoy y hacia 2046.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/estilo.css?v=4">
 </head>
 <body>
 
@@ -21,6 +21,15 @@
   <div class="lienzo-caja hero-lienzo">
     <canvas id="c-hero" aria-label="Serie del índice Niño 3.4 desde 1870, seguida de un futuro simulado hasta 2100"></canvas>
   </div>
+  <div class="chips" id="hero-vistas" aria-label="Acercar el gráfico">
+    <button data-tramo="1870,2101" class="on">Todo</button>
+    <button data-tramo="1950,2027">Desde 1950</button>
+    <button data-tramo="1980,2000">1982 y 1998</button>
+    <button data-tramo="2012,2047">Hoy → 2046</button>
+    <button data-tramo="2026,2101">Futuro</button>
+    <button data-zoom="0.6" aria-label="Acercar">＋</button>
+    <button data-zoom="1.6" aria-label="Alejar">－</button>
+  </div>
   <div class="hero-ctrl">
     <button id="b-replay" class="btn">▶ Reproducir</button>
     <button id="b-otro" class="btn">Otro futuro</button>
@@ -29,9 +38,24 @@
       <i class="p n1"></i>Moderado <i class="p n2"></i>Fuerte <i class="p n3"></i>Muy fuerte
     </span>
   </div>
+  <p class="nota">Pasa el cursor o toca el gráfico para leer cada mes. Acércate con los botones, con doble clic o pellizcando; arrastra para moverte.</p>
 </header>
 
+<nav class="indice" aria-label="Secciones">
+  <a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#decadas">Décadas</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
+</nav>
+
 <main>
+
+<section id="conclusion">
+  <h2>La conclusión</h2>
+  <p class="intro">¿Vendrán con más frecuencia Niños de alto impacto? Probablemente sí, pero más por la lluvia y por dónde vivimos que por el número de Niños.</p>
+  <div class="tres">
+    <article style="--c:var(--n1)"><h3>El número de Niños fuertes: no está resuelto</h3><p>Hoy llega uno fuerte cada 10 años. La mayoría de modelos climáticos apunta a algo más (uno cada 8), pero el IPCC no encuentra consenso y algunos estudios proyectan menos. Uno cada 2 años no sale en ningún escenario.</p></article>
+    <article style="--c:var(--frio)"><h3>La lluvia de cada Niño: muy probable que aumente</h3><p>Es lo más firme que dice el IPCC: las lluvias asociadas a El Niño serán más variables en la segunda mitad del siglo. El mismo Niño puede traer más agua.</p></article>
+    <article style="--c:var(--n3)"><h3>La exposición: es lo que se puede cambiar</h3><p>El daño depende de cuánta gente e infraestructura hay en quebradas y cauces, y de cuánto demora reconstruir. Esto es una lectura de los datos de 2017 y de los avisos actuales, no una proyección publicada.</p></article>
+  </div>
+</section>
 
 <section id="respuesta">
   <h2>La respuesta corta</h2>
@@ -45,47 +69,16 @@
 </section>
 
 <section id="como">
-  <h2>Qué cambia cuando llega</h2>
+  <h2>Cómo ocurre, paso a paso</h2>
   <p class="intro">Un corte del Pacífico ecuatorial, de Indonesia a Piura. En un año normal los vientos alisios empujan el agua caliente hacia Asia y frente al Perú aflora agua fría. En un Niño los vientos se debilitan y el agua caliente regresa.</p>
-  <div class="conmutador" id="conm-diag">
-    <button class="on" data-est="normal">Año normal</button>
-    <button data-est="nino">El Niño</button>
+  <div class="chips" id="oc-pasos"></div>
+  <div class="lienzo-caja alto-oc"><canvas id="c-oceano" aria-label="Corte animado del Pacífico ecuatorial, de un año normal a El Niño"></canvas></div>
+  <p class="pie-diag" id="oc-texto" aria-live="polite"></p>
+  <div class="fila-ctrl">
+    <button class="btn" id="oc-auto">▶ Ver el proceso</button>
+    <label class="desliz">Normal <input type="range" id="oc-n" min="0" max="1" step="0.01" value="0" aria-label="De año normal a El Niño"> El Niño</label>
   </div>
-  <div class="diagrama" id="diagrama" data-est="normal">
-    <svg viewBox="0 0 720 360" role="img" aria-label="Diagrama del Pacífico ecuatorial en un año normal y durante El Niño">
-      <defs>
-        <linearGradient id="g-mar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1b6a8f"/><stop offset="1" stop-color="#082033"/></linearGradient>
-        <linearGradient id="g-cal" x1="0" x2="1"><stop offset="0" stop-color="#f97316" stop-opacity=".95"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></linearGradient>
-        <linearGradient id="g-cal2" x1="0" x2="1"><stop offset="0" stop-color="#f97316" stop-opacity=".55"/><stop offset=".7" stop-color="#ef4444" stop-opacity=".9"/><stop offset="1" stop-color="#ef4444" stop-opacity=".85"/></linearGradient>
-        <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
-      </defs>
-      <rect x="60" y="150" width="600" height="170" fill="url(#g-mar)"/>
-      <path d="M0 150h60v170H0z" fill="#3b4a3a"/><path d="M660 120l60-30v230h-60z" fill="#5b4a37"/>
-      <text x="8" y="140" class="t-geo">Indonesia</text><text x="714" y="80" class="t-geo" text-anchor="end">Piura</text>
-
-      <g class="d-normal">
-        <path d="M60 150h330q-60 70-330 80z" fill="url(#g-cal)"/>
-        <path d="M60 262Q380 250 660 172" class="termo"/>
-        <text x="300" y="290" class="t-eti">termoclina inclinada</text>
-        <g class="viento" style="color:#e2e8f0"><path d="M600 110H170" marker-end="url(#fl)"/><path d="M560 84H250" marker-end="url(#fl)"/></g>
-        <text x="400" y="66" class="t-eti" text-anchor="middle">← vientos alisios fuertes</text>
-        <g style="color:#7dd3fc"><path d="M640 300V185" class="aflo" marker-end="url(#fl)"/><path d="M618 300V200" class="aflo" marker-end="url(#fl)"/></g>
-        <text x="600" y="345" class="t-eti" text-anchor="end">aflora agua fría ↑</text>
-        <g class="nube" transform="translate(120 40)"><ellipse cx="40" cy="30" rx="46" ry="20"/><ellipse cx="70" cy="18" rx="30" ry="18"/><path d="M20 58l-6 22M44 58l-6 22M68 58l-6 22M92 58l-6 22" class="lluvia"/></g>
-      </g>
-
-      <g class="d-nino">
-        <path d="M60 150h600v62Q380 235 60 215z" fill="url(#g-cal2)"/>
-        <path d="M60 238Q380 232 660 226" class="termo"/>
-        <text x="300" y="270" class="t-eti">termoclina plana</text>
-        <g class="viento" style="color:#94a3b8"><path d="M470 110H330" marker-end="url(#fl)" stroke-dasharray="6 6"/></g>
-        <text x="400" y="66" class="t-eti" text-anchor="middle">vientos alisios débiles</text>
-        <text x="600" y="345" class="t-eti" text-anchor="end">mar caliente frente al Perú</text>
-        <g class="nube" transform="translate(520 34)"><ellipse cx="40" cy="30" rx="46" ry="20"/><ellipse cx="70" cy="18" rx="30" ry="18"/><path d="M20 58l-6 22M44 58l-6 22M68 58l-6 22M92 58l-6 22" class="lluvia"/></g>
-      </g>
-    </svg>
-  </div>
-  <p class="pie-diag" id="pie-diag"></p>
+  <p class="nota">Esquema ilustrativo: las temperaturas son valores típicos redondeados y las proporciones están exageradas para que se vea el mecanismo.</p>
   <p class="nota">El índice <b>Niño 3.4</b> mide la temperatura del Pacífico central; el <b>Niño 1+2</b>, la del mar frente a Piura y Tumbes. No siempre suben juntos: en 2017 la costa se calentó sola (“Niño costero”) mientras el Pacífico central estaba neutro.</p>
 </section>
 
@@ -98,6 +91,7 @@
     <button class="btn b-otro2">Otro futuro</button>
     <span class="leyenda"><i class="p n0"></i>Débil <i class="p n1"></i>Moderado <i class="p n2"></i>Fuerte <i class="p n3"></i>Muy fuerte</span>
   </div>
+  <p class="detalle" id="det-dec">Toca un círculo para ver el episodio.</p>
   <p class="nota" id="lista-fuertes"></p>
 </section>
 
@@ -135,13 +129,14 @@
 
 <section id="zonas">
   <h2>Dónde golpea</h2>
-  <p class="intro">El Niño no afecta a todos por igual ni de la misma forma: donde a unos les llueve de más, a otros les deja sin agua. Estas son las zonas con impacto documentado y lo que ya les pasó. Toca una zona o elígela en la lista.</p>
+  <p class="intro">El Niño no afecta a todos por igual ni de la misma forma: donde a unos les llueve de más, a otros les deja sin agua. Estas son las zonas con impacto documentado y lo que ya les pasó. Toca una zona o elígela en la lista. Arrastra para moverte y acércate con los botones, doble clic o pellizcando.</p>
   <div class="conmutador" id="conm-mapa">
     <button data-vista="mundo">Mundo</button>
     <button data-vista="latam">Latinoamérica</button>
     <button data-vista="peru">Perú</button>
   </div>
-  <div class="lienzo-caja alto-mapa"><canvas id="c-mapa" aria-label="Mapa de zonas afectadas por El Niño"></canvas></div>
+  <div class="lienzo-caja alto-mapa"><canvas id="c-mapa" aria-label="Mapa de zonas afectadas por El Niño"></canvas>
+    <div class="zoom-ctrl" id="mapa-zoom"><button data-z="0.6" aria-label="Acercar">＋</button><button data-z="1.6" aria-label="Alejar">－</button><button data-z="0" aria-label="Vista completa">⟲</button></div></div>
   <div class="leyenda ley-mapa" id="zona-leyenda"></div>
   <div class="chips" id="zona-lista"></div>
   <article class="ficha" id="zona-ficha" aria-live="polite"></article>
@@ -196,7 +191,8 @@
   <p>Carlos Cárdenas Fernández · <a href="https://unimauro.github.io">unimauro.github.io</a> · Elaborado con apoyo de IA. Datos al <span id="f-fecha"></span>.</p>
 </footer>
 
-<script type="module" src="js/app.js"></script>
-<script type="module" src="js/mapa.js"></script>
+<script type="module" src="js/app.js?v=4"></script>
+<script type="module" src="js/oceano.js?v=4"></script>
+<script type="module" src="js/mapa.js?v=4"></script>
 </body>
 </html>

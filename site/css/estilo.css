@@ -103,7 +103,27 @@ footer { max-width: 1180px; margin: 50px auto 0; padding: 22px 16px 40px; border
 .insig { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 1px 6px; border-radius: 4px; border: 1px solid #2f8f5b; color: #6ee7a8; white-space: nowrap; }
 .insig.referencial { border-color: #8a6d1d; color: #fcd34d; } .insig.sin_dato { border-color: var(--borde); color: var(--tenue); }
 
+.indice { position: sticky; top: 0; z-index: 20; display: flex; gap: 4px; overflow-x: auto; padding: 8px 16px; background: #06121df2; backdrop-filter: blur(8px); border-bottom: 1px solid var(--borde); scrollbar-width: none; max-width: 100%; }
+.indice::-webkit-scrollbar { display: none; }
+.indice a { flex: none; color: var(--tenue); text-decoration: none; font-size: 0.84rem; padding: 6px 12px; border-radius: 999px; }
+.indice a:hover, .indice a:focus-visible { color: var(--tinta); background: var(--panel); }
+section { scroll-margin-top: 54px; }
+#hero-vistas { margin: 10px 0 0; }
+#c-hero, #c-mapa { touch-action: pan-y; cursor: crosshair; }
+#c-mapa { cursor: grab; touch-action: none; }
+.alto-oc { height: clamp(260px, 52vw, 440px); }
+.desliz { display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--tenue); flex: 1; min-width: 220px; max-width: 420px; }
+.desliz input { flex: 1; accent-color: var(--acento); }
+.detalle { margin: 10px 0 0; font-size: 0.95rem; min-height: 1.5em; }
+.zoom-ctrl { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.zoom-ctrl button { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--borde); background: #06121dd9; color: var(--tinta); font-size: 1.1rem; cursor: pointer; }
+.tres { display: grid; gap: 12px; }
+.tres article { background: var(--panel); border: 1px solid var(--borde); border-left: 4px solid var(--c); border-radius: 10px; padding: 14px 16px; }
+.tres p { margin: 6px 0 0; color: var(--tenue); font-size: 0.93rem; }
+
 @media (min-width: 760px) {
+  .tres { grid-template-columns: repeat(3, 1fr); }
+  .indice { justify-content: center; }
   .hero { padding-top: 56px; }
   .tarjetas { grid-template-columns: repeat(4, 1fr); }
   .costos { grid-template-columns: repeat(3, 1fr); }

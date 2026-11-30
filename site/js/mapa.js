@@ -8,14 +8,14 @@ const C_IMP = { lluvia_inundacion: "#38bdf8", huaicos: "#fb7185", sequia_heladas
 const VISTAS = { mundo: [-168, -56, 180, 74], latam: [-118, -57, -32, 34], peru: [-82.2, -18.8, -68, 0.4] };
 
 const [mundo, zm, zp] = await Promise.all(["mundo", "zonas_mundo", "zonas_peru"].map((n) => fetch(`data/${n}.json`).then((r) => r.json())));
-const est = { vista: "mundo", zona: "costa_norte_peru_ecuador", dep: "PIURA" };
+const est = { vista: "mundo", zona: "costa_norte_peru_ecuador", dep: "PIURA", caja: [...VISTAS.mundo] };
 const lienzo = $("#c-mapa"), ctx = lienzo.getContext("2d");
 let W = 0, H = 0, proy = null;
 
 function proyeccion() {
-  const [x0, y0, x1, y1] = VISTAS[est.vista], k = Math.cos((((y0 + y1) / 2) * Math.PI) / 180);
+  const [x0, y0, x1, y1] = est.caja, k = Math.cos((((y0 + y1) / 2) * Math.PI) / 180);
   const s = Math.min(W / ((x1 - x0) * k), H / (y1 - y0)), ox = (W - (x1 - x0) * k * s) / 2, oy = (H - (y1 - y0) * s) / 2;
-  return { xy: ([lon, lat]) => [ox + (lon - x0) * k * s, oy + (y1 - lat) * s], inv: (px, py) => [x0 + (px - ox) / (k * s), y1 - (py - oy) / s] };
+  return { kx: k * s, ky: s, xy: ([lon, lat]) => [ox + (lon - x0) * k * s, oy + (y1 - lat) * s], inv: (px, py) => [x0 + (px - ox) / (k * s), y1 - (py - oy) / s] };
 }
 function trazar(anillo) {
   ctx.beginPath();
@@ -52,6 +52,12 @@ function pintar() {
       const [x, y] = proy.xy(d.centro), r = Math.sqrt(t / 470000) * Math.min(W, H) * 0.055;
       ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = "#ffffff2e"; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.2; ctx.stroke();
     }
+    const cerca = est.caja[2] - est.caja[0] < 9 || W > 700;
+    ctx.textAlign = "center";
+    for (const d of zp.departamentos) if (cerca || d.id === est.dep) {
+      const [x, y] = proy.xy(d.centro); ctx.font = `${d.id === est.dep ? 700 : 500} 11px ${FUENTE}`;
+      ctx.strokeStyle = "#06121d"; ctx.lineWidth = 3; ctx.strokeText(d.nombre, x, y + 4); ctx.fillStyle = "#fff"; ctx.fillText(d.nombre, x, y + 4);
+    }
     ctx.font = `11px ${FUENTE}`; ctx.fillStyle = "#93a7b8"; ctx.textAlign = "left";
     ctx.fillText("○ personas damnificadas o afectadas en 2017 (INDECI)", 10, H - 10);
   } else {
@@ -65,6 +71,10 @@ function pintar() {
       const [x, y] = proy.xy(z.centro), sel = z.id === est.zona, r = sel ? 10 : 8;
       ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = sel ? "#fff" : "#06121dcc"; ctx.fill(); ctx.strokeStyle = C_TIPO[z.tipo]; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.font = `600 ${sel ? 11 : 10}px ${FUENTE}`; ctx.fillStyle = sel ? "#06121d" : "#e8eef4"; ctx.textAlign = "center"; ctx.fillText(i + 1, x, y + 3.5);
+      if (sel || est.caja[2] - est.caja[0] < 70) {
+        ctx.font = `600 11px ${FUENTE}`; ctx.textAlign = "left"; ctx.strokeStyle = "#06121d"; ctx.lineWidth = 3;
+        ctx.strokeText(z.nombre, x + r + 4, y + 4); ctx.fillStyle = "#fff"; ctx.fillText(z.nombre, x + r + 4, y + 4);
+      }
     });
   }
 }
@@ -114,9 +124,42 @@ function todo() {
   pintar(); ficha(); lista();
 }
 
-$("#conm-mapa").onclick = (e) => { const v = e.target.dataset?.vista; if (v) { est.vista = v; todo(); } };
+$("#conm-mapa").onclick = (e) => { const v = e.target.dataset?.vista; if (v) { est.vista = v; est.caja = [...VISTAS[v]]; todo(); } };
+function encuadrar(x0, y0, x1, y1) {
+  const an = Math.min(Math.max(x1 - x0, 3), 348), al = Math.min(Math.max(y1 - y0, 2.4), 130);
+  x0 = Math.min(Math.max(x0, -180), 180 - an); y0 = Math.min(Math.max(y0, -60), 80 - al);
+  est.caja = [x0, y0, x0 + an, y0 + al]; pintar();
+}
+function zoomMapa(f, centro) {
+  const [x0, y0, x1, y1] = est.caja, [cx, cy] = centro || [(x0 + x1) / 2, (y0 + y1) / 2];
+  encuadrar(cx - (cx - x0) * f, cy - (cy - y0) * f, cx + (x1 - cx) * f, cy + (y1 - cy) * f);
+}
+$("#mapa-zoom").onclick = (e) => {
+  const z = e.target.dataset?.z; if (z === undefined) return;
+  if (z === "0") { est.caja = [...VISTAS[est.vista]]; pintar(); } else zoomMapa(+z);
+};
 $("#zona-lista").onclick = (e) => { const id = e.target.dataset?.id; if (id) { est.vista === "peru" ? (est.dep = id) : (est.zona = id); todo(); } };
+const dedos = new Map(); let movido = 0;
+const lonlat = (e) => { const r = lienzo.getBoundingClientRect(); return proy.inv(e.clientX - r.left, e.clientY - r.top); };
+lienzo.addEventListener("pointerdown", (e) => { dedos.set(e.pointerId, [e.clientX, e.clientY]); movido = 0; lienzo.setPointerCapture(e.pointerId); });
+lienzo.addEventListener("pointermove", (e) => {
+  if (!dedos.has(e.pointerId)) return;
+  const antes = [...dedos.values()]; dedos.set(e.pointerId, [e.clientX, e.clientY]); const ahora = [...dedos.values()];
+  if (ahora.length === 2) {
+    const d0 = Math.hypot(antes[0][0] - antes[1][0], antes[0][1] - antes[1][1]), d1 = Math.hypot(ahora[0][0] - ahora[1][0], ahora[0][1] - ahora[1][1]);
+    if (d0 > 8 && d1 > 8) { movido = 99; zoomMapa(d0 / d1); }
+  } else {
+    const i = [...dedos.keys()].indexOf(e.pointerId), dx = ahora[i][0] - antes[i][0], dy = ahora[i][1] - antes[i][1];
+    movido += Math.abs(dx) + Math.abs(dy);
+    if (movido > 6) { const [x0, y0, x1, y1] = est.caja, a = dx / proy.kx, b = dy / proy.ky; encuadrar(x0 - a, y0 + b, x1 - a, y1 + b); }
+  }
+});
+const soltar = (e) => dedos.delete(e.pointerId);
+lienzo.addEventListener("pointerup", soltar); lienzo.addEventListener("pointercancel", soltar);
+lienzo.addEventListener("dblclick", (e) => zoomMapa(0.5, lonlat(e)));
+lienzo.addEventListener("wheel", (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomMapa(Math.exp(e.deltaY * 0.01), lonlat(e)); } }, { passive: false });
 lienzo.onclick = (e) => {
+  if (movido > 6) return;
   const r = lienzo.getBoundingClientRect(), p = proy.inv(e.clientX - r.left, e.clientY - r.top);
   if (est.vista === "peru") {
     const d = zp.departamentos.find((x) => x.poligonos.some((a) => dentro(p, a)));

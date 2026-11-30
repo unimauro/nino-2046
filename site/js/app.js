@@ -103,46 +103,121 @@ function punto(ctx, x, y, r, nivel, hueco = false) {
   if (nivel === 3) { ctx.beginPath(); ctx.arc(x, y, r + 2.5, 0, 7); ctx.lineWidth = 1; ctx.strokeStyle = COLOR[3] + "88"; ctx.stroke(); }
 }
 
-// ---------- 1. héroe: el pulso 1870 → 2100 ----------
+// ---------- 1. héroe: el pulso 1870 → 2100 (con acercamiento) ----------
 const serieObs = obs.n34.map((v) => (v === null ? 0 : v));
 let avance = quieto ? 1 : 0;
+const LIM = [obs.inicio, FIN], MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oct", "nov", "dic"];
+const vista = { a: LIM[0], b: LIM[1], cursor: null };
+const valorEn = (t) => (t < HOY ? serieObs[Math.round((t - obs.inicio) * 12)] : destacada().x[Math.round((t - T0F) * 12)]);
 const heroe = lienzo("#c-hero", (ctx, w, h) => {
-  const ml = 4, mr = 4, mt = 22, mb = 24, A0 = obs.inicio, A1 = FIN;
-  const X = (t) => ml + ((t - A0) / (A1 - A0)) * (w - ml - mr);
+  const ml = 4, mr = 4, mt = 22, mb = 24, A0 = vista.a, A1 = vista.b, span = A1 - A0, completo = span > LIM[1] - LIM[0] - 1;
+  const X = (t) => ml + ((t - A0) / span) * (w - ml - mr);
   const Y = (v) => mt + ((3.2 - v) / 5.8) * (h - mt - mb);
-  const y0 = Y(0), xHoy = X(HOY), xLim = X(A0 + avance * (A1 - A0));
+  const y0 = Y(0), xHoy = X(HOY), xLim = completo ? X(A0 + avance * span) : w - mr;
+  const paso = span > 150 ? 20 : span > 70 ? 10 : span > 30 ? 5 : span > 12 ? 2 : 1, pxPaso = (paso / span) * w;
   ctx.lineWidth = 1; ctx.strokeStyle = BORDE;
-  for (let a = 1880; a < A1; a += 20) { ctx.beginPath(); ctx.moveTo(X(a), mt); ctx.lineTo(X(a), h - mb); ctx.stroke(); if (w > 560 || a % 40 === 0) texto(ctx, a, X(a), h - 8, { alin: "center" }); }
+  for (let a = Math.ceil(A0 / paso) * paso; a < A1; a += paso) {
+    ctx.beginPath(); ctx.moveTo(X(a), mt); ctx.lineTo(X(a), h - mb); ctx.stroke();
+    if (pxPaso > 38 || (a / paso) % 2 === 0) texto(ctx, a, X(a), h - 8, { alin: "center" });
+  }
   ctx.setLineDash([3, 5]); ctx.strokeStyle = "#ef444477"; ctx.beginPath(); ctx.moveTo(ml, Y(1.5)); ctx.lineTo(w - mr, Y(1.5)); ctx.stroke(); ctx.setLineDash([]);
   texto(ctx, "fuerte: +1.5 °C", ml + 6, Y(1.5) - 5, { color: "#ef4444cc", tam: 10 });
   ctx.strokeStyle = "#ffffff33"; ctx.beginPath(); ctx.moveTo(ml, y0); ctx.lineTo(w - mr, y0); ctx.stroke();
 
   const area = (pts, alfa) => {
+    if (pts.length < 2) return;
     for (const [color, y, alto] of [["#ef4444", mt - 20, y0 - mt + 20], [FRIO, y0, h - y0]]) {
       ctx.save(); ctx.beginPath(); ctx.rect(ml, y, Math.max(0, xLim - ml), alto); ctx.clip();
       ctx.beginPath(); ctx.moveTo(pts[0][0], y0); for (const [x, yy] of pts) ctx.lineTo(x, yy); ctx.lineTo(pts[pts.length - 1][0], y0); ctx.closePath();
       ctx.globalAlpha = alfa; ctx.fillStyle = color; ctx.fill(); ctx.restore();
     }
+    if (span < 60) {
+      ctx.save(); ctx.beginPath(); ctx.rect(ml, 0, Math.max(0, xLim - ml), h); ctx.clip();
+      ctx.beginPath(); pts.forEach(([x, yy], i) => (i ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy)));
+      ctx.strokeStyle = "#ffffffaa"; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
+    }
   };
-  area(serieObs.map((v, i) => [X(A0 + i / 12), Y(v)]), 0.85);
+  const visibles = (serie, t0) => { const p = []; for (let i = 0; i < serie.length; i++) { const t = t0 + i / 12; if (t >= A0 - 0.2 && t <= A1 + 0.2) p.push([X(t), Y(serie[i])]); } return p; };
   const d = destacada();
-  area([[xHoy, Y(serieObs[serieObs.length - 1])], ...Array.from(d.x, (v, i) => [X(T0F + i / 12), Y(v)])], 0.45);
+  area(visibles(serieObs, obs.inicio), 0.85);
+  area(visibles([serieObs[serieObs.length - 1], ...d.x], T0F - 1 / 12), 0.45);
 
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, xLim, h); ctx.clip();
-  const ancho = w > 560;
-  for (const e of obs.eventos34) if (e.pico >= 1) {
-    const n = NIVEL[e.cat]; punto(ctx, X(e.pico_t), Y(e.pico) - 5, n + 2, n);
-    if (n === 3 || (n === 2 && ancho)) texto(ctx, Math.floor(e.pico_t + 0.3), X(e.pico_t), Y(e.pico) - 13, { color: TINTA, tam: 10, alin: "center" });
+  ctx.save(); ctx.beginPath(); ctx.rect(ml, 0, Math.max(0, xLim - ml), h); ctx.clip();
+  const ancho = w > 560, cerca = span < 70;
+  const marca = (e, hueco) => {
+    if (e.pico < (cerca ? 0.5 : 1) || e.pico_t < A0 || e.pico_t > A1) return;
+    const n = NIVEL[e.cat]; punto(ctx, X(e.pico_t), Y(e.pico) - 5, n + 2 + (cerca ? 1 : 0), n, hueco);
+    if (n === 3 || (n === 2 && (ancho || span < 130)) || cerca) texto(ctx, Math.floor(e.pico_t + 0.3), X(e.pico_t), Y(e.pico) - 14, { color: hueco ? TENUE : TINTA, tam: 10, alin: "center" });
+  };
+  for (const e of obs.eventos34) marca(e, false);
+  for (const e of d.ev) if (!e.abierto) marca(e, true);
+  if (HOY > A0 && HOY < A1) {
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xHoy, mt - 6); ctx.lineTo(xHoy, h - mb); ctx.stroke();
+    texto(ctx, "hoy", xHoy - 5, mt + 2, { color: "#fff", alin: "right", peso: 600 });
+    texto(ctx, "simulado →", xHoy + 6, mt + 2, { color: TENUE });
   }
-  for (const e of d.ev) if (!e.abierto && e.pico >= 1) punto(ctx, X(e.pico_t), Y(e.pico) - 5, NIVEL[e.cat] + 2, NIVEL[e.cat], true);
-  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xHoy, mt - 6); ctx.lineTo(xHoy, h - mb); ctx.stroke();
-  texto(ctx, "hoy", xHoy - 5, mt + 2, { color: "#fff", alin: "right", peso: 600 });
-  texto(ctx, "simulado →", xHoy + 6, mt + 2, { color: TENUE });
-  ctx.setLineDash([2, 4]); ctx.strokeStyle = "#fbbf24"; ctx.beginPath(); ctx.moveTo(X(2046), mt + 10); ctx.lineTo(X(2046), h - mb); ctx.stroke(); ctx.setLineDash([]);
-  texto(ctx, "2046", X(2046), mt + 16, { color: "#fbbf24", alin: "center", tam: 10 });
+  if (2046 > A0 && 2046 < A1) {
+    ctx.setLineDash([2, 4]); ctx.strokeStyle = "#fbbf24"; ctx.beginPath(); ctx.moveTo(X(2046), mt + 10); ctx.lineTo(X(2046), h - mb); ctx.stroke(); ctx.setLineDash([]);
+    texto(ctx, "2046", X(2046), mt + 16, { color: "#fbbf24", alin: "center", tam: 10 });
+  }
   ctx.restore();
   texto(ctx, "Niño 3.4 (°C) · caliente arriba, frío abajo", w - mr - 6, h - mb - 8, { alin: "right", tam: 10 });
+
+  const t = vista.cursor;
+  if (t !== null && t >= A0 && t <= A1 && X(t) <= xLim) {
+    const v = valorEn(t);
+    if (v !== undefined) {
+      const x = X(t), y = Y(v), sim = t >= HOY, ev = (sim ? d.ev : obs.eventos34).find((e) => t >= e.inicio && t < e.fin);
+      ctx.strokeStyle = "#ffffff66"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, mt); ctx.lineTo(x, h - mb); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fillStyle = "#fff"; ctx.fill();
+      const m = Math.round((t % 1) * 12) % 12, l1 = `${MES[m]} ${Math.floor(t + 1e-6)} · ${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)} °C`;
+      const l2 = (sim ? "simulado" : "observado") + (ev ? ` · Niño ${NOMBRE[ev.cat].toLowerCase()}` : v <= -0.5 ? " · fase fría" : "");
+      ctx.font = `600 12px ${FUENTE}`; const bw = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width) + 16;
+      const bx = Math.min(Math.max(x + 10, ml), w - mr - bw), by = Math.max(mt, Math.min(y - 48, h - mb - 44));
+      ctx.fillStyle = "#06121dee"; ctx.strokeStyle = BORDE; ctx.beginPath(); ctx.roundRect(bx, by, bw, 40, 6); ctx.fill(); ctx.stroke();
+      texto(ctx, l1, bx + 8, by + 16, { color: TINTA, tam: 12, peso: 600 }); texto(ctx, l2, bx + 8, by + 32, { tam: 11 });
+    }
+  }
+  heroe.aT = (px) => A0 + ((px - ml) / (w - ml - mr)) * span;
 });
+function verTramo(a, b) {
+  const minimo = 4; let span = Math.min(Math.max(b - a, minimo), LIM[1] - LIM[0]);
+  a = Math.min(Math.max(a, LIM[0]), LIM[1] - span);
+  cancelAnimationFrame(animando); avance = 1; vista.a = a; vista.b = a + span;
+  $$("#hero-vistas button[data-tramo]").forEach((x) => x.classList.toggle("on", x.dataset.tramo === `${Math.round(vista.a)},${Math.round(vista.b)}`));
+  heroe.pintar();
+}
+const acercar = (f, centro = (vista.a + vista.b) / 2) => { const s = (vista.b - vista.a) * f; const r = (centro - vista.a) / (vista.b - vista.a); verTramo(centro - s * r, centro + s * (1 - r)); };
+$("#hero-vistas").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tramo) { const [a, z] = b.dataset.tramo.split(",").map(Number); verTramo(a, z); }
+  else if (b.dataset.zoom) acercar(+b.dataset.zoom);
+};
+{
+  const c = heroe.c, dedos = new Map(); let previo = null;
+  const tDe = (e) => heroe.aT(e.clientX - c.getBoundingClientRect().left);
+  c.addEventListener("pointerdown", (e) => { dedos.set(e.pointerId, e.clientX); previo = null; c.setPointerCapture(e.pointerId); });
+  c.addEventListener("pointermove", (e) => {
+    if (!heroe.aT) return;
+    if (dedos.has(e.pointerId)) {
+      const antes = [...dedos.values()]; dedos.set(e.pointerId, e.clientX); const ahora = [...dedos.values()];
+      const span = vista.b - vista.a, pxAnio = (heroe.w - 8) / span;
+      if (ahora.length === 2) {
+        const d0 = Math.abs(antes[0] - antes[1]), d1 = Math.abs(ahora[0] - ahora[1]);
+        if (d0 > 8 && d1 > 8) acercar(d0 / d1, heroe.aT((ahora[0] + ahora[1]) / 2 - c.getBoundingClientRect().left));
+      } else if (span < LIM[1] - LIM[0] - 1) { const dx = ahora[0] - antes[0]; verTramo(vista.a - dx / pxAnio, vista.b - dx / pxAnio); }
+    }
+    vista.cursor = Math.round(tDe(e) * 12) / 12; heroe.pintar();
+  });
+  const soltar = (e) => { dedos.delete(e.pointerId); };
+  c.addEventListener("pointerup", soltar); c.addEventListener("pointercancel", soltar);
+  c.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { vista.cursor = null; heroe.pintar(); } });
+  c.addEventListener("dblclick", (e) => acercar(0.5, tDe(e)));
+  c.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.metaKey) { e.preventDefault(); acercar(Math.exp(e.deltaY * 0.01), tDe(e)); }
+    else if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && vista.b - vista.a < LIM[1] - LIM[0] - 1) { e.preventDefault(); const d = (e.deltaX / heroe.w) * (vista.b - vista.a); verTramo(vista.a + d, vista.b + d); }
+  }, { passive: false });
+}
 let animando = 0;
 function reproducir(alTerminar) {
   cancelAnimationFrame(animando);
@@ -196,22 +271,14 @@ function tarjetasObservadas() {
 $$("#respuesta .conmutador button").forEach((b) => (b.onclick = () => {
   estado.reg = b.dataset.reg; $$("#respuesta .conmutador button").forEach((x) => x.classList.toggle("on", x === b)); tarjetasObservadas();
 }));
-$$("#conm-diag button").forEach((b) => (b.onclick = () => {
-  $("#diagrama").dataset.est = b.dataset.est; $$("#conm-diag button").forEach((x) => x.classList.toggle("on", x === b)); pieDiagrama();
-}));
-function pieDiagrama() {
-  $("#pie-diag").innerHTML = $("#diagrama").dataset.est === "nino"
-    ? "<b>El Niño:</b> los alisios se debilitan, el agua caliente vuelve al este y las lluvias se mudan con ella. Frente al Perú deja de aflorar agua fría: llueve en el desierto, bajan los huaicos y la anchoveta se aleja."
-    : "<b>Año normal:</b> los alisios apilan el agua caliente junto a Indonesia, donde llueve. Frente al Perú aflora agua fría y rica en nutrientes: mar con anchoveta y costa seca.";
-}
-pieDiagrama();
 
 // ---------- 3. sucesos por década ----------
 const decadas = lienzo("#c-dec", (ctx, w, h) => {
   const D0 = 1870, ND = 23, ml = 6, mb = 26, mt = 14, cw = (w - ml * 2) / ND, base = h - mb;
   const pilas = Array.from({ length: ND }, () => []);
-  for (const e of obs.eventos34) pilas[Math.floor((e.pico_t - D0) / 10)]?.push({ n: NIVEL[e.cat], hueco: false });
-  for (const e of destacada().ev) if (!e.abierto) pilas[Math.floor((e.pico_t - D0) / 10)]?.push({ n: NIVEL[e.cat], hueco: true });
+  for (const e of obs.eventos34) pilas[Math.floor((e.pico_t - D0) / 10)]?.push({ n: NIVEL[e.cat], hueco: false, e });
+  for (const e of destacada().ev) if (!e.abierto) pilas[Math.floor((e.pico_t - D0) / 10)]?.push({ n: NIVEL[e.cat], hueco: true, e });
+  decadas.blancos = [];
   const maxPila = Math.max(...pilas.map((p) => p.length)), paso = Math.min((base - mt - 22) / maxPila, 38);
   const rMax = Math.min(cw * 0.42, paso * 0.46);
   const xHoy = ml + ((HOY - D0) / 10) * cw;
@@ -220,13 +287,29 @@ const decadas = lienzo("#c-dec", (ctx, w, h) => {
     const x = ml + (i + 0.5) * cw, dec = D0 + i * 10;
     ctx.strokeStyle = BORDE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ml + i * cw, base); ctx.lineTo(ml + i * cw, base + 5); ctx.stroke();
     if (cw > 36 || dec % 50 === 0) texto(ctx, dec, x, h - 8, { alin: "center", color: dec >= 2030 ? "#fbbf24" : TENUE });
-    pilas[i].forEach((p, j) => punto(ctx, x, base - paso * (j + 0.5) - 2, rMax * (0.5 + p.n * 0.166), p.n, p.hueco));
+    pilas[i].forEach((p, j) => {
+      const y = base - paso * (j + 0.5) - 2, r = rMax * (0.5 + p.n * 0.166);
+      punto(ctx, x, y, r, p.n, p.hueco); decadas.blancos.push({ x, y, r, p });
+      if (decadas.sel === p.e) { ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 7); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke(); }
+    });
   }
   ctx.strokeStyle = "#ffffff55"; ctx.beginPath(); ctx.moveTo(ml, base); ctx.lineTo(w - ml, base); ctx.stroke();
   ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.moveTo(xHoy, mt); ctx.lineTo(xHoy, base); ctx.stroke();
   texto(ctx, "hoy", xHoy - 4, mt + 10, { color: "#fff", alin: "right", peso: 600 });
   texto(ctx, "simulado", xHoy + 5, mt + 10, {});
 });
+{
+  const elegir = (ev) => {
+    const r = decadas.c.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+    const b = (decadas.blancos || []).map((o) => ({ o, d: Math.hypot(o.x - x, o.y - y) - o.r })).sort((a, z) => a.d - z.d)[0];
+    if (!b || b.d > 14) return;
+    const { e, hueco } = b.o.p, a0 = Math.floor(e.inicio), a1 = Math.floor(e.fin - 0.01);
+    decadas.sel = e; decadas.pintar();
+    $("#det-dec").innerHTML = `<b>${a0 === a1 ? a0 : a0 + "-" + String(a1).slice(2)}</b> · Niño ${NOMBRE[e.cat].toLowerCase()} · pico de +${e.pico.toFixed(1)} °C · ${Math.round((e.fin - e.inicio) * 12)} meses` + (hueco ? " · <i>simulado</i>" : e.en_curso ? " · <i>en curso</i>" : "");
+  };
+  decadas.c.addEventListener("click", elegir);
+  decadas.c.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") elegir(ev); });
+}
 $("#lista-fuertes").innerHTML = "Fuertes y muy fuertes (★) desde 1870: " +
   obs.eventos34.filter((e) => e.pico >= 1.5).map((e) => Math.floor(e.pico_t + 0.3) + (e.pico >= 2 ? "★" : "")).join(" · ") +
   ". El año es el del pico; varios se extienden al verano siguiente.";
