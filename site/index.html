@@ -8,7 +8,7 @@
 <meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
 <meta property="og:description" content="156 años de datos y 400 futuros simulados: la frecuencia de El Niño hoy y hacia 2046.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/estilo.css?v=5">
+<link rel="stylesheet" href="css/estilo.css?v=6">
 </head>
 <body>
 
@@ -42,16 +42,23 @@
 </header>
 
 <nav class="indice" aria-label="Secciones">
-  <a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#decadas">Décadas</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
+  <a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#decadas">Décadas</a><a href="#aumenta">¿Aumenta?</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
 </nav>
 
 <main>
+
+<section id="ahora">
+  <h2>El Niño 2026-27, hoy</h2>
+  <p class="intro" id="ahora-txt"></p>
+  <div class="tarjetas" id="ahora-stats"></div>
+  <p class="nota" id="ahora-nota"></p>
+</section>
 
 <section id="conclusion">
   <h2>La conclusión</h2>
   <p class="intro">¿Vendrán con más frecuencia Niños de alto impacto? Probablemente sí, pero más por la lluvia y por dónde vivimos que por el número de Niños.</p>
   <div class="tres">
-    <article style="--c:var(--n1)"><h3>El número de Niños fuertes: no está resuelto</h3><p>Hoy llega uno fuerte cada 10 años. La mayoría de modelos climáticos apunta a algo más (uno cada 8), pero el IPCC no encuentra consenso y algunos estudios proyectan menos. Uno cada 2 años no sale en ningún escenario.</p></article>
+    <article style="--c:var(--n1)"><h3>La intensidad viene subiendo; el futuro no está resuelto</h3><p>El Pacífico es hoy más variable que a mediados del siglo XX y 2026 marca el récord del registro. Con el ritmo de las últimas décadas llega un Niño fuerte cada 8 años. La mayoría de modelos climáticos proyecta algo más, el IPCC no encuentra consenso y algunos estudios proyectan menos. Uno cada 2 años no sale en ningún escenario.</p></article>
     <article style="--c:var(--frio)"><h3>La lluvia de cada Niño: muy probable que aumente</h3><p>Es lo más firme que dice el IPCC: las lluvias asociadas a El Niño serán más variables en la segunda mitad del siglo. El mismo Niño puede traer más agua.</p></article>
     <article style="--c:var(--n3)"><h3>La exposición: es lo que se puede cambiar</h3><p>El daño depende de cuánta gente e infraestructura hay en quebradas y cauces, y de cuánto demora reconstruir. Esto es una lectura de los datos de 2017 y de los avisos actuales, no una proyección publicada.</p></article>
   </div>
@@ -100,6 +107,13 @@
   <p class="intro">Años de espera entre un Niño fuerte (o mayor) y el siguiente. Las barras son 40 000 años simulados con el escenario elegido; las marcas blancas, las esperas que realmente ocurrieron desde 1870.</p>
   <div class="lienzo-caja alto-s"><canvas id="c-hist" aria-label="Distribución de los años de espera entre Niños fuertes"></canvas></div>
   <p class="nota" id="nota-hist"></p>
+</section>
+
+<section id="aumenta">
+  <h2>¿Está aumentando la intensidad?</h2>
+  <p class="intro">Sí en los datos; la causa todavía no se puede probar con ellos. La línea roja mide qué tan fuertes son las oscilaciones del Pacífico central en ventanas de 30 años.</p>
+  <div class="lienzo-caja alto-s"><canvas id="c-sd" aria-label="Variabilidad del Niño 3.4 en ventanas de 30 años desde 1885"></canvas></div>
+  <p class="nota" id="nota-sd"></p>
 </section>
 
 <section id="futuros">
@@ -165,11 +179,11 @@
 <section id="metodo">
   <h2>Cómo se hizo y qué no dice</h2>
   <ol class="pasos">
-    <li><b>Datos</b><span>Temperatura del mar HadISST, 1870-2026 (NOAA PSL)</span></li>
+    <li><b>Datos</b><span>Temperatura del mar HadISST, 1870-2026, y NOAA CPC para los últimos meses</span></li>
     <li><b>Sin calentamiento</b><span>Anomalía contra una climatología móvil de 31 años</span></li>
     <li><b>Eventos</b><span>≥ 0.5 °C durante 5 meses; categoría según el pico</span></li>
     <li><b>Modelo</b><span>Oscilador de recarga con ruido, calibrado a 1950-2025</span></li>
-    <li><b>Futuros</b><span>400 corridas desde octubre de 2026, por escenario</span></li>
+    <li><b>Futuros</b><span>400 corridas desde el último mes observado, por escenario</span></li>
   </ol>
   <div class="tabla-caja"><table id="t-valid"></table></div>
   <ul class="limites">
@@ -191,8 +205,8 @@
   <p>Carlos Cárdenas Fernández · <a href="https://unimauro.github.io">unimauro.github.io</a> · Elaborado con apoyo de IA. Datos al <span id="f-fecha"></span>.</p>
 </footer>
 
-<script type="module" src="js/app.js?v=5"></script>
-<script type="module" src="js/oceano.js?v=5"></script>
-<script type="module" src="js/mapa.js?v=5"></script>
+<script type="module" src="js/app.js?v=6"></script>
+<script type="module" src="js/oceano.js?v=6"></script>
+<script type="module" src="js/mapa.js?v=6"></script>
 </body>
 </html>

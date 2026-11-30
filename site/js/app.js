@@ -17,12 +17,12 @@ const ANIOS_F = FIN - 2027;
 
 const ESC = {
   menos: { nombre: "Menos variable (−9 %)", k: 0.88, nota: "Supuesto: el Pacífico se vuelve 9 % menos variable, como proyectan algunos estudios para un calentamiento fuerte o ya estabilizado (Wengel et al. 2021; Callahan et al. 2021). El signo del cambio no está resuelto." },
-  hist: { nombre: "Clima histórico", k: 1, nota: "El Pacífico se sigue comportando como entre 1950 y 2025. Es la línea de base: lo que ya es normal." },
-  inter: { nombre: "Más variable (+9 %)", k: mod.escala_ruido["1.5"], nota: "Supuesto: el Pacífico se vuelve 9 % más variable. Es del orden de lo que promedian los modelos climáticos para este siglo. Con eso, los Niños muy fuertes salen 1.5 veces más frecuentes." },
-  altas: { nombre: "Mucho más variable (+17 %)", k: mod.escala_ruido["2.0"], nota: "Supuesto: la variabilidad sube 17 %, más que el promedio de los modelos. Los Niños muy fuertes se duplican. Es una cota alta, no la proyección central." },
+  hist: { nombre: "Promedio 1950-2025", k: 1, nota: "El Pacífico se comporta como el promedio de 1950 a 2025. Es la calibración del modelo, pero queda por debajo de lo observado en las últimas décadas." },
+  inter: { nombre: "Como las últimas décadas (+9 %)", k: mod.escala_ruido["1.5"], nota: "El Pacífico sigue tan variable como desde 1990: entre 5 % y 15 % más que el promedio 1950-2025, según la ventana que se mida. También es del orden de lo que promedian los modelos climáticos para este siglo." },
+  altas: { nombre: "Si sigue subiendo (+17 %)", k: mod.escala_ruido["2.0"], nota: "Supuesto: la variabilidad sigue subiendo hasta 17 % sobre el promedio 1950-2025, algo más que los últimos 30 años con 2026 incluido. Es una cota alta, no la proyección central." },
   estres: { nombre: "Prueba de estrés", k: 1.4, nota: "No es una proyección. Sube la energía del Pacífico más allá de lo que plantea la literatura para ver cuánto haría falta para tener un Niño fuerte cada pocos años." },
 };
-const estado = { esc: "hist", destacado: 0, reg: "34", rec: 5 };
+const estado = { esc: "inter", destacado: 0, reg: "34", rec: 5 };
 
 // ---------- simulación (con caché por nivel de energía) ----------
 const cacheF = new Map(), cacheL = new Map();
@@ -46,6 +46,17 @@ function esperasLargas(k) {
   for (const e of eventos(x, 0)) if (e.pico >= 1.5) { if (ant !== null) g.push(e.pico_t - ant); ant = e.pico_t; }
   cacheL.set(id, g);
   return g;
+}
+const cache3 = new Map();
+function cada3(k) { // cada cuántos años el modelo produce un pico trimestral de +3 °C o más
+  const id = k.toFixed(3);
+  if (!cache3.has(id)) { const A = 60000, x = media3(simular(P, k, A * 12, 0, 0, 0, crearRng(31))); cache3.set(id, A / Math.max(1, eventos(x, 0).filter((e) => e.pico >= 3).length)); }
+  return cache3.get(id);
+}
+function enCurso(k) { // cómo termina, en cada futuro, el Niño que hoy está en curso
+  const o = obs.eventos34.find((e) => e.en_curso), c = futuros(k).map((f) => f.ev.find((e) => e.abierto)).filter(Boolean);
+  const pico = c.map((e) => Math.max(e.pico, o ? o.pico : 0)).sort((a, b) => a - b), fin = c.map((e) => e.fin).sort((a, b) => a - b), q = (v, p) => v[Math.floor(v.length * p)];
+  return { o, pico: [q(pico, 0.1), q(pico, 0.5), q(pico, 0.9)], fin: [q(fin, 0.1), q(fin, 0.5), q(fin, 0.9)] };
 }
 function resumen(k) {
   const c = futuros(k);
@@ -112,7 +123,7 @@ const valorEn = (t) => (t < HOY ? serieObs[Math.round((t - obs.inicio) * 12)] : 
 const heroe = lienzo("#c-hero", (ctx, w, h) => {
   const ml = 4, mr = 4, mt = 22, mb = 24, A0 = vista.a, A1 = vista.b, span = A1 - A0, completo = span > LIM[1] - LIM[0] - 1;
   const X = (t) => ml + ((t - A0) / span) * (w - ml - mr);
-  const Y = (v) => mt + ((3.2 - v) / 5.8) * (h - mt - mb);
+  const Y = (v) => mt + ((4.0 - v) / 6.6) * (h - mt - mb);
   const y0 = Y(0), xHoy = X(HOY), xLim = completo ? X(A0 + avance * span) : w - mr;
   const paso = span > 150 ? 20 : span > 70 ? 10 : span > 30 ? 5 : span > 12 ? 2 : 1, pxPaso = (paso / span) * w;
   ctx.lineWidth = 1; ctx.strokeStyle = BORDE;
@@ -147,10 +158,10 @@ const heroe = lienzo("#c-hero", (ctx, w, h) => {
   const marca = (e, hueco) => {
     if (e.pico < (cerca ? 0.5 : 1) || e.pico_t < A0 || e.pico_t > A1) return;
     const n = NIVEL[e.cat]; punto(ctx, X(e.pico_t), Y(e.pico) - 5, n + 2 + (cerca ? 1 : 0), n, hueco);
-    if (n === 3 || (n === 2 && (ancho || span < 130)) || cerca) texto(ctx, Math.floor(e.pico_t + 0.3), X(e.pico_t), Y(e.pico) - 14, { color: hueco ? TENUE : TINTA, tam: 10, alin: "center" });
+    if (n === 3 || (n === 2 && (ancho || span < 130)) || cerca) texto(ctx, e.en_curso ? "2026 ↑" : e.abierto ? "" : Math.floor(e.pico_t + 0.3), X(e.pico_t), Y(e.pico) - 14, { color: hueco ? TENUE : TINTA, tam: 10, alin: e.en_curso ? "right" : "center", peso: e.en_curso ? 700 : 400 });
   };
   for (const e of obs.eventos34) marca(e, false);
-  for (const e of d.ev) if (!e.abierto) marca(e, true);
+  for (const e of d.ev) if (!e.abierto || e.pico > (obs.eventos34.find((x) => x.en_curso)?.pico ?? 9)) marca(e, true);
   if (HOY > A0 && HOY < A1) {
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xHoy, mt - 6); ctx.lineTo(xHoy, h - mb); ctx.stroke();
     texto(ctx, "hoy", xHoy - 5, mt + 2, { color: "#fff", alin: "right", peso: 600 });
@@ -350,10 +361,10 @@ function tarjetasFuturo() {
   const s = resumen(kActual()), b = resumen(1), dif = estado.esc !== "hist";
   const t = (k, v, d, n) => `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
   $("#stats").innerHTML =
-    t("Niño fuerte o mayor", `${f1(s.cadaF)} <small>años</small>`, dif ? `con clima histórico: cada <b>${f1(b.cadaF)}</b>` : "uno cada tantos años, en promedio", 2) +
-    t("Muy fuerte, como 2026", `${f1(s.cadaMF)} <small>años</small>`, dif ? `con clima histórico: cada <b>${f1(b.cadaMF)}</b>` : "uno cada tantos años, en promedio", 3) +
+    t("Niño fuerte o mayor", `${f1(s.cadaF)} <small>años</small>`, dif ? `con el promedio 1950-2025: cada <b>${f1(b.cadaF)}</b>` : "uno cada tantos años, en promedio", 2) +
+    t("Muy fuerte (pico de +2 °C)", `${f1(s.cadaMF)} <small>años</small>`, dif ? `con el promedio 1950-2025: cada <b>${f1(b.cadaMF)}</b>` : "uno cada tantos años, en promedio", 3) +
     t("Niños fuertes de aquí a 2046", `${s.med46} <small>(${s.p10} a ${s.p90})</small>`, "mediana y rango de 8 de cada 10 futuros", 1) +
-    t("Otro muy fuerte antes de 2046", pct(s.pMF46), dif ? `con clima histórico: <b>${pct(b.pMF46)}</b>` : "probabilidad de al menos uno", 0);
+    t("Tan fuerte como 2026 (+3 °C)", `${Math.round(cada3(kActual()))} <small>años</small>`, `uno cada tantos años · otro muy fuerte antes de 2046: <b>${pct(s.pMF46)}</b>`, 0);
   $("#nota-esc").textContent = ESC[estado.esc].nota;
 }
 
@@ -397,7 +408,42 @@ $("#r-k").oninput = (e) => {
   ESC.estres.k = +e.target.value; $("#v-k").textContent = "+" + Math.round((ESC.estres.k - 1) * 100) + " %";
   cancelAnimationFrame(pendiente); pendiente = requestAnimationFrame(pintarTodo);
 };
+const MESL = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
+const fechaL = (t) => `${MESL[Math.round((t % 1) * 12) % 12]} de ${Math.floor(t + 1e-6)}`;
+function seccionHoy() {
+  const r = enCurso(kActual()), o = r.o;
+  if (!o) { $("#ahora").hidden = true; return; }
+  const previos = obs.eventos34.filter((e) => !e.en_curso).sort((a, b) => b.pico - a.pico), costa = obs.eventos12.find((e) => e.en_curso), costaPrev = obs.eventos12.filter((e) => !e.en_curso).sort((a, b) => b.pico - a.pico)[0];
+  const ext = obs.extension.meses, ult = ext[ext.length - 1], record = o.pico > previos[0].pico;
+  const an = (e) => `${Math.floor(e.inicio)}-${String(Math.floor(e.fin - 0.01)).slice(2)}`;
+  $("#ahora-txt").innerHTML = `El Pacífico central está <b>+${o.pico.toFixed(1)} °C</b> sobre lo normal (promedio de los dos últimos meses). ` +
+    (record ? `Es el valor más alto de los 156 años de este registro: supera a ${an(previos[0])} (+${previos[0].pico.toFixed(1)}) y a ${an(previos[1])} (+${previos[1].pico.toFixed(1)}).` : `El máximo del registro es ${an(previos[0])} (+${previos[0].pico.toFixed(1)}).`) +
+    (costa ? ` Frente a Piura y Tumbes el mar está <b>+${costa.pico.toFixed(1)} °C</b>; en ${an(costaPrev)} llegó a +${costaPrev.pico.toFixed(1)}.` : "");
+  const t = (k, v, d, n) => `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  $("#ahora-stats").innerHTML =
+    t("Pacífico central, hoy", `+${o.pico.toFixed(1)} <small>°C</small>`, `${an(previos[0])}: +${previos[0].pico.toFixed(1)} · 1997-98: +${obs.eventos34.find((e) => Math.floor(e.pico_t) === 1997).pico.toFixed(1)}`, 3) +
+    (costa ? t("Costa norte del Perú, hoy", `+${costa.pico.toFixed(1)} <small>°C</small>`, `${an(costaPrev)}: +${costaPrev.pico.toFixed(1)}`, 2) : "") +
+    t("Pico según el modelo", `+${r.pico[1].toFixed(1)} <small>°C</small>`, `entre +${r.pico[0].toFixed(1)} y +${r.pico[2].toFixed(1)} en 8 de cada 10 futuros`, 1) +
+    t("Terminaría hacia", fechaL(r.fin[1]).replace(" de ", " "), `entre ${fechaL(r.fin[0])} y ${fechaL(r.fin[2])}`, 0);
+  $("#ahora-nota").innerHTML = `Datos: HadISST hasta ${obs.extension.hadisst_hasta}, completados con NOAA CPC (${ext.map((m) => m.mes + ": " + m.tipo).join("; ")}). El último mes es provisional y el índice oficial de la NOAA puede diferir en décimas. El pico y la fecha de término salen del modelo estadístico de esta página, que rara vez produce un mar tan caliente en esta época del año (${(mod.condicion_inicial.frac_modelo_sobre_T * 100).toFixed(0)} % de sus Niños fuertes): es una extrapolación, no un pronóstico oficial. Para el pronóstico, ver ENFEN y NOAA.`;
+}
+const lienzoSd = lienzo("#c-sd", (ctx, w, h) => {
+  const d = obs.sd30, b = mod.sd30_modelo, ml = 34, mr = 12, mt = 16, mb = 26, A0 = d[0][0], A1 = d[d.length - 1][0] + 1;
+  const X = (a) => ml + ((a - A0) / (A1 - A0)) * (w - ml - mr), Y = (v) => mt + ((1.0 - v) / 0.5) * (h - mt - mb);
+  ctx.fillStyle = "#38bdf81f"; ctx.fillRect(ml, Y(b.p95), w - ml - mr, Y(b.p05) - Y(b.p95));
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = "#38bdf8aa"; ctx.beginPath(); ctx.moveTo(ml, Y(b.p50)); ctx.lineTo(w - mr, Y(b.p50)); ctx.stroke(); ctx.setLineDash([]);
+  texto(ctx, "rango que el modelo produce por azar (9 de cada 10 ventanas)", ml + 6, Y(b.p95) + 13, { color: "#7dd3fc", tam: 10 });
+  for (const v of [0.6, 0.7, 0.8, 0.9]) { ctx.strokeStyle = BORDE; ctx.beginPath(); ctx.moveTo(ml, Y(v)); ctx.lineTo(w - mr, Y(v)); ctx.stroke(); texto(ctx, v.toFixed(1), ml - 6, Y(v) + 4, { alin: "right" }); }
+  for (let a = 1900; a < A1; a += 20) texto(ctx, a, X(a), h - 8, { alin: "center" });
+  ctx.beginPath(); d.forEach(([a, v], i) => (i ? ctx.lineTo(X(a), Y(v)) : ctx.moveTo(X(a), Y(v)))); ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.5; ctx.stroke();
+  const [au, vu] = d[d.length - 1], min = d.reduce((m, x) => (x[1] < m[1] ? x : m));
+  ctx.beginPath(); ctx.arc(X(au), Y(vu), 5, 0, 7); ctx.fillStyle = "#fff"; ctx.fill();
+  texto(ctx, `${vu.toFixed(2)} °C`, X(au) - 8, Y(vu) - 8, { alin: "right", color: TINTA, peso: 700, tam: 12 });
+  texto(ctx, `${min[1].toFixed(2)}`, X(min[0]), Y(min[1]) + 16, { alin: "center", color: TINTA, tam: 11 });
+  $("#nota-sd").innerHTML = `Cada punto es la variabilidad del Pacífico central en los 30 años alrededor de esa fecha. Bajó hasta <b>${min[1].toFixed(2)} °C</b> hacia ${min[0]} y hoy está en <b>${vu.toFixed(2)} °C</b>, el valor más alto del registro: <b>${Math.round((vu / min[1] - 1) * 100)} % más</b>. La intensidad sí viene subiendo desde mediados del siglo XX. Lo que estos datos no permiten afirmar es la causa: el modelo calibrado, sin ningún cambio climático, produce por azar ventanas de 30 años entre ${b.p05.toFixed(2)} y ${b.p95.toFixed(2)} °C, y lo observado todavía cabe en ese rango. Un siglo y medio de datos no alcanza para separar la tendencia del azar.`;
+});
 function pintarTodo() {
+  seccionHoy();
   $$(".esc-chips button").forEach((b) => b.classList.toggle("on", b.dataset.esc === estado.esc));
   $("#estres").hidden = estado.esc !== "estres";
   lienzos.forEach((l) => l.pintar());

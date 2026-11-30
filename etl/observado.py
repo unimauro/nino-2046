@@ -51,7 +51,45 @@ def anomalia_movil(serie, ventana=31):
 def media3(x):
     y = np.full_like(x, np.nan)
     y[1:-1] = (x[:-2] + x[1:-1] + x[2:]) / 3
+    y[-1] = (x[-2] + x[-1]) / 2  # último mes: promedio provisional de dos meses
     return y
+
+
+MESES3 = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+
+
+def extender(a0, n34, n12):
+    """HadISST se publica con retraso. Se completa con NOAA CPC (OISST): meses ya
+    publicados y, para el mes en curso, el promedio de las semanas disponibles.
+    Se corrige la diferencia media entre ambas series en los últimos 24 meses comunes."""
+    cpc = {}
+    for ln in (RAW / "sstoi.indices").read_text().splitlines()[1:]:
+        p = ln.split()
+        cpc[(int(p[0]), int(p[1]))] = (float(p[3]), float(p[9]))  # anomalías Niño 1+2 y Niño 3.4
+    sem = {}
+    for ln in (RAW / "wksst9120.for").read_text().splitlines()[4:]:
+        f = ln.split()
+        if len(f) == 9:
+            clave = (int(f[0][5:9]), MESES3.index(f[0][2:5]) + 1)
+            sem.setdefault(clave, []).append((float(f[2]), float(f[6])))
+    n = len(n34)
+    comunes = [(i, cpc[(a0 + i // 12, i % 12 + 1)]) for i in range(n - 24, n) if (a0 + i // 12, i % 12 + 1) in cpc]
+    d12 = float(np.mean([n12[i] - c[0] for i, c in comunes]))
+    d34 = float(np.mean([n34[i] - c[1] for i, c in comunes]))
+    extra, i = [], n
+    while True:
+        clave = (a0 + i // 12, i % 12 + 1)
+        if clave in cpc:
+            v, tipo = cpc[clave], "mensual NOAA CPC"
+        elif len(sem.get(clave, [])) >= 3:
+            v, tipo = tuple(np.mean(sem[clave], axis=0)), f"promedio de {len(sem[clave])} semanas NOAA CPC (provisional)"
+        else:
+            break
+        n12 = np.append(n12, v[0] + d12)
+        n34 = np.append(n34, v[1] + d34)
+        extra.append({"mes": f"{clave[0]}-{clave[1]:02d}", "tipo": tipo, "n34": round(v[1] + d34, 2), "n12": round(v[0] + d12, 2)})
+        i += 1
+    return n34, n12, {"hadisst_hasta": f"{a0 + (n - 1) // 12}-{(n - 1) % 12 + 1:02d}", "ajuste_n34": round(d34, 2), "ajuste_n12": round(d12, 2), "meses": extra}
 
 
 def eventos(idx, a0, umbral, min_meses, categorias):
@@ -90,8 +128,13 @@ CAT_12 = [(3.0, "extraordinario"), (1.7, "fuerte"), (1.0, "moderado"), (0.4, "de
 def main():
     a0, n34 = leer_psl("nino34.long.anom.data")
     _, n12 = leer_psl("nino12.long.anom.data")
-    i34 = media3(anomalia_movil(n34))
+    n34, n12, extension = extender(a0, n34, n12)
+    m34 = anomalia_movil(n34)
+    i34 = media3(m34)
     i12 = media3(anomalia_movil(n12))
+    # ¿está aumentando la intensidad? desviación estándar en ventanas móviles de 30 años
+    sd30 = [[a0 + k // 12 + 15, round(float(np.nanstd(i34[k : k + 360])), 3)] for k in range(0, len(i34) - 360 + 1, 12)]
+    sd30.append([round(a0 + (len(i34) - 180) / 12, 1), round(float(np.nanstd(i34[-360:])), 3)])
     ev34 = eventos(i34, a0, 0.5, 5, CAT_34)
     ev12 = eventos(i12, a0, 0.4, 3, CAT_12)
 
@@ -101,6 +144,9 @@ def main():
     datos = {
         "fuente": "HadISST (NOAA PSL), anomalía re-anclada a climatología móvil de 31 años; media móvil de 3 meses",
         "inicio": a0,
+        "extension": extension,
+        "ultimo_mensual_n34": round(float(m34[-1]), 2),
+        "sd30": sd30,
         "n34": r(i34),
         "n12": r(i12),
         "eventos34": ev34,
