@@ -148,6 +148,10 @@ async function cargar() {
   $("#calor-ev").innerHTML = anom.eventos.map((e, i) => `<button data-i="${i}">${e.id === "2026" ? "2026 (en curso)" : e.id}</button>`).join("");
   const q = new URLSearchParams(location.search).get("calor"), iq = anom.eventos.findIndex((e) => e.id === q);
   est.ev = iq >= 0 ? iq : 1; est.cargado = true; $("#calor-estado").textContent = "";
+  if (iq >= 0) { // enlace directo: abrir en el mes de mayor calor del evento
+    const cs = anom.eventos[iq].cuadros; let mx = -1e9;
+    cs.forEach((q, i) => { const m = Math.max(...q.filter((v) => v !== null)); if (m > mx) { mx = m; est.mes = i; } });
+  }
   marcar(); leyenda(); medir(); pintar();
   if (!quieto && iq < 0) reproducir();
 }

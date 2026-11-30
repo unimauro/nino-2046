@@ -322,8 +322,8 @@ const decadas = lienzo("#c-dec", (ctx, w, h) => {
   decadas.c.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") elegir(ev); });
 }
 $("#lista-fuertes").innerHTML = "Fuertes y muy fuertes (★) desde 1870: " +
-  obs.eventos34.filter((e) => e.pico >= 1.5).map((e) => Math.floor(e.pico_t + 0.3) + (e.pico >= 2 ? "★" : "")).join(" · ") +
-  ". El año es el del pico; varios se extienden al verano siguiente.";
+  obs.eventos34.filter((e) => e.pico >= 1.5).map((e) => Math.floor(Math.round(e.pico_t * 12) / 12) + (e.pico >= 2 ? "★" : "") + (e.en_curso ? " (en curso)" : "")).join(" · ") +
+  ". El año es el del mes de mayor temperatura; varios se extienden al verano siguiente.";
 
 // ---------- 4. histograma de esperas ----------
 const esperasObs = (() => { const t = obs.eventos34.filter((e) => e.pico >= 1.5).map((e) => e.pico_t); return t.slice(1).map((v, i) => v - t[i]); })();
