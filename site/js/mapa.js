@@ -38,8 +38,8 @@ function pintar() {
   proy = proyeccion();
   const peru = est.vista === "peru";
   for (const p of mundo.paises) for (const a of p.poligonos) {
-    trazar(a); ctx.fillStyle = peru && p.iso3 === "PER" ? "#0c1e2e" : "#14293a"; ctx.fill();
-    ctx.strokeStyle = "#274459"; ctx.lineWidth = 0.6; ctx.stroke();
+    trazar(a); ctx.fillStyle = peru && p.iso3 === "PER" ? "#0c1e2e" : "#1d3a50"; ctx.fill();
+    ctx.strokeStyle = "#35566e"; ctx.lineWidth = 0.6; ctx.stroke();
   }
   if (peru) {
     for (const d of zp.departamentos) for (const a of d.poligonos) {

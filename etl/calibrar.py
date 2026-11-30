@@ -126,8 +126,9 @@ def main():
     print(f"modelo:    sd={sd:.3f} asim={sk:.3f} ac12={ac:.3f} tasas/siglo={np.round(t, 1)}")
     print("parámetros:", np.round(p, 4).tolist())
 
-    # Escenarios futuros: escalar el forzamiento (s) para que los muy fuertes (>=2.0)
-    # se multipliquen por el factor indicado (Cai et al. 2014: x2 bajo emisiones altas).
+    # Escenarios futuros (supuestos, no proyecciones): escalar el forzamiento (s) para que
+    # los muy fuertes (>=2.0) se multipliquen por 1.5 y por 2. Equivale a +9 % y +17 % de
+    # desviación estándar. Ver docs/ciencia.md para la relación con la literatura.
     def factor_muy_fuerte(k):
         q = p.copy()
         q[5] *= k

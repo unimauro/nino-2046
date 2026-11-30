@@ -16,9 +16,10 @@ const FIN = 2101, MESES = Math.round((FIN - T0F) * 12), N = 400, HOY = T0F;
 const ANIOS_F = FIN - 2027;
 
 const ESC = {
+  menos: { nombre: "Menos variable (−9 %)", k: 0.88, nota: "Supuesto: el Pacífico se vuelve 9 % menos variable, como proyectan algunos estudios para un calentamiento fuerte o ya estabilizado (Wengel et al. 2021; Callahan et al. 2021). El signo del cambio no está resuelto." },
   hist: { nombre: "Clima histórico", k: 1, nota: "El Pacífico se sigue comportando como entre 1950 y 2025. Es la línea de base: lo que ya es normal." },
-  inter: { nombre: "Intermedio ×1.5", k: mod.escala_ruido["1.5"], nota: "Supuesto: los Niños muy fuertes se vuelven 1.5 veces más frecuentes. Un punto medio entre no cambiar y el escenario de emisiones altas." },
-  altas: { nombre: "Emisiones altas ×2", k: mod.escala_ruido["2.0"], nota: "Supuesto: los Niños muy fuertes se duplican, como proyectan Cai et al. (2014) para los eventos extremos si las emisiones siguen altas." },
+  inter: { nombre: "Más variable (+9 %)", k: mod.escala_ruido["1.5"], nota: "Supuesto: el Pacífico se vuelve 9 % más variable. Es del orden de lo que promedian los modelos climáticos para este siglo. Con eso, los Niños muy fuertes salen 1.5 veces más frecuentes." },
+  altas: { nombre: "Mucho más variable (+17 %)", k: mod.escala_ruido["2.0"], nota: "Supuesto: la variabilidad sube 17 %, más que el promedio de los modelos. Los Niños muy fuertes se duplican. Es una cota alta, no la proyección central." },
   estres: { nombre: "Prueba de estrés", k: 1.4, nota: "No es una proyección. Sube la energía del Pacífico más allá de lo que plantea la literatura para ver cuánto haría falta para tener un Niño fuerte cada pocos años." },
 };
 const estado = { esc: "hist", destacado: 0, reg: "34", rec: 5 };
@@ -189,8 +190,8 @@ function tarjetasObservadas() {
   const f34 = obs.eventos34.filter((e) => e.pico_t >= 1950 && e.pico >= 1.5);
   const juntos = f34.filter((a) => obs.eventos12.some((b) => b.pico >= 1.7 && b.inicio < a.fin && b.fin > a.inicio)).length;
   $("#nota-reg").innerHTML = costa
-    ? `Índice Niño 1+2 con umbrales tipo ICEN del ENFEN (0.4 / 1.0 / 1.7 / 3.0 °C), recalculado aquí con HadISST: es una aproximación, no el ICEN oficial. Los tres extraordinarios son 1982-83, 1997-98 y 2026 (en curso). De los ${f34.length} Niños fuertes del Pacífico central desde 1950, <b>${juntos}</b> coincidieron con un evento fuerte o extraordinario en la costa.`
-    : `Umbrales del pico trimestral: 0.5 / 1.0 / 1.5 / 2.0 °C. Muy fuertes desde 1950: 1982-83, 1997-98, 2015-16 y 2026 (en curso). El promedio engaña: entre dos Niños fuertes han pasado desde menos de 3 hasta 15 años.`;
+    ? `Índice Niño 1+2 recalculado aquí con HadISST. Umbrales usados en esta página: 0.4 / 1.0 / 1.7 / 3.0 °C, al estilo del ICEN de 2012; el ENFEN cambió en 2024 a categorías por percentiles, así que esto es una aproximación y no el ICEN oficial. Los tres extraordinarios son 1982-83, 1997-98 y 2026 (en curso). De los ${f34.length} Niños fuertes del Pacífico central desde 1950, <b>${juntos}</b> coincidieron con un evento fuerte o extraordinario en la costa.`
+    : `Umbrales del pico trimestral: 0.5 / 1.0 / 1.5 / 2.0 °C. Muy fuertes desde 1950: 1982-83, 1997-98, 2015-16 y 2026 (en curso, categoría provisional). El promedio engaña: entre dos Niños fuertes han pasado desde menos de 3 hasta 15 años.`;
 }
 $$("#respuesta .conmutador button").forEach((b) => (b.onclick = () => {
   estado.reg = b.dataset.reg; $$("#respuesta .conmutador button").forEach((x) => x.classList.toggle("on", x === b)); tarjetasObservadas();
@@ -275,8 +276,8 @@ function tarjetasFuturo() {
 
 // ---------- 6. recuperación ----------
 const recup = lienzo("#c-rec", (ctx, w, h) => {
-  const ids = ["hist", "inter", "altas", ...(estado.esc === "estres" ? ["estres"] : [])];
-  const ml = w < 520 ? 118 : 160, mr = 46, mt = 30, fila = (h - mt - 8) / ids.length, X = (p) => ml + p * (w - ml - mr);
+  const ids = ["menos", "hist", "inter", "altas", ...(estado.esc === "estres" ? ["estres"] : [])];
+  const ml = w < 520 ? 150 : 190, mr = 46, mt = 30, fila = (h - mt - 8) / ids.length, X = (p) => ml + p * (w - ml - mr);
   texto(ctx, "Probabilidad de un golpe sobre golpe", ml, 14, { color: TINTA, peso: 600 });
   ids.forEach((id, i) => {
     const r = recuperacion(ESC[id].k, estado.rec), y = mt + i * fila, bh = Math.min(16, fila / 2 - 5);
