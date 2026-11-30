@@ -30,7 +30,7 @@ const c = $("#c-ysi"), ctx = c.getContext("2d");
 let W = 0, H = 0;
 function pintar() {
   if (!W) return;
-  const R = CL[est.reg], clim = R.clim[est.mes], abs = clim + est.anom, rec = R.record_abs[0];
+  const R = CL[est.reg], M = REG[est.reg], clim = R.clim[est.mes], abs = clim + est.anom, rec = R.record_abs[0];
   const ml = 14, mr = 14, T0 = 18, T1 = 38, X = (t) => ml + ((Math.min(T1, Math.max(T0, t)) - T0) / (T1 - T0)) * (W - ml - mr), yb = H * 0.52, hb = 18;
   ctx.clearRect(0, 0, W, H);
   // barra de temperatura
@@ -43,8 +43,8 @@ function pintar() {
   txt(`récord medido: ${rec.toFixed(1)} °C (${fecha(R.record_abs[1])})`, X(rec) + 5, yb - 18, { tam: 11, color: "#fff" });
   txt("nunca medido →", X(rec) + 5, yb + 30, { tam: 10.5, color: "#cbd5e1" });
   // umbral de lluvias / convección
-  ctx.strokeStyle = "#7dd3fc"; ctx.beginPath(); ctx.moveTo(X(R.umbral[0]), yb - 14); ctx.lineTo(X(R.umbral[0]), yb + 14); ctx.stroke();
-  txt(`~${R.umbral[0]} °C`, X(R.umbral[0]), yb + 30, { tam: 10.5, color: "#7dd3fc", alin: "center" });
+  ctx.strokeStyle = "#7dd3fc"; ctx.beginPath(); ctx.moveTo(X(M.umbral[0]), yb - 14); ctx.lineTo(X(M.umbral[0]), yb + 14); ctx.stroke();
+  txt(`~${M.umbral[0]} °C`, X(M.umbral[0]), yb + 30, { tam: 10.5, color: "#7dd3fc", alin: "center" });
   // hitos históricos
   const hitos = Object.entries(R.hitos).sort((a, b) => a[1][0] - b[1][0]);
   hitos.forEach(([k, [t]], i) => {
@@ -80,7 +80,7 @@ function veredicto() {
     texto = `<b>Nunca medido.</b> ${abs.toFixed(1)} °C supera el récord de ${rec.toFixed(1)} °C (${fecha(R.record_abs[1])}). No hay antecedente para estimar cuánta lluvia traería; sobre el umbral, un mar más caliente alimenta más lluvia, así que lo razonable es esperar más que en el peor caso conocido.`;
   } else {
     nivel = "fuera";
-    texto = `<b>Muy por encima de todo lo medido.</b> ${abs.toFixed(1)} °C es ${(abs - rec).toFixed(1)} °C más que el récord de esta zona desde 1982. En el registro de 156 años no hay nada parecido y el modelo de esta página no puede decir cómo se comportaría la atmósfera: sería territorio desconocido.`;
+    texto = `<b>Muy por encima de todo lo medido.</b> ${abs.toFixed(1)} °C es ${(abs - rec).toFixed(1)} °C más que el récord de esta zona desde 1982. Desde que hay mediciones satelitales no se registró nada parecido, y el modelo de esta página no puede decir cómo se comportaría la atmósfera: sería territorio desconocido.`;
   }
   if (est.reg === "n12" && (est.mes < 1 || est.mes > 4)) texto += ` <i>Ojo: las grandes lluvias de la costa norte se concentran de febrero a abril, cuando el mar ya está caliente por la estación; en ${MESL[est.mes]} la misma anomalía pesa distinto.</i>`;
   $("#ysi-ver").innerHTML = `<p class="ver ${nivel}">${texto}</p>`;
