@@ -133,6 +133,21 @@
   <p class="nota" id="nota-rec"></p>
 </section>
 
+<section id="zonas">
+  <h2>Dónde golpea</h2>
+  <p class="intro">El Niño no afecta a todos por igual ni de la misma forma: donde a unos les llueve de más, a otros les deja sin agua. Estas son las zonas con impacto documentado y lo que ya les pasó. Toca una zona o elígela en la lista.</p>
+  <div class="conmutador" id="conm-mapa">
+    <button data-vista="mundo">Mundo</button>
+    <button data-vista="latam">Latinoamérica</button>
+    <button data-vista="peru">Perú</button>
+  </div>
+  <div class="lienzo-caja alto-mapa"><canvas id="c-mapa" aria-label="Mapa de zonas afectadas por El Niño"></canvas></div>
+  <div class="leyenda ley-mapa" id="zona-leyenda"></div>
+  <div class="chips" id="zona-lista"></div>
+  <article class="ficha" id="zona-ficha" aria-live="polite"></article>
+  <p class="nota" id="zona-nota"></p>
+</section>
+
 <section id="costo">
   <h2>Lo que ya costó</h2>
   <div class="costos">
@@ -180,5 +195,6 @@
 </footer>
 
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/mapa.js"></script>
 </body>
 </html>

@@ -90,6 +90,19 @@ caption { text-align: left; color: var(--tenue); font-size: 0.82rem; padding-bot
 
 footer { max-width: 1180px; margin: 50px auto 0; padding: 22px 16px 40px; border-top: 1px solid var(--borde); color: var(--tenue); font-size: 0.82rem; }
 
+.alto-mapa { height: clamp(300px, 62vw, 560px); }
+.alto-mapa canvas { cursor: pointer; }
+.ley-mapa { display: flex; margin: 10px 0; gap: 4px 14px; }
+.ley-mapa .p { margin: 0 5px 0 0; }
+.ficha { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 16px; margin-top: 4px; }
+.ficha p { margin: 8px 0; color: var(--tenue); font-size: 0.94rem; }
+.ficha ul { margin: 8px 0 0; padding-left: 18px; font-size: 0.92rem; }
+.ficha li { margin-bottom: 8px; } .ficha small { color: var(--tenue); font-size: 0.78rem; }
+.etqs { display: flex; flex-wrap: wrap; gap: 6px; }
+.etq { font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--c, var(--borde)); color: var(--c, var(--tenue)); }
+.insig { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 1px 6px; border-radius: 4px; border: 1px solid #2f8f5b; color: #6ee7a8; white-space: nowrap; }
+.insig.referencial { border-color: #8a6d1d; color: #fcd34d; } .insig.sin_dato { border-color: var(--borde); color: var(--tenue); }
+
 @media (min-width: 760px) {
   .hero { padding-top: 56px; }
   .tarjetas { grid-template-columns: repeat(4, 1fr); }
