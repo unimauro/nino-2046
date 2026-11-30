@@ -12,7 +12,8 @@ let W = 0, H = 0, rej = null;
 const hoja = document.createElement("canvas"), hctx = hoja.getContext("2d");
 
 // Paleta divergente apta para daltonismo (azules fríos, blanco neutro, amarillo→rojo→púrpura cálidos)
-const PAL_ANOM = [[-3, [33, 102, 172]], [-1.5, [103, 169, 207]], [-0.5, [209, 229, 240]], [0, [247, 247, 247]], [0.5, [254, 224, 144]], [1.5, [253, 174, 97]], [2.5, [244, 109, 67]], [3.5, [215, 48, 39]], [5, [165, 0, 38]], [6.5, [84, 0, 84]]];
+// Sobre fondo oscuro: el centro es oscuro y el brillo crece con la magnitud, para que resalte lo que importa.
+const PAL_ANOM = [[-3, [150, 205, 255]], [-1.5, [60, 125, 190]], [-0.5, [26, 58, 88]], [0, [16, 30, 44]], [0.5, [70, 48, 30]], [1, [150, 80, 28]], [2, [235, 125, 35]], [3, [245, 60, 45]], [4.5, [225, 30, 120]], [6.5, [255, 205, 255]]];
 const PAL_ABS = [[18, [37, 52, 148]], [22, [44, 127, 184]], [25, [65, 182, 196]], [27, [161, 218, 180]], [28, [255, 255, 178]], [29, [254, 178, 76]], [30, [240, 59, 32]], [31.5, [128, 0, 38]]];
 function colorDe(v, pal) {
   if (v <= pal[0][0]) return pal[0][1];

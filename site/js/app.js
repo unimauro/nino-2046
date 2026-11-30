@@ -415,13 +415,13 @@ function seccionHoy() {
   if (!o) { $("#ahora").hidden = true; return; }
   const previos = obs.eventos34.filter((e) => !e.en_curso).sort((a, b) => b.pico - a.pico), costa = obs.eventos12.find((e) => e.en_curso), costaPrev = obs.eventos12.filter((e) => !e.en_curso).sort((a, b) => b.pico - a.pico)[0];
   const ext = obs.extension.meses, ult = ext[ext.length - 1], record = o.pico > previos[0].pico;
-  const an = (e) => `${Math.floor(e.inicio)}-${String(Math.floor(e.fin - 0.01)).slice(2)}`;
+  const an = (e) => { const mi = Math.round(e.pico_t * 12), y = Math.floor(mi / 12) - (mi % 12 >= 6 ? 0 : 1); return `${y}-${String(y + 1).slice(2)}` + (y < 1950 ? " (con pocas mediciones)" : ""); };
   $("#ahora-txt").innerHTML = `El Pacífico central está <b>+${o.pico.toFixed(1)} °C</b> sobre lo normal (promedio de los dos últimos meses). ` +
     (record ? `Es el valor más alto de los 156 años de este registro: supera a ${an(previos[0])} (+${previos[0].pico.toFixed(1)}) y a ${an(previos[1])} (+${previos[1].pico.toFixed(1)}).` : `El máximo del registro es ${an(previos[0])} (+${previos[0].pico.toFixed(1)}).`) +
     (costa ? ` Frente a Piura y Tumbes el mar está <b>+${costa.pico.toFixed(1)} °C</b>; en ${an(costaPrev)} llegó a +${costaPrev.pico.toFixed(1)}.` : "");
   const t = (k, v, d, n) => `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
   $("#ahora-stats").innerHTML =
-    t("Pacífico central, hoy", `+${o.pico.toFixed(1)} <small>°C</small>`, `${an(previos[0])}: +${previos[0].pico.toFixed(1)} · 1997-98: +${obs.eventos34.find((e) => Math.floor(e.pico_t) === 1997).pico.toFixed(1)}`, 3) +
+    t("Pacífico central, hoy", `+${o.pico.toFixed(1)} <small>°C</small>`, `2015-16: +${obs.eventos34.find((e) => Math.floor(e.pico_t) === 2015).pico.toFixed(1)} · 1997-98: +${obs.eventos34.find((e) => Math.floor(e.pico_t) === 1997).pico.toFixed(1)}`, 3) +
     (costa ? t("Costa norte del Perú, hoy", `+${costa.pico.toFixed(1)} <small>°C</small>`, `${an(costaPrev)}: +${costaPrev.pico.toFixed(1)}`, 2) : "") +
     t("Pico según el modelo", `+${r.pico[1].toFixed(1)} <small>°C</small>`, `entre +${r.pico[0].toFixed(1)} y +${r.pico[2].toFixed(1)} en 8 de cada 10 futuros`, 1) +
     t("Terminaría hacia", fechaL(r.fin[1]).replace(" de ", " "), `entre ${fechaL(r.fin[0])} y ${fechaL(r.fin[2])}`, 0);
