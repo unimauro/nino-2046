@@ -173,4 +173,9 @@ new ResizeObserver(() => {
   const r = lienzo.parentElement.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2.5);
   W = r.width; H = r.height; lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); pintar();
 }).observe(lienzo.parentElement);
+const qs = new URLSearchParams(location.search);
+if (VISTAS[qs.get("vista")]) { est.vista = qs.get("vista"); est.caja = [...VISTAS[est.vista]]; }
+if (zp.departamentos.some((d) => d.id === qs.get("dep"))) est.dep = qs.get("dep");
+if (zm.zonas.some((z) => z.id === qs.get("zona"))) est.zona = qs.get("zona");
+if (+qs.get("zoom") > 0) { const d = zp.departamentos.find((x) => x.id === est.dep), z = zm.zonas.find((x) => x.id === est.zona); zoomMapa(1 / +qs.get("zoom"), est.vista === "peru" ? d.centro : z.centro); }
 todo();

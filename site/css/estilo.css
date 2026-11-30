@@ -129,6 +129,6 @@ section { scroll-margin-top: 54px; }
   .costos { grid-template-columns: repeat(3, 1fr); }
   .pasos { grid-template-columns: repeat(5, 1fr); }
   .pasos li { padding: 44px 12px 12px; }
-  .alto-s { height: 290px; } .alto-m { height: 400px; }
+  .alto-s { height: 290px; } .alto-m { height: 320px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .diagrama .d-normal, .diagrama .d-nino { transition: none; } }

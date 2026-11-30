@@ -417,4 +417,8 @@ $("#f-fecha").textContent = new Date(Math.floor(ult / 12), ult % 12, 1).toLocale
 
 tarjetasObservadas();
 pintarTodo();
-new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { reproducir(); io.disconnect(); } }).observe(heroe.c);
+const qs = new URLSearchParams(location.search);
+if (ESC[qs.get("esc")]) { estado.esc = qs.get("esc"); pintarTodo(); }
+const tramo = (qs.get("tramo") || "").split(",").map(Number);
+if (tramo.length === 2 && tramo.every(Number.isFinite)) new ResizeObserver((e, ro) => { if (heroe.w) { verTramo(tramo[0], tramo[1]); ro.disconnect(); } }).observe(heroe.c);
+else new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { reproducir(); io.disconnect(); } }).observe(heroe.c);

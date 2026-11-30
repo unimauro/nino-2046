@@ -150,5 +150,7 @@ function cuadro(t) {
   if (est.visible) { est.t = t; est.n += (est.meta - est.n) * 0.035; if (Math.abs(est.meta - est.n) < 0.001) est.n = est.meta; pintar(); }
   requestAnimationFrame(cuadro);
 }
-irA(0);
+const pasoQ = +new URLSearchParams(location.search).get("paso");
+irA(pasoQ >= 1 && pasoQ <= PASOS.length ? pasoQ - 1 : 0);
+if (pasoQ) est.n = est.meta;
 if (!quieto) requestAnimationFrame(cuadro);
