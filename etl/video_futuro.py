@@ -61,6 +61,17 @@ def main():
     assert P["meses"][-1] == (2026, 10)
     T_fut = [o34[-1]] + list(p50)                            # noviembre (índice) + mediana dic-may
     sint = np.stack([pa * T + pb * max(T, 0) ** 2 for T in T_fut]).astype(np.float32)
+    # la costa del mapa sigue la estimación por análogos (etl/verano.py): se suma la diferencia con un peso
+    # que se desvanece lejos de la caja Niño 1+2 (≈ 15° de longitud, 10° de latitud)
+    ver = json.loads((V.DATOS / "verano.json").read_text())["futuro"][:nfut]
+    meta_r = P["r"]
+    la = meta_r["lat0"] + np.arange(meta_r["nlat"]) * meta_r["dlat"]
+    lo = meta_r["lon0"] + np.arange(meta_r["nlon"]) * meta_r["dlon"]
+    caja12 = (la[:, None] >= -10) & (la[:, None] <= 0) & (lo[None, :] >= 270) & (lo[None, :] <= 280)
+    peso = np.exp(-(np.maximum(0, 275 - lo[None, :]) / 15) ** 2 - (np.maximum(0, np.abs(la[:, None] + 5) - 5) / 10) ** 2)
+    objetivo = [o12[-1]] + [(f["rapido"] + f["extra"]) / 2 - f["normal"] for f in ver]
+    for q, obj in enumerate(objetivo):
+        sint[q] += (obj - np.nanmean(sint[q][caja12])) * peso
     sint[:, np.isnan(reales[0])] = np.nan
     meses = list(P["meses"][i0:]) + [(2026, 11)] + [((2026 + (11 + k) // 12), (11 + k) % 12 + 1) for k in range(nfut)]
     sub = {"meta": P["meta"], "r": P["r"], "v": np.concatenate([reales, sint]), "meses": meses, "relleno": {}}
@@ -70,7 +81,9 @@ def main():
     # costa del Perú en el futuro: caja 1+2 del mapa sintético (el modelo solo simula el Pacífico central)
     c12 = V.caja(sub, 270, 280, -10, 0)
     s34 = list(o34) + list(p50)
-    s12 = list(o12) + list(c12[nreal + 1:])
+    # costa: estimación por análogos de etl/verano.py (punto medio entre «se apaga rápido» y «como 1983 y 1998»)
+    assert ver[0]["mes"] == "2026-12" and len(ver) == nfut
+    s12 = list(o12) + [(f["rapido"] + f["extra"]) / 2 - f["normal"] for f in ver]
     assert len(s34) == n == len(s12)
     k_sim = len(o34)                                          # primer índice simulado (diciembre)
 
@@ -154,7 +167,7 @@ def main():
             V.texto(d, (62, 515), "medido (semanal, provisional) · mapa estimado", V.F("sans_b", 36), AMAR)
         else:
             V.texto(d, (62, 515), "SIMULADO · no es pronóstico", V.F("sans_b", 40), AMAR)
-            V.pastilla(d, MX + 16, MY + 16, "mapa simulado: mediana de 400 futuros", V.F("sans_b", 26), AMAR)
+            V.pastilla(d, MX + 16, MY + 16, "simulado: mediana de 400 futuros · costa por análogos", V.F("sans_b", 26), AMAR)
         v34, v12 = V.interp(s34, t), V.interp(s12, t)
         for col_x, nom, v, c in ((60, "Pacífico central", v34, V.C34), (560, "Costa del Perú", v12, V.C12)):
             V.texto(d, (col_x, 1090), nom, V.F("sans_b", 36), c)
@@ -162,7 +175,9 @@ def main():
             V.texto(d, (col_x - 4, 1225), num, V.F("serif_b", 140), V.color_txt(v))
             V.texto(d, (col_x + d.textlength(num, font=V.F("serif_b", 140)) + 8, 1225), "°C", V.F("sans_b", 48), V.color_txt(v))
         if j >= 0:
-            V.texto(d, (60, 1290), f"rango 10-90 %: {V.sg(p10[j])} a {V.sg(p90[j])}", V.F("sans", 30), V.TENUE)
+            f = ver[j]
+            V.texto(d, (60, 1290), f"central: rango {V.sg(p10[j])} a {V.sg(p90[j])}", V.F("sans", 28), V.TENUE)
+            V.texto(d, (560, 1290), f"mar real: {min(f['rapido'], f['extra']):.1f} a {max(f['rapido'], f['extra']):.1f} °C", V.F("sans_b", 28), (252, 165, 165))
             V.texto(d, (60, 1336), f"El Niño ya terminó en {termino[j] * 100:.0f} % de los futuros · sigue fuerte en {fuerte[j] * 100:.0f} %",
                     V.F("sans_b", 30), AMAR)
         else:
@@ -174,6 +189,9 @@ def main():
             V.texto(d, (70, 790), f"• El Niño ya terminó en {termino[-1] * 100:.0f} %", V.F("sans_b", 44), AMAR)
             V.texto(d, (70, 860), f"• Sigue fuerte (≥ +1.5 °C) en {fuerte[-1] * 100:.0f} %", V.F("sans_b", 44), V.hexrgb(V.COL_CAT["fuerte"]))
             V.texto(d, (70, 926), "Pronóstico oficial: ENFEN y NOAA. Esto es una simulación.", V.F("sans", 30), V.TENUE)
+            mz = next(x for x in json.loads((V.DATOS / "verano.json").read_text())["futuro"] if x["mes"] == "2027-03")
+            d.rounded_rectangle([40, 980, 1040, 1050], radius=14, fill=(6, 18, 29))
+            V.texto(d, (70, 1030), f"Costa en marzo 2027: {mz['rapido']:.1f} a {mz['extra']:.1f} °C (récord: 28.5)", V.F("sans_b", 34), (252, 165, 165))
         fr = np.asarray(im)
         enc.poner(fr)
         if rot == "fin" and enc.muestra is None:

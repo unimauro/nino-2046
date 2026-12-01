@@ -23,7 +23,8 @@ const ESC = {
   hist: { nombre: "Promedio 1950-2025", k: 1, nota: "El Pacífico se comporta como el promedio de 1950 a 2025. Es la calibración del modelo, pero queda por debajo de lo observado en las últimas décadas." },
   inter: { nombre: "Como las últimas décadas (+9 %)", k: mod.escala_ruido["1.5"], nota: "El Pacífico sigue tan variable como desde 1990: entre 5 % y 15 % más que el promedio 1950-2025, según la ventana que se mida. También es del orden de lo que promedian los modelos climáticos para este siglo." },
   altas: { nombre: "Si sigue subiendo (+17 %)", k: mod.escala_ruido["2.0"], nota: "Supuesto: la variabilidad sigue subiendo hasta 17 % sobre el promedio 1950-2025, algo más que los últimos 30 años con 2026 incluido. Es una cota alta, no la proyección central." },
-  tend: { nombre: "Si la tendencia sigue (por defecto)", k: null, nota: "" },
+  tend: { nombre: "Si no se hace nada: la tendencia sigue (por defecto)", k: null, nota: "" },
+  cambia: { nombre: "Si el mundo cambia (1.5-2 °C)", k: null, nota: "" },
   tend2: { nombre: "Tendencia acelerada (×2)", k: null, nota: "" },
   cat: { nombre: "Catastrófico: un Niño fuerte cada 3-4 años", k: 2.5, nota: "Escenario de crisis, no proyección: la energía del Pacífico sube 2.5 veces sobre la calibración y se mantiene hasta 2100. En los 400 futuros de la página da un Niño fuerte cada 3.8 años y uno muy fuerte cada 4.8. Ningún estudio publicado lo proyecta; sirve para medir qué pasaría si El Niño fuerte se volviera casi permanente." },
   cat2: { nombre: "Catastrófico hasta 2060, luego baja", k: null, nota: "Escenario de crisis, no proyección: un Niño fuerte cada 3-4 años hasta 2060 y después la energía del Pacífico baja poco a poco hasta la variabilidad actual en 2100, como si el calentamiento se frenara." },
@@ -39,6 +40,11 @@ const TEND = tendencia(obs, mod, T0F, 1);
 ESC.tend.k = TEND;
 ESC.tend.nota = `Supuesto, no proyección: parte de la variabilidad actual (+9 % sobre el promedio 1950-2025) y sigue creciendo al ritmo observado desde 1945 (+${(TEND.pend * 1000).toFixed(1)} milésimas de °C por año): +${Math.round((TEND.rEn(2060) - 1) * 100)} % en 2060 y +${Math.round((TEND.rEn(2100) - 1) * 100)} % en 2100. Esa pendiente todavía no se distingue del azar con 156 años de datos y ninguna proyección publicada respalda prolongarla: es lo que pasaría si nada la frena.`;
 ESC.tend2.k = tendencia(obs, mod, T0F, 2);
+// "Si el mundo cambia": emisiones bajas (Acuerdo de París). Calibrado con Wang et al. 2017 (Nature Climate Change 7:568):
+// aun estabilizando en 1.5 °C, los Niños extremos se duplican hacia 2050 y siguen subiendo despacio (≈ +40 % en un siglo).
+// En el modelo: duplicar los muy fuertes del promedio 1950-2025 ≈ k 1.27; +20 % más hacia 2100 ≈ k 1.40.
+ESC.cambia.k = Object.assign((m) => { const a = T0F + m / 12, k0 = mod.escala_ruido["1.5"]; return a <= 2050 ? k0 + (1.27 - k0) * Math.max(0, a - 2027) / 23 : 1.27 + (0.13 * (a - 2050)) / 50; }, { id: "cambia" });
+ESC.cambia.nota = "Supuesto calibrado con la literatura, no pronóstico: el mundo baja sus emisiones y el calentamiento se estabiliza entre 1.5 y 2 °C. Aun así, según Wang et al. (2017), los Niños extremos se duplican hacia 2050 porque el océano sigue ajustándose, y después suben despacio. Cambiar el consumo no evita lo que ya viene hasta 2050: evita que siga escalando después.";
 ESC.cat2.k = Object.assign((m) => { const a = T0F + m / 12; return a <= 2060 ? 2.5 : 2.5 + (mod.escala_ruido["1.5"] - 2.5) * Math.min(1, (a - 2060) / 40); }, { id: "cat2" });
 ESC.tend2.nota = `Supuesto más alarmista, no proyección: la variabilidad crece al doble del ritmo observado desde 1945: +${Math.round((ESC.tend2.k.rEn(2060) - 1) * 100)} % en 2060 y +${Math.round((ESC.tend2.k.rEn(2100) - 1) * 100)} % en 2100. Sirve para ver qué pasaría si el calentamiento acelera el cambio; ningún estudio publicado lo proyecta.`;
 const idK = (k) => (typeof k === "function" ? k.id : k.toFixed(3));
@@ -583,12 +589,58 @@ function pintarTodo() {
   if (existe("#nota-hero")) notaHeroe();
   if (existe("#titular")) titular();
   if (existe("#imp-stats")) seccionImpacto();
+  if (existe("#t-caminos")) seccionCaminos();
   $$(".esc-chips button").forEach((b) => b.classList.toggle("on", b.dataset.esc === estado.esc));
   $("#estres").hidden = estado.esc !== "estres";
   lienzos.forEach((l) => l.pintar());
   if (existe("#stats")) tarjetasFuturo();
   if (existe("#stats-rec")) tarjetasRec();
 }
+
+// ---------- 2050 y 2070: dos caminos ----------
+const VENT = [["hacia 2050", 2041, 2061], ["hacia 2070", 2061, 2081]];
+function ventana(k, a, b) {
+  let nF = 0, nMF = 0, con2 = 0; const picos = [];
+  for (const f of futuros(k)) {
+    const ev = f.ev.filter((e) => !e.abierto && e.pico_t >= a && e.pico_t < b);
+    nF += ev.filter((e) => e.pico >= 1.5).length; const mf = ev.filter((e) => e.pico >= 2).length; nMF += mf; con2 += mf >= 2;
+    picos.push(Math.max(0, ...ev.map((e) => e.pico)));
+  }
+  picos.sort((x, y) => x - y);
+  return { cadaF: (N * (b - a)) / nF, cadaMF: (N * (b - a)) / nMF, p2: con2 / N, pico: picos[N >> 1], mf100: (nMF / N / (b - a)) * 100 };
+}
+const IPCC = { nada: { "hacia 2050": "+2.4 °C (1.9 a 3.0)", "hacia 2070": "+4.4 °C a fin de siglo (3.3 a 5.7)" }, cambia: { "hacia 2050": "+1.7 °C (1.3 a 2.2)", "hacia 2070": "+1.8 °C a fin de siglo (1.3 a 2.4)" } };
+function seccionCaminos() {
+  const ob = obs.eventos34.filter((e) => e.pico_t >= 1950 && e.pico_t < 2026), A = 76;
+  const hoyF = A / ob.filter((e) => e.pico >= 1.5).length, hoyMF = A / ob.filter((e) => e.pico >= 2).length;
+  const V = { nada: VENT.map(([n, a, b]) => ventana(ESC.tend.k, a, b)), cambia: VENT.map(([n, a, b]) => ventana(ESC.cambia.k, a, b)) };
+  const fila = (et, hoy, fn) => `<tr><td>${et}</td><td>${hoy}</td>${["nada", "cambia"].map((c) => V[c].map(fn).map((v) => `<td>${v}</td>`).join("")).join("")}</tr>`;
+  $("#t-caminos").innerHTML = `<caption>Lo que muestran los 400 futuros en cada camino (ventanas de 20 años: 2041-2060 y 2061-2080)</caption>
+    <tr><th rowspan="2">Indicador</th><th rowspan="2">1950-2025 (medido)</th><th colspan="2">Si no se hace nada</th><th colspan="2">Si el mundo cambia</th></tr>
+    <tr><th>2050</th><th>2070</th><th>2050</th><th>2070</th></tr>
+    ${fila("Un Niño fuerte cada…", `${f1(hoyF)} años`, (v) => `${f1(v.cadaF)} años`)}
+    ${fila("Un Niño muy fuerte cada…", `${f1(hoyMF)} años`, (v) => `${f1(v.cadaMF)} años`)}
+    ${fila("Dos o más muy fuertes en esos 20 años", "—", (v) => pct(v.p2))}
+    ${fila("El Niño más fuerte de esos 20 años (mediana)", "+2.6 °C (2015-16)", (v) => `+${f1(v.pico)} °C`)}
+    <tr><td>Calentamiento global sobre 1850-1900 (IPCC)</td><td>+1.1 °C (2011-2020)</td><td>${IPCC.nada["hacia 2050"]}</td><td>${IPCC.nada["hacia 2070"]}</td><td>${IPCC.cambia["hacia 2050"]}</td><td>${IPCC.cambia["hacia 2070"]}</td></tr>`;
+  const n50 = V.nada[0], c50 = V.cambia[0], n70 = V.nada[1], c70 = V.cambia[1];
+  $("#caminos-frase").innerHTML = `Hacia 2050 los dos caminos se parecen: un Niño muy fuerte cada <b>${f1(n50.cadaMF)}</b> años si no se hace nada y cada <b>${f1(c50.cadaMF)}</b> si el mundo cambia (antes: cada ${f1(hoyMF)}). Hacia 2070 se separan: cada <b>${f1(n70.cadaMF)}</b> frente a cada <b>${f1(c70.cadaMF)}</b>, y el planeta estaría ${IPCC.nada["hacia 2070"].split(" ")[0]} frente a ${IPCC.cambia["hacia 2070"].split(" ")[0]} hacia fin de siglo: cada Niño golpearía sobre un mar y un aire mucho más calientes.`;
+}
+const lienzoCaminos = lienzo("#c-caminos", (ctx, w, h) => {
+  const ml = 30, mr = 10, mt = 24, mb = 22, a0 = 2030, a1 = 2090, ymax = 16;
+  const X = (a) => ml + ((a - a0) / (a1 - a0)) * (w - ml - mr), Y = (v) => mt + (1 - v / ymax) * (h - mt - mb);
+  for (let v = 0; v <= ymax; v += 4) { ctx.strokeStyle = BORDE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ml, Y(v)); ctx.lineTo(w - mr, Y(v)); ctx.stroke(); texto(ctx, String(v), ml - 5, Y(v) + 4, { alin: "right", tam: 10.5 }); }
+  for (let a = a0; a <= a1; a += 10) texto(ctx, String(a), X(a), h - 6, { alin: "center", tam: 10.5 });
+  const curvas = [["Si no se hace nada", ESC.tend.k, COLOR[2]], ["Si el mundo cambia", ESC.cambia.k, FRIO], ["Como 1950-2025", 1, TENUE]];
+  let lx = ml + 2;
+  for (const [nom, k, col] of curvas) {
+    ctx.strokeStyle = col; ctx.lineWidth = k === 1 ? 1.4 : 2.6; ctx.setLineDash(k === 1 ? [5, 4] : []); ctx.beginPath();
+    for (let a = a0; a <= a1; a += 2) { const v = ventana(k, a - 10, a + 10).mf100; a === a0 ? ctx.moveTo(X(a), Y(v)) : ctx.lineTo(X(a), Y(v)); }
+    ctx.stroke(); ctx.setLineDash([]);
+    texto(ctx, nom, lx, 13, { color: col, peso: 700 }); ctx.font = `700 11px ${FUENTE}`; lx += ctx.measureText(nom).width + 14;
+  }
+  texto(ctx, "Niños muy fuertes por siglo (ventana móvil de 20 años)", w - mr, mt + 12, { alin: "right", tam: 10.5 });
+});
 
 // ---------- validación y pie ----------
 const o = mod.observado_1950_2025, m = mod.modelo_100k_anios;

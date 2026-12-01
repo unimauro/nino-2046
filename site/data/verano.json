@@ -1,0 +1,241 @@
+{
+ "meta": {
+  "fuente": "NOAA CPC: sstoi.indices (OISST v2.1 mensual) y wksst9120.for (semanal). Normal = promedio 1991-2020.",
+  "metodo": "Análogos: la anomalía de la costa sigue, en proporción a la de noviembre, lo que pasó en otros Niños. «Se apaga rápido»: como 2015-16 y 2023-24. «Sigue como los extraordinarios»: como 1982-83 y 1997-98. Temperatura real = normal del mes + anomalía.",
+  "estado": "estimación propia por análogos, no pronóstico oficial (el oficial es el de ENFEN)",
+  "umbral": 27.0,
+  "noviembre_2026": {
+   "n12": 27.38,
+   "anom": 5.62,
+   "semanas": 4,
+   "tipo": "promedio semanal provisional"
+  },
+  "invierno_2026": {
+   "mes": "agosto",
+   "n12": 24.93,
+   "normal_mes": 20.86,
+   "normal_enero": 24.52
+  },
+  "record": {
+   "n12": 28.51,
+   "mes": [
+    1998,
+    3
+   ]
+  },
+  "meses_sobre_umbral_jun_jun": {
+   "1982-83": 4,
+   "1997-98": 5,
+   "2016-17": 2,
+   "2026-27": [
+    5,
+    8
+   ]
+  }
+ },
+ "eje": [
+  "jun",
+  "jul",
+  "ago",
+  "set",
+  "oct",
+  "nov",
+  "dic",
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun"
+ ],
+ "historia": {
+  "1982-83": [
+   22.88,
+   22.07,
+   21.71,
+   21.91,
+   22.67,
+   24.4,
+   25.73,
+   26.82,
+   27.65,
+   28.34,
+   28.1,
+   27.87,
+   22.88
+  ],
+  "1997-98": [
+   25.97,
+   25.42,
+   24.57,
+   24.21,
+   24.44,
+   25.36,
+   26.57,
+   27.4,
+   28.01,
+   28.51,
+   28.07,
+   27.46,
+   25.97
+  ],
+  "2016-17": [
+   23.54,
+   22.22,
+   21.26,
+   21.17,
+   21.35,
+   21.88,
+   23.26,
+   25.58,
+   27.24,
+   28.43,
+   26.5,
+   24.96,
+   23.54
+  ]
+ },
+ "obs_2026": [
+  26.01,
+  25.4,
+  24.93,
+  25.27,
+  26.12,
+  27.38
+ ],
+ "futuro": [
+  {
+   "mes": "2026-12",
+   "nombre": "diciembre 2026",
+   "normal": 22.84,
+   "rapido": 27.52,
+   "extra": 28.58,
+   "bajo": 26.41,
+   "alto": 28.69,
+   "analogos": {
+    "rapido": [
+     28.63,
+     26.41
+    ],
+    "extra": [
+     28.69,
+     28.46
+    ]
+   }
+  },
+  {
+   "mes": "2027-01",
+   "nombre": "enero 2027",
+   "normal": 24.52,
+   "rapido": 27.23,
+   "extra": 29.02,
+   "bajo": 26.62,
+   "alto": 29.17,
+   "analogos": {
+    "rapido": [
+     27.85,
+     26.62
+    ],
+    "extra": [
+     29.17,
+     28.86
+    ]
+   }
+  },
+  {
+   "mes": "2027-02",
+   "nombre": "febrero 2027",
+   "normal": 26.1,
+   "rapido": 28.66,
+   "extra": 29.11,
+   "bajo": 28.43,
+   "alto": 29.23,
+   "analogos": {
+    "rapido": [
+     28.88,
+     28.43
+    ],
+    "extra": [
+     29.23,
+     28.98
+    ]
+   }
+  },
+  {
+   "mes": "2027-03",
+   "nombre": "marzo 2027",
+   "normal": 26.6,
+   "rapido": 28.48,
+   "extra": 29.79,
+   "bajo": 27.31,
+   "alto": 30.1,
+   "analogos": {
+    "rapido": [
+     29.66,
+     27.31
+    ],
+    "extra": [
+     30.1,
+     29.48
+    ]
+   }
+  },
+  {
+   "mes": "2027-04",
+   "nombre": "abril 2027",
+   "normal": 25.73,
+   "rapido": 26.45,
+   "extra": 29.9,
+   "bajo": 25.93,
+   "alto": 30.53,
+   "analogos": {
+    "rapido": [
+     26.97,
+     25.93
+    ],
+    "extra": [
+     30.53,
+     29.26
+    ]
+   }
+  },
+  {
+   "mes": "2027-05",
+   "nombre": "mayo 2027",
+   "normal": 24.61,
+   "rapido": 24.36,
+   "extra": 30.05,
+   "bajo": 22.89,
+   "alto": 31.21,
+   "analogos": {
+    "rapido": [
+     25.83,
+     22.89
+    ],
+    "extra": [
+     31.21,
+     28.9
+    ]
+   }
+  },
+  {
+   "mes": "2027-06",
+   "nombre": "junio 2027",
+   "normal": 23.18,
+   "rapido": 22.87,
+   "extra": 28.7,
+   "bajo": 21.53,
+   "alto": 31.33,
+   "analogos": {
+    "rapido": [
+     24.2,
+     21.53
+    ],
+    "extra": [
+     31.33,
+     26.07
+    ]
+   }
+  }
+ ]
+}

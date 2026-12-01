@@ -216,6 +216,30 @@
   <p class="nota"><b>¿Por qué los Niños futuros no superan al de 2026?</b> Porque 2026 es un récord, y un récord es por definición raro: si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes sean parecidos a los de 1982, 1997 o 2015, no más fuertes. Para que cada Niño sea más fuerte que el anterior hace falta que el Pacífico siga volviéndose más variable con los años. Eso es lo que muestra el escenario <b>“Si la tendencia sigue”</b>: compara la tabla con el resto.</p>
 </section>
 
+<section id="verano">
+  <h2>Verano 2027 en la costa: el mar más caliente está por venir</h2>
+  <p class="intro">El modelo de arriba mira el Pacífico central, donde El Niño suele llegar a su pico entre noviembre y enero. En la costa del Perú es distinto: enero a abril es la época más caliente del año, así que aunque la anomalía baje, <b>la temperatura real del mar sube</b>. Así pasó en 1983, 1998 y 2017: los meses de desastre fueron febrero, marzo y abril.</p>
+  <div class="tarjetas" id="verano-stats"></div>
+  <div class="lienzo-caja alto-m"><canvas id="c-verano" aria-label="Temperatura real del mar en la costa norte del Perú, de junio a junio, en 1982-83, 1997-98, 2016-17 y 2026-27"></canvas></div>
+  <div class="tabla-caja"><table id="t-verano"></table></div>
+  <p class="nota"><b>Cómo se estimó:</b> la anomalía de la costa en cada mes sigue, en proporción a la de noviembre, lo que pasó en otros Niños: «se apaga rápido» usa 2015-16 y 2023-24; «sigue como los extraordinarios» usa 1982-83 y 1997-98. Temperatura real = normal del mes (1991-2020) + anomalía. Datos: NOAA (OISST v2.1, región Niño 1+2). Es una estimación propia, no el pronóstico oficial. El ENFEN mantiene la alerta y, según sus comunicados reportados por la prensa, prevé que El Niño costero siga hasta el otoño de 2027: <a href="https://enfen.imarpe.gob.pe/" target="_blank" rel="noopener">enfen.imarpe.gob.pe</a>. El umbral de 27 °C es el mismo que usa la sección «¿Y si…?».</p>
+  <p class="nota"><b>Lo que corrige:</b> el modelo de 400 futuros simula bien cuántos Niños vienen, pero hace que se apaguen demasiado pronto en verano (solo 31 % de sus picos caen entre noviembre y enero, frente a 82 % en la realidad) y deduce la costa del Pacífico central. Para los próximos meses en la costa, esta estimación por análogos es más confiable.</p>
+</section>
+
+<section id="caminos">
+  <h2>2050 y 2070: dos caminos</h2>
+  <p class="intro">¿Qué cambia si el mundo no hace nada y qué cambia si baja sus emisiones, cambiando cómo producimos y consumimos? Los dos caminos, simulados con los mismos 400 futuros.</p>
+  <div class="lienzo-caja alto-s"><canvas id="c-caminos" aria-label="Niños muy fuertes por siglo, de 2030 a 2090, en los dos caminos"></canvas></div>
+  <p class="titular" id="caminos-frase"></p>
+  <div class="tabla-caja"><table id="t-caminos"></table></div>
+  <ul class="linea">
+    <li><b>Si no se hace nada</b> (emisiones altas): la variabilidad del Pacífico sigue creciendo al ritmo medido desde 1945. Es el escenario «si la tendencia sigue» de la página. Cai et al. (2014, <i>Nature Climate Change</i>) proyectan con emisiones altas el doble de Niños extremos.</li>
+    <li><b>Si el mundo cambia</b> (Acuerdo de París, 1.5-2 °C): Wang et al. (2017, <i>Nature Climate Change</i> 7:568) encontraron que aun así los Niños extremos se duplican hacia 2050 y siguen subiendo despacio durante un siglo, porque el océano tarda en ajustarse. Cai et al. (2022) hallan más variabilidad de El Niño en los cuatro escenarios del IPCC.</li>
+    <li><b>Lo que esto significa:</b> lo que viene hasta 2050 ya está en camino; cambiar el consumo evita que siga escalando después y que cada Niño caiga sobre un planeta 4 °C más caliente. Lo que sí depende del Perú desde ya es la adaptación: reconstruir en 2 años y no en 6 cambia más el tiempo en emergencia que cualquier escenario (ver «¿Alcanza el tiempo para recuperarse?»).</li>
+  </ul>
+  <p class="nota">Calentamiento global: IPCC AR6, Grupo I, Resumen para responsables de políticas, Tabla SPM.1 (SSP5-8.5 y SSP1-2.6; mejor estimación y rango muy probable, respecto de 1850-1900). Las frecuencias de Niños son del modelo de esta página calibrado con esos estudios: supuestos, no pronósticos.</p>
+</section>
+
 <section id="catastrofe">
   <h2>¿Y si fuera catastrófico? Impacto en el Perú y Ecuador</h2>
   <p class="intro">Un escenario de crisis: un Niño fuerte cada 3 o 4 años. No es una proyección; sirve para ver qué significaría en daños y en tiempo de reconstrucción, usando lo que ya costaron los Niños de 1982-83 y 1997-98.</p>
