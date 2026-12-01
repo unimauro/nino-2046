@@ -14,6 +14,9 @@
 - [x] Barra de navegación única y delgada (sin cabecera repetida)
 - [x] Mapa del calor «Verano 2027» (etl/sst_proy.py): proyección nov-2026 → jun-2027 con dos variantes y recuadro de temperatura real por tramo de costa (Tumbes → Ica)
 
+- [x] Narración con voz (ElevenLabs Emilia, etl/narrar.py + etl/narracion.json): 4 audios de página (botón «Escuchar» arriba a la izquierda) y los 5 videos narrados con firma y franja de marca
+- [x] Marca unimauro.github.io en los gráficos y el mapa; «Creemos en el Amor de los Seres Humanos» en el pie
+
 ## Pendiente nuevo
 - [ ] PDF del escenario «Si el mundo cambia» (agregar a etl/informes.py)
 - [ ] Recalibrar el modelo con ciclo estacional (picos nov-ene: modelo 31 % vs real 82 %)

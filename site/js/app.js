@@ -142,7 +142,7 @@ const lienzos = [];
 function lienzo(id, dibujar) {
   if (!existe(id)) return { c: NULO, w: 0, h: 0, pintar() {}, falta: true };
   const c = $(id), ctx = c.getContext("2d");
-  const o = { c, ctx, w: 0, h: 0, pintar() { if (o.w) { ctx.setTransform(o.dpr, 0, 0, o.dpr, 0, 0); ctx.clearRect(0, 0, o.w, o.h); dibujar(ctx, o.w, o.h); } } };
+  const o = { c, ctx, w: 0, h: 0, pintar() { if (o.w) { ctx.setTransform(o.dpr, 0, 0, o.dpr, 0, 0); ctx.clearRect(0, 0, o.w, o.h); dibujar(ctx, o.w, o.h); marca(ctx, o.w, o.h); } } };
   new ResizeObserver(() => {
     const r = c.parentElement.getBoundingClientRect();
     o.dpr = Math.min(devicePixelRatio || 1, 2.5); o.w = r.width; o.h = r.height;
@@ -152,6 +152,7 @@ function lienzo(id, dibujar) {
   lienzos.push(o);
   return o;
 }
+function marca(ctx, w, h) { ctx.save(); ctx.globalAlpha = 0.55; texto(ctx, "unimauro.github.io", w - 6, h - 5, { alin: "right", tam: 9.5, color: TENUE }); ctx.restore(); }
 function texto(ctx, s, x, y, { color = TENUE, tam = 11, alin = "left", peso = 400 } = {}) {
   ctx.font = `${peso} ${tam}px ${FUENTE}`; ctx.fillStyle = color; ctx.textAlign = alin; ctx.fillText(s, x, y);
 }

@@ -29,7 +29,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "39"
+VERSION = "40"
 
 PAGINAS = {
     "index.html": {
@@ -61,7 +61,7 @@ PAGINAS = {
 SECCIONES_EXTRA = {
     "descargas": '''<section id="descargas">
   <h2>Descargas: informes y videos</h2>
-  <p class="intro">Un informe en PDF por cada escenario y videos listos para compartir. Los escenarios son supuestos, no pronósticos; cada PDF lo dice en la portada.</p>
+  <p class="intro">Un informe en PDF por cada escenario y videos narrados, listos para compartir. Los escenarios son supuestos, no pronósticos; cada PDF lo dice en la portada.</p>
   <figure class="video-dest">
     <video controls playsinline preload="none" poster="video/muestras/nino-2026-2027-futuro.jpg" src="video/nino-2026-2027-futuro.mp4"></video>
     <figcaption><b>El Niño 2026-27: de enero 2026 a mayo 2027.</b> Hasta noviembre, lo medido por NOAA; de diciembre a mayo, la simulación del escenario «si la tendencia sigue» (400 futuros). La costa del Perú en esos meses se estima con lo que pasó en 1983, 1998, 2016 y 2024 (ver «Verano 2027»). Muestra cuánto se calienta el mar y en qué porcentaje de los futuros El Niño ya terminó: según el modelo, en mayo de 2027 terminó en 42 % y sigue fuerte en 18 %. Es una simulación, no un pronóstico: el oficial es el de ENFEN y NOAA. <a href="video/nino-2026-2027-futuro.mp4" download>Descargar MP4 vertical</a></figcaption>
@@ -136,6 +136,7 @@ def construir(nombre, cfg):
     for j in cfg["js"]:
         partes.append(f'<script type="module" src="js/{j}.js?v={VERSION}"></script>')
     partes.append(f'<script type="module" src="js/asistente.js?v={VERSION}"></script>')
+    partes.append(f'<script type="module" src="js/audio.js?v={VERSION}"></script>')
     partes.append("</body>\n</html>\n")
     (SITE / nombre).write_text("\n\n".join(partes))
     print(nombre, len(cfg["secciones"]), "secciones")

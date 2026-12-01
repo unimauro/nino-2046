@@ -232,3 +232,13 @@ footer { padding-bottom: 80px; }
 #t-caminos th:first-child, #t-caminos td:first-child { text-align: left; }
 #t-caminos tr:nth-child(2) th { text-align: right; }
 #t-caminos th[colspan] { text-align: center; }
+
+/* botón de narración: dentro de la barra, no desplaza nada */
+.escuchar { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--boton); background: var(--boton); color: #1a1200; cursor: pointer; white-space: nowrap; }
+.escuchar .ic { font-size: 0.7rem; width: 1em; text-align: center; }
+.escuchar .t { font-weight: 500; font-variant-numeric: tabular-nums; opacity: 0.8; }
+.escuchar.on { background: var(--panel); color: var(--tinta); }
+.barra { position: sticky; }
+.escuchar-prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--boton); transform-origin: left; transform: scaleX(0); transition: transform 0.25s linear; pointer-events: none; }
+@media (max-width: 520px) { .escuchar .tx { display: none; } .escuchar { padding: 4px 8px; } }
+.firma-amor { color: var(--acento); font-weight: 600; }

@@ -52,6 +52,7 @@ if ($("#c-verano")) {
     ctx.setLineDash([]);
     ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 3; ctx.beginPath(); serie2026.forEach((v, i) => { if (v != null) (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v))); }); ctx.stroke();
     ctx.fillStyle = "#fb923c"; ctx.beginPath(); ctx.arc(X(5), Y(V.obs_2026[5]), 4, 0, 7); ctx.fill();
+    txt("unimauro.github.io", W - mr, H - 30, "#93a7b8", 9.5, "right");
     // leyenda
     let x = ml + 2;
     for (const [s, col] of [["2026 medido", "#fb923c"], ["2027 estimado", "#ef4444"], ...Object.keys(V.historia).map((k) => [k, COL[k]])]) { txt(s, x, 14, col, 11, "left", 700); ctx.font = `700 11px ${FUENTE}`; x += ctx.measureText(s).width + 14; }

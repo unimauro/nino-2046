@@ -240,6 +240,7 @@ function pintar() {
     rot(evP.id === "2027-x" ? "sigue como los Niños de 1983 y 1998" : "se apaga rápido, como 2016 y 2024", 12, 46 * s, { tam: 11.5 * s, color: "#fde68a", sombra: true });
   }
   if (est.vista === "pacifico") costaPeru(cuadroEn("abs", est.t), s);
+  rot("unimauro.github.io · Creemos en el Amor de los Seres Humanos", 10, H - 8, { tam: 10 * s, color: "#fde68a" });
   const sl = $("#calor-mes"); sl.max = nMeses() - 1; sl.value = est.t;
   $("#calor-fecha").textContent = `${MESL[m - 1]} ${a}`;
   pintarSerie();

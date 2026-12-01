@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 data/raw/zonas/*.pdf
+data/audio_crudo/
+data/video_master/
+data/tmp_narrar/
