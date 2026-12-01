@@ -131,7 +131,7 @@ ESC = {
     "tend2": {"nombre": "Tendencia acelerada (×2)", "k": k_tend2,
               "nota": f"Supuesto más alarmista, no proyección: la variabilidad crece al doble del ritmo observado desde 1945: +{r0((rEn_tend2(2060) - 1) * 100)} % en 2060 y +{r0((rEn_tend2(2100) - 1) * 100)} % en 2100. Sirve para ver qué pasaría si el calentamiento acelera el cambio; ningún estudio publicado lo proyecta."},
     "cat": {"nombre": "Catastrófico: un Niño fuerte cada 3-4 años", "k": lambda m: 2.5,
-            "nota": "Escenario de crisis, no proyección: la energía del Pacífico sube 2.5 veces sobre la calibración y se mantiene hasta 2100. En el modelo da un Niño fuerte cada 3.7 años y uno muy fuerte cada 4.7. Ningún estudio publicado lo proyecta; sirve para medir qué pasaría si El Niño fuerte se volviera casi permanente."},
+            "nota": "Escenario de crisis, no proyección: la energía del Pacífico sube 2.5 veces sobre la calibración y se mantiene hasta 2100. En los 400 futuros de la página da un Niño fuerte cada 3.8 años y uno muy fuerte cada 4.8. Ningún estudio publicado lo proyecta; sirve para medir qué pasaría si El Niño fuerte se volviera casi permanente."},
     "cat2": {"nombre": "Catastrófico hasta 2060, luego baja", "k": k_cat2,
              "nota": "Escenario de crisis, no proyección: un Niño fuerte cada 3-4 años hasta 2060 y después la energía del Pacífico baja poco a poco hasta la variabilidad actual en 2100, como si el calentamiento se frenara."},
 }
