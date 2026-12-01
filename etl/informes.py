@@ -4,7 +4,8 @@ Reimplementa en Python/numpy las mismas reglas que site/js/modelo.js y site/js/a
 - oscilador de recarga estocástico con 4 subpasos (simular), media de 3 meses (media3),
 - regla de eventos: media de 3 meses >= 0.5 °C durante >= 5 meses, salvo el evento ya en curso al inicio,
 - 400 futuros desde los estados iniciales de modelo.json, semilla 20261130,
-- escenarios hist, tend, tend2, cat, cat2 con las mismas fórmulas de k y de la tendencia.
+- escenarios hist, tend, cambia, tend2, cat, cat2 con las mismas fórmulas de k y de la tendencia,
+- temperatura real (baseEn y realDecadas de app.js) con site/data/base_calor.json.
 
 El generador aleatorio (mulberry32 + método polar) se replica bit a bit, así que las cifras deberían coincidir
 con las de la página salvo diferencias de redondeo en la última cifra de cos/log entre plataformas.
@@ -41,6 +42,10 @@ DATOS = RAIZ / "site" / "data"
 SALIDA = RAIZ / "site" / "pdf"
 obs = json.loads((DATOS / "observado.json").read_text())
 mod = json.loads((DATOS / "modelo.json").read_text())
+BASE = json.loads((DATOS / "base_calor.json").read_text())
+VERANO = json.loads((DATOS / "verano.json").read_text())
+RIESGO = json.loads((DATOS / "riesgo_regiones.json").read_text())
+RDIST = json.loads((DATOS / "riesgo_distritos_min.json").read_text())
 
 P = mod["parametros"]
 T0F = mod["inicio_futuro"]["anio"] + mod["inicio_futuro"]["mes"] / 12
@@ -48,7 +53,7 @@ FIN, N = 2101, 400
 MESES = int(math.floor((FIN - T0F) * 12 + 0.5))
 ANIOS_F = FIN - 2027
 SEMILLA = 20261130
-PIE = "Carlos Cárdenas Fernández · unimauro.github.io/nino-2046 · elaborado con apoyo de IA"
+PIE = "Elaborado por Unimauro · unimauro.github.io · Creemos en el Amor de los Seres Humanos"
 
 # ---------------------------------------------------------------- generador (copia de crearRng)
 M32 = 0xFFFFFFFF
@@ -119,6 +124,12 @@ def k_cat2(m):
     return 2.5 if a <= 2060 else 2.5 + (R15 - 2.5) * min(1, (a - 2060) / 40)
 
 
+def k_cambia(m):
+    a = T0F + m / 12
+    k0 = R15
+    return k0 + (1.27 - k0) * max(0, a - 2027) / 23 if a <= 2050 else 1.27 + (0.13 * (a - 2050)) / 50
+
+
 def r0(v):  # Math.round
     return int(math.floor(v + 0.5))
 
@@ -126,8 +137,10 @@ def r0(v):  # Math.round
 ESC = {
     "hist": {"nombre": "Promedio 1950-2025", "k": lambda m: 1.0,
              "nota": "El Pacífico se comporta como el promedio de 1950 a 2025. Es la calibración del modelo, pero queda por debajo de lo observado en las últimas décadas."},
-    "tend": {"nombre": "Si la tendencia sigue", "k": k_tend,
+    "tend": {"nombre": "Si no se hace nada: la tendencia sigue", "k": k_tend,
              "nota": f"Supuesto, no proyección: parte de la variabilidad actual (+9 % sobre el promedio 1950-2025) y sigue creciendo al ritmo observado desde 1945 (+{PEND * 1000:.1f} milésimas de °C por año): +{r0((rEn_tend(2060) - 1) * 100)} % en 2060 y +{r0((rEn_tend(2100) - 1) * 100)} % en 2100. Esa pendiente todavía no se distingue del azar con 156 años de datos y ninguna proyección publicada respalda prolongarla: es lo que pasaría si nada la frena."},
+    "cambia": {"nombre": "Si el mundo cambia (1.5-2 °C)", "k": k_cambia,
+               "nota": "Supuesto calibrado con la literatura, no pronóstico: el mundo baja sus emisiones y el calentamiento se estabiliza entre 1.5 y 2 °C. Aun así, según Wang et al. (2017, <i>Nature Climate Change</i> 7:568), los Niños extremos se duplican hacia 2050 porque el océano sigue ajustándose, y después suben despacio. Cambiar el consumo no evita lo que ya viene hasta 2050: evita que siga escalando después."},
     "tend2": {"nombre": "Tendencia acelerada (×2)", "k": k_tend2,
               "nota": f"Supuesto más alarmista, no proyección: la variabilidad crece al doble del ritmo observado desde 1945: +{r0((rEn_tend2(2060) - 1) * 100)} % en 2060 y +{r0((rEn_tend2(2100) - 1) * 100)} % en 2100. Sirve para ver qué pasaría si el calentamiento acelera el cambio; ningún estudio publicado lo proyecta."},
     "cat": {"nombre": "Catastrófico: un Niño fuerte cada 3-4 años", "k": lambda m: 2.5,
@@ -135,7 +148,7 @@ ESC = {
     "cat2": {"nombre": "Catastrófico hasta 2060, luego baja", "k": k_cat2,
              "nota": "Escenario de crisis, no proyección: un Niño fuerte cada 3-4 años hasta 2060 y después la energía del Pacífico baja poco a poco hasta la variabilidad actual en 2100, como si el calentamiento se frenara."},
 }
-IDS = ["hist", "tend", "tend2", "cat", "cat2"]
+IDS = ["hist", "tend", "cambia", "tend2", "cat", "cat2"]
 
 
 # ---------------------------------------------------------------- modelo (copia de simular, media3, eventos)
@@ -300,6 +313,76 @@ def en_curso(id_):
     return {"o": o, "n": len(c), "pico": [q(pico, p) for p in (0.1, 0.5, 0.9)], "fin": [q(fin, p) for p in (0.1, 0.5, 0.9)]}
 
 
+# ---------------------------------------------------------------- temperatura real (copia de baseEn y realDecadas)
+ESC_BASE = {"tend": "nada", "tend2": "nada", "cat": "nada", "cat2": "nada", "cambia": "cambia"}
+
+
+def tipo_base(id_):
+    return ESC_BASE.get(id_, "obs")
+
+
+def interp(pts, x):
+    if x <= pts[0][0]:
+        return pts[0][1]
+    for i in range(1, len(pts)):
+        if x <= pts[i][0]:
+            a, va = pts[i - 1]
+            b, vb = pts[i]
+            return va + ((vb - va) * (x - a)) / (b - a)
+    return pts[-1][1]
+
+
+def base_en(a, tipo="obs", reg="n34"):
+    def obsB(x):
+        return (BASE[reg]["tendencia_decada"] / 10) * (x - 2005)
+
+    if tipo == "obs" or a <= 2026:
+        return obsB(min(a, a if tipo == "obs" else 2026))
+    return obsB(2026) + BASE["meta"]["ratio_mar_global"] * (interp(BASE["gsat"][tipo], a) - interp(BASE["gsat"][tipo], 2026))
+
+
+REC_REAL = next(p[1] for p in BASE["n34"]["picos"] if p[0] == 2026)
+_cache_real: dict = {}
+
+
+def real_decadas(id_, tipo):
+    clave = id_ + tipo
+    if clave in _cache_real:
+        return _cache_real[clave]
+    c, mes0, cl, aj = futuros(id_), mod["inicio_futuro"]["mes"], BASE["n34"]["clim"], BASE["meta"]["ajuste_modelo"]
+    dec = []
+    d0 = 2027
+    while d0 + 10 <= 2101:
+        dec.append({"a0": d0, "a1": min(d0 + 10, 2101), "v": []})
+        d0 += 10
+    # base y normal por mes: dependen solo de m, se calculan una vez (misma aritmética que app.js)
+    am = [T0F + m / 12 for m in range(MESES)]
+    fondo = np.array([cl[(mes0 + m) % 12] + base_en(am[m], tipo) for m in range(MESES)])
+    idx = np.array([math.floor((a - 2027) / 10) for a in am])
+    sup = {2050: 0, 2070: 0, 2100: 0}
+    for f in c:
+        v = (fondo + f["x"].astype(np.float64)) + aj
+        for i, d in enumerate(dec):
+            d["v"].append(float(v[idx == i].max()))
+        sobre = np.nonzero(v > REC_REAL)[0]
+        primero = am[sobre[0]] if len(sobre) else None
+        for y in sup:
+            if primero is not None and primero < y:
+                sup[y] += 1
+
+    def q(v, p):
+        return sorted(v)[int(math.floor(len(v) * p))]
+
+    r = {"dec": [{"a0": d["a0"], "a1": d["a1"], "p10": q(d["v"], 0.1), "p50": q(d["v"], 0.5), "p90": q(d["v"], 0.9)} for d in dec],
+         "sup": {y: n / N for y, n in sup.items()}}
+    _cache_real[clave] = r
+    return r
+
+
+def dec_de(r, a):
+    return next(d for d in r["dec"] if d["a0"] <= a < d["a1"])
+
+
 # ---------------------------------------------------------------- formato
 MESL = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"]
 
@@ -415,7 +498,7 @@ def pie(canvas, doc):
 
 def documento(ruta, titulo, historia):
     doc = SimpleDocTemplate(str(ruta), pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.6 * cm,
-                            bottomMargin=2.0 * cm, title=titulo, author="Carlos Cárdenas Fernández",
+                            bottomMargin=2.0 * cm, title=titulo, author="Unimauro",
                             subject="El Niño 1870-2100: escenarios, no pronósticos", creator="etl/informes.py")
     doc.build(historia, onFirstPage=pie, onLaterPages=pie)
 
@@ -478,7 +561,7 @@ def grafico_k(id_):
 def grafico_decadas(id_):
     r, b = impacto(id_), impacto("hist")
     x = np.arange(8)
-    fig, ax = plt.subplots(figsize=(8, 2.6))
+    fig, ax = plt.subplots(figsize=(8, 2.35))
     ax.bar(x - 0.2, b["dec"], 0.38, color="#9aa9b7", label="Promedio 1950-2025")
     if id_ != "hist":
         ax.bar(x + 0.2, r["dec"], 0.38, color=ROJO, label=ESC[id_]["nombre"].split(":")[0])
@@ -511,6 +594,84 @@ def grafico_reciente():
     ax.set_title("Pacífico central (Niño 3.4, relleno) y costa norte del Perú (Niño 1+2, línea), 1979-2026", fontsize=8.5, loc="left")
     ax.grid(axis="x", color="#e3e8ed", lw=0.6)
     return fig
+
+
+def _escalon(ax, r, clave, **kw):
+    xs, ys = [], []
+    for d in r["dec"]:
+        xs += [d["a0"], d["a1"]]
+        ys += [d[clave], d[clave]]
+    ax.plot(xs, ys, **kw)
+
+
+def grafico_real(id_):
+    t = tipo_base(id_)
+    r = real_decadas(id_, t)
+    fig, ax = plt.subplots(figsize=(10, 3.9))
+    pk = BASE["n34"]["picos"]
+    ax.plot([a + 0.5 for a, v, *_ in pk], [v for a, v, *_ in pk], color="#8a99a8", lw=0.9, label="medido: pico de cada año")
+    alt = 0
+    for a, v, *_ in pk:
+        if v >= 28.6:
+            ax.plot(a + 0.5, v, "o", ms=5 if v >= 29.4 else 4, color=LILA if v >= 29.4 else ROJO)
+            if v >= 28.8 and v >= max(w for y, w, *_ in pk if abs(y - a) <= 2):
+                ax.annotate(str(a), (a + 0.5, v), xytext=(0, 5 + 9 * (alt % 2)), textcoords="offset points", ha="center", fontsize=7)
+                alt += 1
+    xs, lo, hi = [], [], []
+    for d in r["dec"]:
+        xs += [d["a0"], d["a1"]]
+        lo += [d["p10"]] * 2
+        hi += [d["p90"]] * 2
+    ax.fill_between(xs, lo, hi, color=ROJO, alpha=0.18, lw=0, label="pico más caliente de cada década: 8 de cada 10 futuros")
+    _escalon(ax, r, "p50", color=ROJO, lw=2.4, label="ídem, mediana de los 400 futuros")
+    if id_ != "cambia":
+        _escalon(ax, real_decadas("cambia", "cambia"), "p50", color=AZUL, lw=1.8, ls="--", label="mediana si el mundo cambia")
+    if t != "obs":
+        _escalon(ax, real_decadas(id_, "obs"), "p50", color="#555", lw=1.2, ls=":", label="mediana con la tendencia medida de fondo")
+    ax.axhline(REC_REAL, color=LILA, ls="--", lw=1.1)
+    ax.text(1951, REC_REAL + 0.08, f"récord 2026: {REC_REAL:.2f} °C", color=LILA, fontsize=8, weight="bold")
+    ax.axvline(2026.9, color=TINTA, lw=1)
+    ax.set_xlim(1950, 2101)
+    ax.set_ylim(26.5, max(33.2, max(d["p90"] for d in r["dec"]) + 0.5))
+    ax.set_ylabel("Niño 3.4, temperatura real (°C)")
+    ax.grid(color="#e3e8ed", lw=0.6)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.09), fontsize=7.3, frameon=False, ncol=3)
+    return fig
+
+
+def bloque_real(id_):
+    t = tipo_base(id_)
+    r, rObs = real_decadas(id_, t), real_decadas(id_, "obs")
+    d50, d70 = dec_de(r, 2050), dec_de(r, 2070)
+    b50, b70, bHoy = base_en(2050, t), base_en(2070, t), base_en(2026, t)
+    td = BASE["n34"]["tendencia_decada"]
+    base_txt = {"nada": "emisiones altas: 0.8 × el calentamiento global del IPCC en SSP5-8.5",
+                "cambia": "el mundo baja sus emisiones: 0.8 × el calentamiento global del IPCC en SSP1-2.6",
+                "obs": f"la tendencia medida en esta zona, +{td:.3f} °C por década desde 2005"}[t]
+    otra = t != "obs"
+    filas = [["Década", "Mediana", "8 de cada 10 futuros (p10-p90)"] + (["Mediana con la tendencia medida de fondo"] if otra else [])]
+    for d, do in zip(r["dec"], rObs["dec"]):
+        filas.append([f"{d['a0']}-{d['a1'] - 1}", f"{d['p50']:.1f} °C", f"{d['p10']:.1f} a {d['p90']:.1f} °C"] + ([f"{do['p50']:.1f} °C"] if otra else []))
+    return [
+        P_("En temperatura real", "h1"),
+        P_("La anomalía mide cuánto se aparta el mar de lo normal, pero lo normal se recalcula cada 30 años y absorbe el calentamiento de "
+           "fondo. Aquí se lo devuelve: <b>temperatura real = normal del mes (1991-2020) + base de calentamiento + anomalía simulada</b>, con "
+           f"un ajuste de {BASE['meta']['ajuste_modelo']:.2f} °C para que, con el clima de siempre, el modelo reproduzca los picos medidos "
+           f"(mediana de 28.88 °C por década). Base de este escenario: {base_txt}."),
+        kpis([(f"{d50['p50']:.1f} °C", f"pico más caliente hacia 2050<br/>mediana {d50['a0']}-{d50['a1'] - 1} · récord 2026: {REC_REAL:.2f}"),
+              (f"{d70['p50']:.1f} °C", f"pico más caliente hacia 2070<br/>{d70['a0']}-{d70['a1'] - 1}" + (f" · con tendencia medida: {dec_de(rObs, 2070)['p50']:.1f}" if otra else "")),
+              (pct(r["sup"][2050]), f"de los futuros supera el récord de 2026<br/>antes de 2050 · {pct(r['sup'][2070])} antes de 2070"),
+              (f"+{b70 - bHoy:.1f} °C", f"mar de fondo en 2070 respecto de hoy<br/>(+{b50 - bHoy:.1f} en 2050)")]),
+        Spacer(1, 6), figura(grafico_real(id_), ANCHO / cm),
+        tabla(filas, [3.2, 2.8, 5.2, 6.2] if otra else [4.4, 4.4, 8.6]),
+        Spacer(1, 4),
+        caja([P_(f"<b>Advertencia.</b> La tendencia medida de fondo en el Pacífico central (Niño 3.4) es de solo <b>+{td:.2f} °C por década</b> "
+                 "(1950-2025): desde 1980 esta zona casi no se calentó, a diferencia de lo que proyectan los modelos climáticos (una discrepancia "
+                 "conocida). Las bases del IPCC suponen que el mar se calienta 0.8 veces lo que el planeta; ese 0.8 es un supuesto propio. "
+                 + ("Si el Pacífico central sigue calentándose al ritmo medido, los picos se parecerían más a la columna «con la tendencia medida de fondo»." if otra
+                    else "Este escenario usa esa tendencia medida; con las bases del IPCC los picos serían más altos (ver los otros informes)."), "nota")],
+             fondo="#eef4f9", borde="#9ab8d0"),
+    ]
 
 
 # ---------------------------------------------------------------- bloques de texto
@@ -589,7 +750,7 @@ def bloque_limites():
            "observado. Por eso sus fechas de término del Niño en curso salen más dispersas que las reales y su cola de noviembre es "
            "delgada: probablemente <b>subestima</b> la frecuencia de extremos como el de 2026."),
         P_("<b>El cambio se aplica desde 2027.</b> En los escenarios constantes, el cambio de variabilidad se aplica de golpe; en los "
-           "modelos climáticos llega de a pocos. «Si la tendencia sigue» prolonga una pendiente que no se distingue del azar y que "
+           "modelos climáticos llega de a pocos. «Si no se hace nada» prolonga una pendiente que no se distingue del azar y que "
            "cambia de 0.7 a 4.0 milésimas de °C por año según el año de arranque."),
         P_("<b>La costa peruana no se simula aparte.</b> Los Niños costeros como 1925 o 2017 pueden ocurrir sin un Niño en el Pacífico "
            "central, así que el riesgo para Piura es algo mayor que el que aquí se cuenta. <b>Intensidad no es daño:</b> 2017 fue débil "
@@ -600,6 +761,95 @@ def bloque_limites():
            "Cai et al. (2022), <i>Nature Climate Change</i> 12 · Wengel et al. (2021) y Callahan et al. (2021), <i>Nature Climate Change</i> 11 · "
            "Peng et al. (2019), <i>Nature Communications</i> 10 · IPCC AR6 WG1 (2021) · CAF (2000) · INDECI · ENFEN (comunicado 21-2026). "
            "Detalle de pruebas: docs/validacion.md y docs/ciencia.md en github.com/unimauro/nino-2046.", "nota"),
+    ]
+
+
+MES3 = {"01": "ene", "02": "feb", "03": "mar", "04": "abr", "05": "may", "06": "jun", "07": "jul", "08": "ago", "09": "set", "10": "oct", "11": "nov", "12": "dic"}
+
+
+def bloque_verano():
+    M, F = VERANO["meta"], VERANO["futuro"]
+    U = M["umbral"]
+    u0, u1 = M["meses_sobre_umbral_jun_jun"]["2026-27"]
+    inv, nov, rec = M["invierno_2026"], M["noviembre_2026"], M["record"]
+    filas = [["Mes", "Normal", "Si se apaga rápido (como 2016 y 2024)", "Si sigue como 1983 y 1998"]]
+    for f in F:
+        filas.append([f["nombre"], f"{f['normal']:.1f} °C", f"{f['rapido']:.1f} °C", f"{f['extra']:.1f} °C"])
+    return [
+        P_("Verano 2027 en la costa", "h1"),
+        P_(f"Temperatura <b>real</b> del mar frente a la costa norte (región Niño 1+2). En {inv['mes']}, el mes más frío de 2026, el mar estuvo a "
+           f"{inv['n12']:.1f} °C (lo normal es {inv['normal_mes']:.1f}): casi no hubo invierno, fue más caliente que un enero normal "
+           f"({inv['normal_enero']:.1f} °C). En noviembre de 2026 va en <b>{nov['n12']:.1f} °C</b>, +{nov['anom']:.1f} °C sobre lo normal "
+           f"(promedio de {nov['semanas']} semanas, provisional)."),
+        kpis([(f"{nov['n12']:.1f} °C", f"noviembre 2026<br/>+{nov['anom']:.1f} °C sobre lo normal"),
+              (f"{F[3]['rapido']:.1f}–{F[3]['extra']:.1f} °C", f"marzo 2027<br/>récord medido: {rec['n12']:.2f} °C (mar-{rec['mes'][0]})"),
+              (f"{u0}–{u1}", f"meses con el mar a {U:.0f} °C o más (jun-jun)<br/>2017: {M['meses_sobre_umbral_jun_jun']['2016-17']} · 1997-98: {M['meses_sobre_umbral_jun_jun']['1997-98']}")]),
+        Spacer(1, 6),
+        tabla(filas, [3.6, 2.6, 5.6, 5.6]),
+        P_(f"Estimación propia por análogos, no pronóstico oficial (el oficial es el del ENFEN). La anomalía de la costa sigue, en proporción a "
+           f"la de noviembre, lo que pasó en otros Niños: «se apaga rápido» como 2015-16 y 2023-24; «sigue como los extraordinarios» como "
+           f"1982-83 y 1997-98. Temperatura real = normal del mes (1991-2020) + anomalía. El umbral de {U:.0f} °C es referencial: con el mar "
+           f"a esa temperatura frente a la costa suelen llegar las lluvias fuertes. Fuente: NOAA CPC (OISST v2.1).", "nota"),
+    ]
+
+
+def _rangos(idx):
+    """[0,1,2,4] -> 'dic–feb, abr' con los meses de la temporada."""
+    ms = [MES3[m[5:]] for m in RIESGO["meta"]["meses"]]
+    out, i = [], 0
+    while i < len(idx):
+        j = i
+        while j + 1 < len(idx) and idx[j + 1] == idx[j] + 1:
+            j += 1
+        out.append(ms[idx[i]] if i == j else f"{ms[idx[i]]}–{ms[idx[j]]}")
+        i = j + 1
+    return ", ".join(out)
+
+
+def bloque_riesgo():
+    M = RIESGO["meta"]
+    niv, PEL = M["niveles"], M["peligros"]
+    filas = [["Región", "Peligros y meses (dic 2026 – nov 2027)"]]
+    deps = sorted([d for d in RIESGO["departamentos"] if max(d["maximo"]) > 0], key=lambda d: (-max(d["maximo"]), d["nombre"]))
+    for d in deps:
+        partes = []
+        for pid, p in PEL.items():
+            v = d["niveles"][pid]
+            if max(v) == 0:
+                continue
+            tramos = [f"{niv[n]} {_rangos([i for i, x in enumerate(v) if x == n])}" for n in (3, 2, 1) if n in v]
+            partes.append(f"<b>{p['nombre']}</b>: " + "; ".join(tramos))
+        filas.append([f"<b>{d['nombre']}</b>", "<br/>".join(partes)])
+    cols = RDIST["meta"]["columnas"]
+    ix = {c: i for i, c in enumerate(cols)}
+    muy = sorted([f for f in RDIST["d"] if f[ix["lluvias_fen"]] == 3], key=lambda f: -(f[ix["poblacion_2020"]] or 0))
+    total = sum(f[ix["poblacion_2020"]] or 0 for f in muy)
+    fd = [["Distrito", "Provincia", "Región", "Población 2020", "Pobreza"]]
+    for f in muy[:15]:
+        pob = f[ix["pobreza_pct"]]
+        fd.append([f[ix["distrito"]], f[ix["provincia"]], f[ix["departamento"]].title(), fmt(f[ix["poblacion_2020"]] or 0),
+                   f"{pob:.1f} %" if pob is not None else "s/d"])
+    fuente = next(x for x in RDIST["meta"]["fuentes"] if x["id"] == "cenepred_fen_lluvias_2026")
+    return [
+        P_("Mapa de riesgo 2026-27", "h1"),
+        P_(f"Por región: qué peligros asociados a El Niño se esperan y en qué meses. Niveles: {', '.join(niv)}. Es una "
+           f"{M['estado']}. Solo se listan las {len(deps)} regiones con alguna señal; en las demás no hay una señal clara, lo que no "
+           "significa que no haya riesgo."),
+        tabla(filas, [3.2, 14.2]),
+        P_("Reglas: lluvias e inundaciones (proyección propia): muy alto si el mar frente a ese tramo de costa pasa los 27 °C aun si El Niño "
+           "se apaga rápido; alto si los pasa solo en el caso 1983/1998; vigilar si pasa los 26 °C. Sequía, ríos bajos y dengue son "
+           "referenciales (SENAMHI, analogía con 2023-24).", "nota"),
+        Spacer(1, 6),
+        KeepTogether([
+            P_("Los 15 distritos más poblados con riesgo muy alto de lluvias", "h2"),
+            P_(f"<b>{len(muy)}</b> distritos tienen riesgo <b>muy alto</b> en el escenario de lluvias de El Niño de CENEPRED; ahí viven "
+               f"<b>{fmt(total)}</b> personas (proyección INEI 2020). Los de más población:"),
+            tabla(fd, [4.4, 3.4, 3.4, 3.2, 3.0]),
+        ]),
+        Spacer(1, 4),
+        caja([P_("<b>Un escenario de riesgo de CENEPRED no es un pronóstico de daño.</b> Combina la probabilidad del peligro con la "
+                 "vulnerabilidad de la población; no dice que vaya a ocurrir un desastre en ese distrito. Fuente: " + fuente["nombre"] +
+                 f" ({fuente['fecha']}). Pobreza: punto medio del intervalo del Mapa de pobreza 2018 (amplio en distritos pequeños).", "nota")]),
     ]
 
 
@@ -622,7 +872,7 @@ def informe_escenario(id_):
     dif = id_ != "hist"
 
     h = portada(e["nombre"], "Qué pasaría con El Niño de aquí a 2100 si el Pacífico se comportara así", e["nota"], [
-        figura(grafico_k(id_), 15.5), Spacer(1, 8),
+        figura(grafico_k(id_), 14.5), Spacer(1, 8),
         P_("Cifras clave del escenario (400 futuros, 2027-2100)", "h2"),
         kpis([(f"{f1(s['cadaF'])} años", "un Niño fuerte (pico ≥ 1.5 °C) cada"),
               (f"{f1(s['cadaMF'])} años", "uno muy fuerte (≥ 2.0 °C) cada"),
@@ -633,7 +883,7 @@ def informe_escenario(id_):
            "un Niño es una media de 3 meses ≥ 0.5 °C durante 5 meses o más, y su categoría depende del pico. El Niño ya en curso no se "
            "cuenta como nuevo. Las cifras salen del mismo modelo y la misma semilla que la página y coinciden con ella; con otra "
            "semilla las probabilidades cambiarían en ±2 a ±5 puntos.", "nota"),
-        Spacer(1, 6), figura(grafico_decadas(id_), 15.5),
+        Spacer(1, 6), figura(grafico_decadas(id_), 14.5),
         PageBreak(),
     ])
     h += bloque_hoy("tend")
@@ -683,16 +933,21 @@ def informe_escenario(id_):
              "daño real sería mayor (casas y puentes reconstruidos a medias vuelven a caer). Damnificados de 1997-98: INDECI; daños: CAF "
              "(2000); Perú 1982-83: US$ 3,283 millones y ~7 % del PBI; 1997-98: US$ 3,500 millones y más de 4.5 %.", "nota"),
           PageBreak()]
+    h += bloque_real(id_) + [PageBreak()]
     h += bloque_limites()
     documento(SALIDA / f"escenario-{id_}.pdf", f"El Niño 1870-2100 · {e['nombre']}", h)
 
 
+CORTO = {"hist": "Promedio 1950-2025", "tend": "Si no se hace nada", "cambia": "Si el mundo cambia", "tend2": "Tendencia ×2",
+         "cat": "Catastrófico", "cat2": "Catastrófico hasta 2060"}
+
+
 def informe_hoy():
-    filas = [["Escenario", "Fuerte cada", "Muy fuerte cada", "Muy fuertes 2027-2100", "Supera a 2026 antes de 2051", "Tiempo en reconstrucción"]]
+    filas = [["Escenario", "Fuerte cada", "Muy fuerte cada", "Muy fuertes 2027-2100", "Supera a 2026 antes de 2051", "Tiempo en reconstrucción", "Pico real hacia 2050"]]
     for id_ in IDS:
         s, B, imp = resumen(id_), banda_anual(id_), impacto(id_)
-        filas.append([ESC[id_]["nombre"], f"{f1(s['cadaF'])} años", f"{f1(s['cadaMF'])} años", f"{f1(imp['mf'])} ({imp['mf10']}-{imp['mf90']})",
-                      pct(B["p1"]), pct(imp["rec"]["enRec"])])
+        filas.append([CORTO[id_], f"{f1(s['cadaF'])} años", f"{f1(s['cadaMF'])} años", f"{f1(imp['mf'])} ({imp['mf10']}-{imp['mf90']})",
+                      pct(B["p1"]), pct(imp["rec"]["enRec"]), f"{dec_de(real_decadas(id_, tipo_base(id_)), 2050)['p50']:.1f} °C"])
     r = en_curso("tend")
     h = portada("El Niño de 2026-27", "Qué está pasando hoy en el Pacífico y en la costa norte del Perú",
                 "Las cifras de hoy son mediciones (provisionales en el último mes). Lo que viene después de «hoy» sale de un modelo "
@@ -700,21 +955,25 @@ def informe_hoy():
                 [figura(grafico_reciente(), ANCHO / cm),
                  P_("Fuente: HadISST + NOAA CPC, recalculado con climatología móvil de 31 años. Etiquetas: Niños muy fuertes del Pacífico central.", "nota"),
                  Spacer(1, 6), figura(grafico_serie("tend", desde=1950), ANCHO / cm),
-                 P_("1950-2100 con el escenario «si la tendencia sigue»: observado (relleno intenso), Niño más fuerte de cada década en 8 de cada 10 "
+                 P_("1950-2100 con el escenario «si no se hace nada: la tendencia sigue»: observado (relleno intenso), Niño más fuerte de cada década en 8 de cada 10 "
                     "futuros (banda) y un futuro al azar (sombra tenue).", "nota"),
                  PageBreak()])
     h += bloque_hoy("tend", completo=True)
     h += [Spacer(1, 4), P_("¿Cuándo terminaría?", "h2"),
-          P_(f"En los {r['n']} futuros del escenario por defecto («si la tendencia sigue») que prolongan el Niño en curso, "
+          P_(f"En los {r['n']} futuros del escenario por defecto («si no se hace nada») que prolongan el Niño en curso, "
              f"la mediana lo da por terminado hacia <b>{fecha_l(r['fin'][1])}</b> (8 de cada 10 futuros: entre {fecha_l(r['fin'][0])} y "
              f"{fecha_l(r['fin'][2])}). Como el modelo tiene un ciclo estacional débil, ese rango es más amplio que el real: los tres Niños "
              f"muy fuertes desde 1980 terminaron entre {parecidos()[0]}."),
-          Spacer(1, 4), P_("¿Y después? Los cinco escenarios", "h1"),
-          tabla(filas, [4.2, 2.0, 2.2, 2.9, 2.6, 3.5]),
+          ]
+    h += [PageBreak()] + bloque_verano()
+    h += [Spacer(1, 4), KeepTogether([P_("¿Y después? Los escenarios", "h1"),
+          tabla(filas, [3.9, 2.0, 2.0, 2.5, 1.8, 3.2, 2.0]),
           P_("Fuerte: pico trimestral ≥ 1.5 °C en el Pacífico central; muy fuerte: ≥ 2.0 °C. Muy fuertes 2027-2100: media y rango de 8 de "
-             "cada 10 futuros. «Supera a 2026» no cuenta el Niño en curso. «Tiempo en reconstrucción»: 5 años por Niño fuerte. Hay un "
-             "informe por escenario con el detalle y el impacto económico en unimauro.github.io/nino-2046/pdf/.", "nota"),
+             f"cada 10 futuros. «Supera a 2026» no cuenta el Niño en curso. «Tiempo en reconstrucción»: 5 años por Niño fuerte. «Pico real hacia 2050»: "
+             f"temperatura real del Pacífico central, mediana del mes más caliente de 2047-2056 (récord 2026: {REC_REAL:.2f} °C). Hay un "
+             "informe por escenario con el detalle y el impacto económico en unimauro.github.io/nino-2046/pdf/.", "nota")]),
           PageBreak()]
+    h += bloque_riesgo() + [PageBreak()]
     h += bloque_limites()
     documento(SALIDA / "hoy.pdf", "El Niño 2026-27 · situación hoy", h)
 

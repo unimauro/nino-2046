@@ -10,7 +10,7 @@
     },
     "contexto": [
       {
-        "texto": "El ENFEN mantiene la «Alerta de El Niño Costero». Prevé magnitud entre fuerte y extraordinaria hasta el verano y paso a condición neutra desde mayo de 2027. Para el verano 2026-2027 espera lluvias sobre lo normal en la costa norte y central, y bajo lo normal en la sierra sur.",
+        "texto": "El ENFEN mantiene la «Alerta de El Niño Costero». Según su comunicado 21-2026 (30-nov), magnitud extraordinaria hasta febrero y fuerte hasta mayo; El Niño costero seguiría hasta julio de 2027. Para el verano 2026-2027 espera lluvias sobre lo normal en la costa norte y central, y bajo lo normal en la sierra sur.",
         "fuente": "ENFEN, Comunicado Oficial N.° 14-2026 (14-ago-2026)",
         "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Comunicado_Of_ENFEN%20N%C2%B0%2014-2026_0.pdf",
         "estado": "verificado"
@@ -185,7 +185,7 @@
       "id": "pesca_empleo",
       "nombre": "Pesca artesanal, anchoveta, maricultura y empleo",
       "regiones": ["Tumbes", "Piura", "Lambayeque", "La Libertad", "Áncash", "Lima", "Callao", "Ica", "Arequipa", "Moquegua", "Tacna"],
-      "meses": "Toda la temporada; ENFEN prevé volver a condición neutra desde mayo de 2027",
+      "meses": "Toda la temporada; según ENFEN (comunicado 21-2026), El Niño costero seguiría hasta julio de 2027",
       "resumen": "Con el mar caliente, la anchoveta se va más al fondo y cerca de la costa central; llegan especies tropicales (perico, atún, pez sierra). La pesca y la acuicultura están en emergencia desde agosto de 2026.",
       "antes": [
         {"accion": "Seguir los reportes de ENFEN e IMARPE sobre dónde está la anchoveta y qué especies llegan.", "responsable": "ENFEN e IMARPE", "fuente": "ENFEN, Comunicado N.° 14-2026", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Comunicado_Of_ENFEN%20N%C2%B0%2014-2026_0.pdf", "estado": "verificado"},

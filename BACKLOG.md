@@ -17,7 +17,15 @@
 - [x] Narración con voz (ElevenLabs Emilia, etl/narrar.py + etl/narracion.json): 4 audios de página (botón «Escuchar» arriba a la izquierda) y los 5 videos narrados con firma y franja de marca
 - [x] Marca unimauro.github.io en los gráficos y el mapa; «Creemos en el Amor de los Seres Humanos» en el pie
 
+- [x] Temperatura real como vista principal (etl/base_calor.py; ajuste −0.30 °C; base 0.8×IPCC)
+- [x] Mapa de riesgo por región y por distrito (CENEPRED 2026) + plan de ayuda (89 acciones)
+- [x] Migración climática, reubicaciones y «¿Lima se quedará sin agua?»
+- [x] Revisión adversarial de todo el sitio: 14 hallazgos corregidos (pico costero capado después de marzo, récord según fuente, ENFEN 21-2026, nombres de escenarios, Lima 4.7 meses, etc.)
+- [x] FAQ 109 entradas (444 pruebas), 7 PDF (nuevo «Si el mundo cambia»), video «temperatura real», audios actualizados
+
 ## Pendiente nuevo
+- [ ] Recalibrar el ciclo estacional del modelo (hoy se corrige con −0.30 °C)
+- [ ] Licencia de los límites distritales (servicio PNUD sin licencia declarada)
 - [ ] PDF del escenario «Si el mundo cambia» (agregar a etl/informes.py)
 - [ ] Recalibrar el modelo con ciclo estacional (picos nov-ene: modelo 31 % vs real 82 %)
 - [ ] Regenerar verano.json y el video cuando NOAA publique noviembre mensual

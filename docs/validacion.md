@@ -1,3 +1,5 @@
+> **Nota (1-dic-2026):** varios hallazgos de este documento ya se corrigieron. «Si la tendencia sigue» (hoy «Si no se hace nada») parte de +9 % y no de +25 %, y con 400 futuros da un Niño fuerte cada 5.9 años y uno muy fuerte cada 9.6 años, no 5.0/7.4. El resto se conserva como registro de la validación original.
+
 # Validación adversarial del simulador
 
 Proyecto nino-2046 · 30-nov-2026 · script: `etl/validacion.py` · datos: `site/data/modelo.json` y `observado.json` tal como están publicados hoy (serie hasta noviembre de 2026, futuros desde diciembre de 2026).

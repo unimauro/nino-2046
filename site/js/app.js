@@ -44,7 +44,7 @@ ESC.tend2.k = tendencia(obs, mod, T0F, 2);
 // aun estabilizando en 1.5 °C, los Niños extremos se duplican hacia 2050 y siguen subiendo despacio (≈ +40 % en un siglo).
 // En el modelo: duplicar los muy fuertes del promedio 1950-2025 ≈ k 1.27; +20 % más hacia 2100 ≈ k 1.40.
 ESC.cambia.k = Object.assign((m) => { const a = T0F + m / 12, k0 = mod.escala_ruido["1.5"]; return a <= 2050 ? k0 + (1.27 - k0) * Math.max(0, a - 2027) / 23 : 1.27 + (0.13 * (a - 2050)) / 50; }, { id: "cambia" });
-ESC.cambia.nota = "Supuesto calibrado con la literatura, no pronóstico: el mundo baja sus emisiones y el calentamiento se estabiliza entre 1.5 y 2 °C. Aun así, según Wang et al. (2017), los Niños extremos se duplican hacia 2050 porque el océano sigue ajustándose, y después suben despacio. Cambiar el consumo no evita lo que ya viene hasta 2050: evita que siga escalando después.";
+ESC.cambia.nota = "Supuesto calibrado con la literatura, no pronóstico: el mundo baja sus emisiones y el calentamiento se estabiliza entre 1.5 y 2 °C. Aun así, según Wang et al. (2017), los Niños extremos se duplican hacia 2050 porque el océano sigue ajustándose, y después suben despacio. Cambiar el consumo no evita lo que ya viene hasta 2050: evita que siga escalando después. Ojo: Wang et al. definen los Niños extremos por lluvia; aquí se traslada a temperatura como supuesto, y hacia 2050 la variabilidad supera la cota de +17 % de los escenarios fijos.";
 ESC.cat2.k = Object.assign((m) => { const a = T0F + m / 12; return a <= 2060 ? 2.5 : 2.5 + (mod.escala_ruido["1.5"] - 2.5) * Math.min(1, (a - 2060) / 40); }, { id: "cat2" });
 ESC.tend2.nota = `Supuesto más alarmista, no proyección: la variabilidad crece al doble del ritmo observado desde 1945: +${Math.round((ESC.tend2.k.rEn(2060) - 1) * 100)} % en 2060 y +${Math.round((ESC.tend2.k.rEn(2100) - 1) * 100)} % en 2100. Sirve para ver qué pasaría si el calentamiento acelera el cambio; ningún estudio publicado lo proyecta.`;
 const idK = (k) => (typeof k === "function" ? k.id : k.toFixed(3));
@@ -619,13 +619,13 @@ function seccionCaminos() {
   const fila = (et, hoy, fn) => `<tr><td>${et}</td><td>${hoy}</td>${["nada", "cambia"].map((c) => V[c].map(fn).map((v) => `<td>${v}</td>`).join("")).join("")}</tr>`;
   $("#t-caminos").innerHTML = `<caption>Lo que muestran los 400 futuros en cada camino (ventanas de 20 años: 2041-2060 y 2061-2080)</caption>
     <tr><th rowspan="2">Indicador</th><th rowspan="2">1950-2026 (medido)</th><th colspan="2">Si no se hace nada</th><th colspan="2">Si el mundo cambia</th></tr>
-    <tr><th>2050</th><th>2070</th><th>2050</th><th>2070</th></tr>
+    <tr><th>2050</th><th>2070 *</th><th>2050</th><th>2070 *</th></tr>
     ${fila("Un Niño fuerte cada…", `${f1(hoyF)} años`, (v) => `${f1(v.cadaF)} años`)}
     ${fila("Un Niño muy fuerte cada…", `${f1(hoyMF)} años`, (v) => `${f1(v.cadaMF)} años`)}
     ${fila("Dos o más muy fuertes en esos 20 años", "—", (v) => pct(v.p2))}
     <tr><td>Pico más caliente en temperatura real (mediana)</td><td>${f1(REC_REAL())} °C (2026)</td>${["tend", "cambia"].map((id) => [2041, 2061].map((a) => { const r = realDecadas(ESC[id].k, tipoBase(id)); const ds = r.dec.filter((d) => d.a0 >= a - 4 && d.a0 < a + 16); return `<td>${f1(Math.max(...ds.map((d) => d.p50)))} °C</td>`; }).join("")).join("")}</tr>
     ${fila("El Niño más fuerte de esos 20 años (mediana)", `+${f1(Math.max(...ob.map((e) => e.pico)))} °C (2026)`, (v) => `+${f1(v.pico)} °C`)}
-    <tr><td>Calentamiento global sobre 1850-1900 (IPCC)</td><td>+1.1 °C (2011-2020)</td><td>${IPCC.nada["hacia 2050"]}</td><td>${IPCC.nada["hacia 2070"]}</td><td>${IPCC.cambia["hacia 2050"]}</td><td>${IPCC.cambia["hacia 2070"]}</td></tr>`;
+    <tr><td>Calentamiento global sobre 1850-1900 (IPCC; * columna 2070: valor de 2081-2100)</td><td>+1.1 °C (2011-2020)</td><td>${IPCC.nada["hacia 2050"]}</td><td>${IPCC.nada["hacia 2070"]}</td><td>${IPCC.cambia["hacia 2050"]}</td><td>${IPCC.cambia["hacia 2070"]}</td></tr>`;
   const n50 = V.nada[0], c50 = V.cambia[0], n70 = V.nada[1], c70 = V.cambia[1];
   $("#caminos-frase").innerHTML = `Hacia 2050 los dos caminos se parecen: un Niño muy fuerte cada <b>${f1(n50.cadaMF)}</b> años si no se hace nada y cada <b>${f1(c50.cadaMF)}</b> si el mundo cambia (antes: cada ${f1(hoyMF)}). Hacia 2070 se separan: cada <b>${f1(n70.cadaMF)}</b> frente a cada <b>${f1(c70.cadaMF)}</b>, y el planeta estaría ${IPCC.nada["hacia 2070"].split(" ")[0]} frente a ${IPCC.cambia["hacia 2070"].split(" ")[0]} hacia fin de siglo: cada Niño golpearía sobre un mar y un aire mucho más calientes.`;
 }
@@ -710,7 +710,7 @@ function seccionReal() {
   const b50 = baseEn(2050, t), b70 = baseEn(2070, t), bHoy = baseEn(2026, t);
   $("#real-stats").innerHTML =
     tj("Pico más caliente hacia 2050", `${f1(d(r, 2050).p50)} <small>°C</small>`, `mediana de la década 2047-2056 en los 400 futuros · récord 2026: ${f1(rec)}`, 2) +
-    tj("Pico más caliente hacia 2070", `${f1(d(r, 2070).p50)} <small>°C</small>`, `década 2067-2076 · sin el calentamiento de fondo: ${f1(d(rObs, 2070).p50)}`, 3) +
+    tj("Pico más caliente hacia 2070", `${f1(d(r, 2070).p50)} <small>°C</small>`, `década 2067-2076 · con solo la tendencia medida: ${f1(d(rObs, 2070).p50)}`, 3) +
     tj("Supera el récord de 2026", `${pct(r.sup[2050])}`, `de los futuros antes de 2050 · ${pct(r.sup[2070])} antes de 2070`, 3) +
     tj("Mar de fondo más caliente", `+${f1(b70 - bHoy)} <small>°C</small>`, `en 2070 respecto de hoy (+${f1(b50 - bHoy)} en 2050) · ${t === "obs" ? "tendencia medida" : "0.8 × calentamiento global del IPCC"}`, 1);
   $("#nota-real").innerHTML = `Escenario: <b>${ESC[id].nombre}</b>. Temperatura real = normal del mes (1991-2020) + base de calentamiento + anomalía simulada, con un ajuste de ${f1(BASE.meta.ajuste_modelo)} °C para que, con el clima de siempre, el modelo reproduzca los picos medidos. ${t === "nada" ? "Base: emisiones altas (IPCC SSP5-8.5)." : t === "cambia" ? "Base: el mundo baja sus emisiones (IPCC SSP1-2.6)." : `Base: la tendencia medida en esta zona, +${BASE.n34.tendencia_decada.toFixed(2)} °C por década.`}`;

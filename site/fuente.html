@@ -126,7 +126,7 @@
     <ul class="linea">
       <li><b>«Fuerte» habla del calor del mar, no del daño.</b> 2015-16 fue muy fuerte en el Pacífico central y casi no golpeó al Perú; en 2017, el Niño costero causó enormes daños sin que hubiera Niño en el Pacífico central. Por eso esta página mira las dos zonas y, para la costa, también la temperatura real del mar.</li>
       <li><b>¿Quién lo decide?</b> NOAA declara El Niño con su índice ONI (Niño 3.4); la escala débil-moderado-fuerte-muy fuerte es una convención muy usada, no una categoría oficial de NOAA. En el Perú, el ENFEN clasifica la magnitud del Niño costero; desde 2024 lo hace por percentiles, así que la escala de la costa de esta página es una aproximación.</li>
-      <li><b>Las cifras cambian un poco según la fuente:</b> 2026 es +3.1 °C en el índice de esta página, +3.25 °C en el dato mensual de NOAA de octubre y menos en el ONI, que promedia otros meses. Todas dicen lo mismo: es el más intenso medido en el Pacífico central.</li>
+      <li><b>Las cifras cambian un poco según la fuente:</b> 2026 es +3.1 °C en el índice de esta página, +3.25 °C en el dato mensual de NOAA de octubre y menos en el ONI, que promedia otros meses. El índice de esta página y el dato mensual de NOAA lo ubican como el más alto desde 1982; el ONI oficial, que promedia otros meses, todavía no supera a 2015-16.</li>
     </ul>
   </div>
 </section>
@@ -156,7 +156,7 @@
   <div class="chips" id="calor-ev" aria-label="Elegir evento"></div>
   <div class="futuro-calor" id="calor-fut" hidden>
     <label class="interruptor"><input type="checkbox" id="calor-fut-on" checked> Seguir con un futuro simulado hasta 2100</label>
-    <div class="chips" id="calor-fut-esc" aria-label="Escenario del futuro simulado"><button data-e="tend">Si la tendencia sigue</button><button data-e="tend2">Tendencia acelerada ×2</button><button data-e="altas">Si sigue subiendo +17 %</button><button data-e="estres">Prueba de estrés +40 %</button></div>
+    <div class="chips" id="calor-fut-esc" aria-label="Escenario del futuro simulado"><button data-e="tend">Si no se hace nada</button><button data-e="cambia">Si el mundo cambia</button><button data-e="tend2">Tendencia acelerada ×2</button><button data-e="altas">Si sigue subiendo +17 %</button><button data-e="estres">Prueba de estrés +40 %</button></div>
     <div class="fila-ctrl"><button class="btn sec" id="calor-fut-otro" type="button">Otro futuro</button><button class="btn" id="calor-fut-ir" type="button">▶ Ver desde hoy</button></div>
     <p class="nota" id="calor-fut-res"></p>
   </div>
@@ -220,7 +220,7 @@
   <h2>La cifra que hay que vigilar: el mar frente a Piura en marzo</h2>
   <p class="intro">¿Puede llegar a +8 o +10 °C? Lo que hace daño no es la anomalía sino la temperatura real del mar, y esa depende del mes. Elige una zona, un mes y una anomalía: la página te dice a qué temperatura real equivale y si alguna vez se midió algo así.</p>
   <div class="chips" id="ysi-rap" aria-label="Casos rápidos">
-    <button data-caso="n12,9,5.3">Costa hoy (oct, +5.3)</button>
+    <button data-caso="n12,9,5.3">Costa en octubre (+5.3)</button>
     <button data-caso="n12,2,5.3">Si +5.3 llega a marzo</button>
     <button data-caso="n12,2,8">Costa +8 en marzo</button>
     <button data-caso="n34,10,8">Pacífico central +8</button>
@@ -243,7 +243,7 @@
   <div class="lienzo-caja alto-m"><canvas id="c-real" aria-label="Temperatura real máxima del Pacífico central: medida desde 1950 y simulada por década hasta 2100"></canvas></div>
   <div class="tarjetas" id="real-stats"></div>
   <p class="nota" id="nota-real"></p>
-  <p class="nota"><b>Ojo con un dato:</b> desde 1980 el promedio de esta zona del Pacífico casi no se calentó (+0.06 °C por década desde 1950), a diferencia de la tierra y de lo que proyectan los modelos climáticos; los picos recientes subieron sobre todo porque los Niños fueron más intensos. Por eso la base futura del IPCC es un supuesto (0.8 veces el calentamiento global de cada escenario, Tabla SPM.1 del AR6) y la tarjeta compara con la tendencia medida. Datos: NOAA ERSST v5 y OISST v2.1.</p>
+  <p class="nota"><b>Ojo con un dato:</b> la tendencia de fondo de esta zona del Pacífico es solo +0.06 °C por década desde 1950, y casi plana desde 1980, a diferencia de la tierra y de lo que proyectan los modelos climáticos; los picos recientes subieron sobre todo porque los Niños fueron más intensos. Por eso la base futura del IPCC es un supuesto (0.8 veces el calentamiento global de cada escenario, Tabla SPM.1 del AR6) y la tarjeta compara con la tendencia medida. Datos: NOAA ERSST v5 y OISST v2.1.</p>
 </section>
 
 <section id="futuros">
@@ -258,7 +258,7 @@
   <div class="lienzo-caja alto-l"><canvas id="c-lluvia" aria-label="Sesenta futuros simulados con sus episodios de El Niño entre 2027 y 2100"></canvas></div>
   <div class="tarjetas" id="stats"></div>
   <div class="tabla-caja"><table id="t-picos"></table></div>
-  <p class="nota"><b>¿Por qué los Niños futuros no superan al de 2026?</b> Porque 2026 es un récord, y un récord es por definición raro: si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes sean parecidos a los de 1982, 1997 o 2015, no más fuertes. Para que cada Niño sea más fuerte que el anterior hace falta que el Pacífico siga volviéndose más variable con los años. Eso es lo que muestra el escenario <b>“Si la tendencia sigue”</b>: compara la tabla con el resto. <a href="datos.html#escala">¿Qué es un Niño «fuerte» y en qué se mide? →</a></p>
+  <p class="nota"><b>¿Por qué los Niños futuros no superan al de 2026?</b> Porque 2026 es un récord, y un récord es por definición raro: si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes sean parecidos a los de 1982, 1997 o 2015, no más fuertes. Para que cada Niño sea más fuerte que el anterior hace falta que el Pacífico siga volviéndose más variable con los años. Eso es lo que muestra el escenario <b>“Si no se hace nada”</b>: compara la tabla con el resto. <a href="datos.html#escala">¿Qué es un Niño «fuerte» y en qué se mide? →</a></p>
 </section>
 
 <section id="verano">
@@ -354,9 +354,9 @@
   <div class="tabla-caja"><table id="t-valid"></table></div>
   <ul class="limites">
     <li><b>Es un modelo estadístico, no un modelo climático.</b> Reproduce el ritmo y la intensidad observados de El Niño; no simula la atmósfera ni el océano.</li>
-    <li><b>Los escenarios futuros son supuestos, no proyecciones.</b> Subimos la variabilidad del modelo 9 % y 17 %, y la bajamos 9 %. La mayoría de modelos climáticos proyecta un Pacífico entre 10 y 15 % más variable este siglo (Cai et al. 2021, 2022), pero el IPCC (AR6) concluye que no hay consenso y algunos estudios proyectan menos variabilidad (Wengel et al. 2021; Callahan et al. 2021). Lo que el IPCC sí considera muy probable es que las lluvias asociadas a El Niño sean más variables.</li>
+    <li><b>Los escenarios futuros son supuestos, no proyecciones.</b> Hay escenarios fijos (variabilidad +9 %, +17 % o −9 %) y escenarios que cambian año a año: «Si no se hace nada» prolonga la tendencia medida desde 1945 y «Si el mundo cambia» sigue a Wang et al. (2017). La mayoría de modelos climáticos proyecta un Pacífico entre 10 y 15 % más variable este siglo (Cai et al. 2021, 2022), pero el IPCC (AR6) concluye que no hay consenso y algunos estudios proyectan menos variabilidad (Wengel et al. 2021; Callahan et al. 2021). Lo que el IPCC sí considera muy probable es que las lluvias asociadas a El Niño sean más variables.</li>
     <li><b>El “doble de Niños extremos” de otros estudios mide otra cosa.</b> Cai et al. (2014) cuentan Niños con lluvias extremas en el Pacífico oriental. Esta página cuenta Niños por temperatura en el Pacífico central. No son comparables.</li>
-    <li><b>El cambio se aplica de golpe desde 2027.</b> En los modelos climáticos llega de a pocos a lo largo del siglo. Para 2046, los escenarios exageran; léalos como “qué pasaría si”.</li>
+    <li><b>En los escenarios fijos el cambio se aplica de golpe desde 2027</b>; «Si no se hace nada», «Si el mundo cambia» y los catastróficos cambian año a año. En los modelos climáticos el cambio llega de a pocos; léalos como “qué pasaría si”.</li>
     <li><b>La prueba de estrés no es una proyección.</b> Sirve para ver cuánta energía extra haría falta para llegar a un Niño fuerte cada pocos años.</li>
     <li><b>La costa peruana no se simula aparte.</b> El modelo es del Pacífico central. Los Niños costeros como 1925 o 2017 pueden ocurrir sin él, así que el riesgo para Piura es algo mayor que el que aquí se cuenta. No hay proyección confiable de su frecuencia: un estudio proyecta más eventos (Peng et al. 2019) y un preprint de 2025 proyecta menos, pero con más lluvia por evento.</li>
     <li><b>Antes de 1950 hay pocas mediciones.</b> Eventos como 1925 aparecen más débiles de lo que fueron. Los índices se recalcularon aquí y pueden diferir en décimas del ICEN (ENFEN) y del índice relativo que la NOAA usa desde febrero de 2026, que descuenta el calentamiento de otra manera.</li>

@@ -368,7 +368,8 @@ async function asegurar() {
 }
 const T0F = () => mod.inicio_futuro.anio + mod.inicio_futuro.mes / 12;
 const ESCF = {
-  tend: { nombre: "Si la tendencia sigue", k: () => tendencia(obs, mod, T0F(), 1) },
+  tend: { nombre: "Si no se hace nada", k: () => tendencia(obs, mod, T0F(), 1) },
+  cambia: { nombre: "Si el mundo cambia", k: () => Object.assign((m) => { const a = T0F() + m / 12, k0 = mod.escala_ruido["1.5"]; return a <= 2050 ? k0 + (1.27 - k0) * Math.max(0, a - 2027) / 23 : 1.27 + (0.13 * (a - 2050)) / 50; }, { id: "cambia" }) },
   tend2: { nombre: "Tendencia acelerada (×2)", k: () => tendencia(obs, mod, T0F(), 2) },
   altas: { nombre: "Si sigue subiendo (+17 %)", k: () => mod.escala_ruido["2.0"] },
   estres: { nombre: "Prueba de estrés (+40 %)", k: () => 1.4 },

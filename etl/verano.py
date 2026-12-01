@@ -54,9 +54,16 @@ def main():
     pasos = [(2026, 12)] + [(2027, m) for m in range(1, 7)]
     grupos = {"rapido": (2015, 2023), "extra": (1982, 1997)}   # año de noviembre de cada análogo
 
-    def prop(a0, k, m):
+    def ratio(a0, k):
         aa, mm = a0 + (11 + k - 1) // 12, (11 + k - 1) % 12 + 1
-        return clim[m] + nov["a12"] * M[(aa, mm)]["a12"] / M[(a0, 11)]["a12"]
+        return M[(aa, mm)]["a12"] / M[(a0, 11)]["a12"]
+
+    def prop(a0, k, m):
+        # después de marzo (k > 4) la proporción no puede crecer: en 1983 la anomalía subió en abril-junio
+        # porque el mar normal se enfría, y copiarla sobre el +5.6 de 2026 inventaba 30-31 °C en mayo
+        # que ningún Niño tuvo (revisión 1-dic-2026). Se toma el mínimo con la proporción de marzo.
+        r = ratio(a0, k) if k <= 4 else min(ratio(a0, k), ratio(a0, 4))
+        return clim[m] + nov["a12"] * r
 
     filas = []
     for k, (a, m) in enumerate(pasos, start=1):

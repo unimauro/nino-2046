@@ -159,7 +159,7 @@
    "estado": "verificado"
   },
   {
-   "texto": "El Niño costero de 2017 desplazó a unas 295 000 personas. Fue la peor inundación del Perú en 20 años.",
+   "texto": "El Niño costero de 2017 registró unos 295 000 desplazamientos (movimientos de personas, no personas distintas). Fue la peor inundación del Perú en 20 años.",
    "valor": 295000,
    "unidad": "desplazamientos internos (movimientos)",
    "ambito": "Perú",
@@ -220,7 +220,7 @@
    "ambito": "Perú",
    "anio": 1998,
    "escenario": "observado",
-   "fuente": "INDECI-CEPIG (2015), citado en docs/zonas.md de este proyecto (no se releyó aquí)",
+   "fuente": "INDECI-CEPIG (2015)",
    "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/1975/descargar",
    "estado": "referencial"
   },
@@ -477,7 +477,7 @@
     "estado": "verificado"
    },
    {
-    "texto": "Las represas y lagunas de las alturas del Rímac y del Mantaro guardan 330 millones de m³: apenas unos seis meses del agua potable de Lima.",
+    "texto": "Las represas y lagunas de las alturas del Rímac y del Mantaro guardan 330 millones de m³: a lo que consume Lima (unos 26.8 m³ por segundo), alcanzan para menos de cinco meses.",
     "valor": 330,
     "unidad": "millones de m³",
     "ambito": "Lima",
@@ -485,7 +485,8 @@
     "escenario": "",
     "fuente": "Aquafondo (2016)",
     "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/estudio_riesgos_hidricos.pdf",
-    "estado": "verificado"
+    "estado": "verificado",
+    "nota": "Cálculo propio: 330 millones de m³ ÷ 26.8 m³/s ≈ 4.7 meses (la fuente decía «seis meses»)."
    },
    {
     "texto": "El trasvase Marca III pasa unos 120 millones de m³ al año del lado atlántico al río Santa Eulalia (Rímac).",

@@ -71,7 +71,7 @@ function veredicto() {
   let nivel, texto;
   if (abs < M.umbral[0]) {
     nivel = "bajo";
-    texto = `Un mar de ${abs.toFixed(1)} °C ${M.cerca} queda por debajo del ${M.umbral[1]} (~${M.umbral[0]} °C). Hay calor anómalo, con efectos en la pesca y el clima, pero no alcanza para las grandes lluvias. Así está hoy la costa: anomalía récord, pero en octubre, cuando el mar está más frío.`;
+    texto = `Un mar de ${abs.toFixed(1)} °C ${M.cerca} queda por debajo del ${M.umbral[1]} (~${M.umbral[0]} °C). Hay calor anómalo, con efectos en la pesca y el clima, pero no alcanza para las grandes lluvias. Así estaba la costa en octubre: anomalía récord, pero en el mes más frío del año. En noviembre el mar ya llegó a ~27.4 °C y pasó el umbral.`;
   } else if (abs <= rec) {
     nivel = "conocido";
     texto = `Ya pasó: ${parecidos.length ? parecidos.map((h) => `${fecha(h.k)} (${h.t.toFixed(1)} °C)`).join(", ") : "temperaturas parecidas se midieron en los grandes Niños"}. ${est.reg === "n12" ? "Con el mar a 28 °C en marzo frente a Piura hubo desastre cuatro veces: 1983, 1998, 2017 y 2023. En 2017, 1.7 millones de personas damnificadas o afectadas (INDECI)." : "Con el Pacífico central sobre 28 °C la zona de lluvias se muda al centro del océano: sequía en Indonesia y Australia, lluvias en la costa de Sudamérica."}`;

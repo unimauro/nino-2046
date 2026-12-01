@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generado": "2026-11-30",
-  "nota": "Base de preguntas y respuestas del asistente de la página, sin servidor. Cada respuesta sale de la página y de sus notas (docs/ciencia.md, historia.md, validacion.md, zonas.md, sst_mapa.md) y de los datos publicados (observado.json, modelo.json, zonas_mundo.json, zonas_peru.json). Las cifras de escenarios provienen de la simulación de la página (400 futuros, semilla fija) y pueden variar en algunos puntos si se recalcula; son supuestos, no pronósticos. Datos de hoy al 30-nov-2026, provisionales.",
-  "total": 76
+  "generado": "2026-12-01",
+  "nota": "Base de preguntas y respuestas del asistente de la página, sin servidor. Cada respuesta sale de la página y de sus notas (docs/ciencia.md, historia.md, validacion.md, zonas.md, sst_mapa.md, plan_ayuda.md, migracion.md, riesgo_distritos.md) y de los datos publicados (observado.json, modelo.json, base_calor.json, verano.json, riesgo_regiones.json, riesgo_distritos_min.json, plan_ayuda.json, migracion.json, zonas_mundo.json, zonas_peru.json). Las cifras de escenarios provienen de la simulación de la página (400 futuros, semilla fija) y pueden variar en algunos puntos si se recalcula; son supuestos, no pronósticos. Datos de hoy al 1-dic-2026, provisionales.",
+  "total": 109
  },
  "entradas": [
   {
@@ -163,7 +163,7 @@
     "indice propio",
     "mensual"
    ],
-   "respuesta": "Todas son correctas pero miden cosas distintas. +3.1 °C es el índice de esta página (promedio de 3 meses, HadISST completado con NOAA CPC, anomalía contra una climatología móvil de 31 años). +3.25 °C es el dato mensual tradicional de NOAA para octubre de 2026. El ONI oficial (trimestral, ERSSTv5) iba en +2.46 °C en agosto-octubre. Y desde febrero de 2026 la NOAA usa un índice relativo (RONI) que descuenta el calentamiento del trópico y da unos 0.8 °C menos: por eso sus boletines hablan de +2.4 o +2.5 °C.",
+   "respuesta": "Todas son correctas pero miden cosas distintas. +3.1 °C es el índice de esta página (promedio de 3 meses cuyo último valor es provisional, con 2 meses; HadISST completado con NOAA CPC, contra una climatología móvil de 31 años). +3.25 °C es el dato mensual tradicional de NOAA para octubre de 2026. El ONI oficial (trimestral, ERSSTv5) iba en +2.46 °C en agosto-octubre. Y desde febrero de 2026 la NOAA usa un índice relativo (RONI) que descuenta el calentamiento del trópico y da unos 0.8 °C menos: por eso sus boletines hablan de +2.4 o +2.5 °C.",
    "fuente": "docs/historia.md §4; docs/validacion.md §6.4; NOAA CPC",
    "enlace": "index.html#ahora"
   },
@@ -200,7 +200,8 @@
     "temperatura del mar en piura",
     "como esta la costa norte",
     "anomalia en la costa",
-    "nino 1+2 hoy"
+    "indice 1+2 frente a piura",
+    "casi no hubo invierno en la costa"
    ],
    "palabras": [
     "piura",
@@ -209,12 +210,14 @@
     "mar",
     "costa norte",
     "nino 1+2",
-    "hoy",
-    "5"
+    "5",
+    "noviembre",
+    "invierno",
+    "agosto"
    ],
-   "respuesta": "En el índice de la página el mar frente a Piura y Tumbes está +5.0 °C sobre lo normal, por encima de 1997-98 (+4.2). En octubre de 2026 la anomalía mensual de NOAA fue +5.25 °C, la más alta desde 1982; aun así la temperatura real fue de unos 26.1 °C, porque octubre es el mes en que ese mar está más frío. Lo que decide las lluvias es la temperatura real de febrero-marzo.",
-   "fuente": "NOAA CPC (OISST); página («Hoy» y «La cifra que hay que vigilar»)",
-   "enlace": "datos.html#ysi"
+   "respuesta": "En el índice de la página el mar frente a Piura y Tumbes está +5.0 °C sobre lo normal, por encima de 1997-98 (+4.2). En noviembre de 2026 llegó a unos 27.4 °C, +5.6 °C sobre lo normal (promedio provisional de 4 semanas, NOAA). En agosto, el mes más frío, estuvo a 24.9 °C, cuando lo normal es 20.9: casi no hubo invierno. Lo que decide las lluvias es la temperatura real de febrero a abril.",
+   "fuente": "NOAA CPC (OISST v2.1, semanal y mensual); página («Verano 2027 en la costa»)",
+   "enlace": "index.html#verano"
   },
   {
    "id": "cuando-termina",
@@ -552,7 +555,7 @@
     "2100",
     "2046"
    ],
-   "respuesta": "Son supuestos, no proyecciones: cada uno cambia cuánta energía (variabilidad) tiene el Pacífico en el modelo y se simulan 400 futuros de 2027 a 2100. Hay nueve: menos variable (−9 %), promedio 1950-2025, como las últimas décadas (+9 %), si sigue subiendo (+17 %), si la tendencia sigue (por defecto), tendencia acelerada ×2, catastrófico, catastrófico hasta 2060 y prueba de estrés. El cambio se aplica de golpe desde 2027, así que para 2046 los escenarios exageran.",
+   "respuesta": "Son supuestos, no proyecciones: cada uno cambia cuánta energía tiene el Pacífico en el modelo y se simulan 400 futuros de 2027 a 2100. Hay diez: menos variable (−9 %), promedio 1950-2025, como las últimas décadas (+9 %), si sigue subiendo (+17 %), «Si no se hace nada (la tendencia sigue)», por defecto, «Si el mundo cambia (1.5-2 °C)», tendencia acelerada ×2, catastrófico, catastrófico hasta 2060 y prueba de estrés. En los fijos el cambio se aplica de golpe desde 2027; «Si no se hace nada», «Si el mundo cambia» y los catastróficos cambian año a año.",
    "fuente": "Página («400 futuros» y «Método»)",
    "enlace": "index.html#futuros"
   },
@@ -670,7 +673,7 @@
     "3-4 anos",
     "2.5"
    ],
-   "respuesta": "Es un escenario de crisis, no una proyección: la energía del Pacífico sube 2.5 veces sobre la calibración y se mantiene hasta 2100. En el modelo da un Niño fuerte cada 3.7 años y uno muy fuerte cada 4.7. Ningún estudio publicado lo proyecta; sirve para medir qué pasaría si El Niño fuerte se volviera casi permanente.",
+   "respuesta": "Es un escenario de crisis, no una proyección: la energía del Pacífico sube 2.5 veces sobre la calibración y se mantiene hasta 2100. En los 400 futuros de la página da un Niño fuerte cada 3.8 años y uno muy fuerte cada 4.8. Ningún estudio publicado lo proyecta; sirve para medir qué pasaría si El Niño fuerte se volviera casi permanente.",
    "fuente": "Página (nota del escenario)",
    "enlace": "index.html#catastrofe"
   },
@@ -748,8 +751,8 @@
     "como este",
     "+3"
    ],
-   "respuesta": "Depende del escenario. Sin contar el Niño en curso, con el promedio 1950-2025 la probabilidad de que otro supere a 2026 es de un 5 % hasta 2050; con «Si la tendencia sigue», de un 19 % hasta 2050 y un 71 % entre 2051 y 2100. Un pico de +3 °C sale en el modelo una vez cada cientos de años con el clima promedio, y la validación advierte que el modelo probablemente subestima esos extremos. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
-   "fuente": "Simulación de la página; docs/validacion.md §5.5",
+   "respuesta": "En anomalía, depende del escenario: sin contar el Niño en curso, con el promedio 1950-2025 la probabilidad de que otro supere a 2026 es de un 5 % hasta 2050; con «Si no se hace nada (la tendencia sigue)», de un 19 % hasta 2050 y un 71 % entre 2051 y 2100. En temperatura real, como el mar de fondo se calienta, en ese escenario 74 % de los futuros superan los 30.01 °C de 2026 antes de 2050. Son cifras de la simulación y pueden variar.",
+   "fuente": "Simulación de la página («400 futuros» y «En temperatura real»); docs/validacion.md §5.5",
    "enlace": "index.html#futuros"
   },
   {
@@ -767,7 +770,7 @@
     "futuros",
     "simulados"
    ],
-   "respuesta": "Porque 2026 es un récord, y un récord es por definición raro. Si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes se parezcan a los de 1982, 1997 o 2015, no que sean más fuertes. Para que cada Niño supere al anterior hace falta que el Pacífico siga volviéndose más variable; eso es lo que muestra el escenario «Si la tendencia sigue».",
+   "respuesta": "Porque 2026 es un récord, y un récord es por definición raro. Si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes se parezcan a los de 1982, 1997 o 2015, no que sean más fuertes. Para que cada Niño supere al anterior hace falta que el Pacífico siga volviéndose más variable; eso es lo que muestra el escenario «Si no se hace nada (la tendencia sigue)».",
    "fuente": "Página («400 futuros»)",
    "enlace": "index.html#futuros"
   },
@@ -853,7 +856,7 @@
     "piura",
     "2017"
    ],
-   "respuesta": "Depende sobre todo de cuánto demora reconstruir. Si cada Niño fuerte toma 5 años, con el clima promedio 1950-2025 hay un 60 % de que otro llegue durante la reconstrucción antes de 2050 y el norte pasaría la mitad del tiempo reconstruyendo; con «Si la tendencia sigue», 79 % y 73 % del tiempo. Si reconstruir tomara 2 años, esas cifras bajan mucho (con el promedio, 2 % y 22 %). Referencia: la reconstrucción de 2017 seguía abierta nueve años después. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "respuesta": "Depende sobre todo de cuánto demora reconstruir. Si cada Niño fuerte toma 5 años, con el clima promedio 1950-2025 hay un 60 % de que otro llegue durante la reconstrucción antes de 2050 y el norte pasaría la mitad del tiempo reconstruyendo; con «Si no se hace nada (la tendencia sigue)», 79 % y 73 % del tiempo. Si reconstruir tomara 2 años, esas cifras bajan mucho (con el promedio, 2 % y 22 %). Referencia: la reconstrucción de 2017 seguía abierta nueve años después. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
    "fuente": "Simulación de la página («Recuperación»)",
    "enlace": "index.html#recuperar"
   },
@@ -1068,11 +1071,18 @@
     "anchoveta",
     "humboldt",
     "peces",
-    "mar"
+    "mar",
+    "pescadores",
+    "pesca artesanal",
+    "bono pescadores",
+    "imarpe",
+    "produce",
+    "perico",
+    "atun"
    ],
-   "respuesta": "El agua caliente hunde la termoclina: la anchoveta se profundiza, migra al sur o colapsa, y con ella la pesca y las aves guaneras. En 1997-98 la biomasa de anchoveta peruana cayó de unos 5.8 millones de toneladas (mayo de 1997) a 1.2 millones (septiembre de 1998).",
-   "fuente": "Ñiquen y Bouchon (2004), Deep-Sea Research II (zonas_mundo.json)",
-   "enlace": "mapa.html#zonas"
+   "respuesta": "Con el mar caliente la anchoveta se va más al fondo y cerca de la costa central, y llegan especies tropicales (perico, atún, pez sierra). En 1997-98 su biomasa cayó de unos 5.8 a 1.2 millones de toneladas. La pesca y la acuicultura están en emergencia desde agosto de 2026; hay un bono para pescadores artesanales de dos pagos de S/ 750 (referencial) y PRODUCE estima reabrir la pesca industrial hacia mayo de 2027, si IMARPE confirma la recuperación.",
+   "fuente": "Ñiquen y Bouchon (2004); plan_ayuda.json (ENFEN, PRODUCE; prensa, referencial)",
+   "enlace": "impacto.html#riesgo"
   },
   {
    "id": "nino-2015",
@@ -1130,8 +1140,8 @@
     "piura",
     "clave"
    ],
-   "respuesta": "Si el mar frente a Piura pasa de 28.5 °C en febrero o marzo de 2027, el récord medido (marzo de 1998). Lo que hace daño no es la anomalía sino la temperatura real, y esa depende del mes: en 1997-98 la anomalía bajó de +3.7 °C en diciembre a +1.9 °C en marzo y aun así el mar llegó a 28.5 °C. Eso lo pronostican el ENFEN y la NOAA, no esta página.",
-   "fuente": "NOAA CPC (OISST, 1982-2026); página («La cifra que hay que vigilar»)",
+   "respuesta": "Si el mar frente a Piura pasa de 28.5 °C en febrero o marzo de 2027, el récord medido (marzo de 1998). La estimación por análogos de la página da 28.5 a 29.8 °C para marzo de 2027, según El Niño se apague rápido o siga como 1983 y 1998; no es el pronóstico oficial, que es del ENFEN. Lo que hace daño no es la anomalía sino la temperatura real.",
+   "fuente": "NOAA CPC (OISST); página («Verano 2027 en la costa» y «La cifra que hay que vigilar»)",
    "enlace": "datos.html#ysi"
   },
   {
@@ -1170,8 +1180,8 @@
     "febrero",
     "nunca medido"
    ],
-   "respuesta": "Sería algo nunca medido: +5.3 °C sobre lo normal de marzo daría unos 31.9 °C frente a Piura, más de 3 °C sobre el récord de 28.5 °C de 1998. No hay antecedente para estimar cuánta lluvia traería; sobre el umbral, un mar más caliente alimenta más lluvia. Pero en los Niños pasados la anomalía de la costa suele bajar al llegar el verano, y la página no pronostica cuánto será en marzo.",
-   "fuente": "NOAA CPC (OISST); página («La cifra que hay que vigilar»)",
+   "respuesta": "Sería algo nunca medido: +5.3 °C sobre lo normal de marzo daría unos 31.9 °C frente a Piura, más de 3 °C sobre el récord de 28.5 °C de 1998. En los Niños pasados la anomalía de la costa baja al llegar el verano: por eso la estimación por análogos de la página da para marzo de 2027 entre 28.5 y 29.8 °C, no 31.9. Es una estimación propia, no el pronóstico oficial del ENFEN.",
+   "fuente": "NOAA CPC (OISST); página («La cifra que hay que vigilar» y «Verano 2027 en la costa»)",
    "enlace": "datos.html#ysi"
   },
   {
@@ -1276,8 +1286,8 @@
     "no dice",
     "error"
    ],
-   "respuesta": "Es estadístico, no climático: no simula la atmósfera ni el océano. No simula la costa peruana aparte, así que el riesgo para Piura es algo mayor que el que cuenta. No reproduce que los Niños suelan alcanzar su pico entre noviembre y enero, y por eso sus fechas de término son demasiado dispersas y probablemente subestima extremos como 2026. Sus resultados cambian bastante según el periodo de calibración, y la intensidad no es daño: 2017 fue débil en el índice y devastador en tierra.",
-   "fuente": "Página («Método»); docs/validacion.md",
+   "respuesta": "Es estadístico, no climático: no simula la atmósfera ni el océano, ni la costa peruana aparte. Hace que los Niños se apaguen demasiado pronto: solo 31 % de sus picos caen entre noviembre y enero, frente a 82 % en la realidad. Por eso, para los próximos meses en la costa, la página usa otra estimación, por análogos («Verano 2027 en la costa»). Sus resultados cambian según el periodo de calibración, y la intensidad no es daño: 2017 fue débil en el índice y devastador en tierra.",
+   "fuente": "Página («Método» y «Verano 2027 en la costa»); docs/validacion.md",
    "enlace": "datos.html#metodo"
   },
   {
@@ -1403,9 +1413,9 @@
     "escuelas",
     "trabajo"
    ],
-   "respuesta": "Esa parte está en la página «Impacto en el Perú», que reúne lo que pasó en 1982-83, 1997-98, 2017 y 2023 en producción, educación, empleo e ingreso, cada cifra con su fuente y su estado (verificado, referencial o sin dato). Todavía está en construcción; consúltala directamente.",
+   "respuesta": "Está en la página «Impacto en el Perú». Reúne lo que pasó en 1982-83, 1997-98, 2017 y 2023 en producción, educación, empleo e ingreso, cada cifra con su fuente y su estado (verificado, referencial o sin dato). Ahí también están el «Mapa de riesgo» 2026-27 por región y por distrito, qué ayuda planificar y la sección «Migración y agua».",
    "fuente": "Página «Impacto en el Perú»",
-   "enlace": "impacto.html"
+   "enlace": "impacto.html#impacto"
   },
   {
    "id": "alertas-oficiales",
@@ -1556,7 +1566,7 @@
     "preguntas",
     "buenas"
    ],
-   "respuesta": "Respondo preguntas sobre El Niño y sobre esta página con frases tomadas de ella y su fuente: cómo está el Niño 2026-27, cada cuánto vuelve, si está aumentando, qué supone cada escenario, qué zonas afecta, qué cifra vigilar en marzo, cómo funciona el modelo, de dónde salen los datos y cómo descargar los PDF y videos.",
+   "respuesta": "Respondo con frases tomadas de esta página y su fuente: cómo está el Niño 2026-27, el verano 2027 en la costa, cada cuánto vuelve, si está aumentando, la temperatura real y los dos caminos hacia 2050 y 2070, qué supone cada escenario, qué zonas afecta, el mapa de riesgo por región y distrito, qué ayuda planificar, sequía, dengue, pesca, migración, el agua de Lima, cómo funciona el modelo, de dónde salen los datos y cómo descargar PDF y videos.",
    "fuente": "Esta página",
    "enlace": "index.html"
   },
@@ -1733,7 +1743,6 @@
    "palabras": [
     "picos",
     "pico",
-    "base",
     "movil",
     "diluye",
     "real",
@@ -1743,6 +1752,712 @@
    ],
    "respuesta": "En el Pacífico central sí: el mes más caliente de cada gran Niño fue 28.85 °C en 1982, 28.93 en 1997, 29.54 en 2015 y 30.01 en octubre de 2026 (NOAA OISST). La anomalía se mide contra una base de 30 años que se va moviendo, y eso absorbe parte del calentamiento de fondo: sirve para contar Niños, pero esconde que cada uno ocurre sobre un mar más caliente. Frente a la costa, los picos de 1983, 1998, 2017 y 2023 rondan 28.2-28.5 °C; el de 2026-27 llegará en febrero-marzo.",
    "fuente": "NOAA CPC, sstoi.indices (OISST v2.1)",
+   "enlace": "datos.html#escala"
+  },
+  {
+   "id": "pico-costa",
+   "pregunta": "¿Cuándo será el pico del calor en la costa?",
+   "variantes": [
+    "cuando sera el pico en la costa",
+    "en que mes el mar estara mas caliente frente a piura",
+    "cuando es lo peor del nino costero",
+    "el pico ya paso en noviembre"
+   ],
+   "palabras": [
+    "pico",
+    "costa",
+    "cuando",
+    "mes",
+    "peor",
+    "febrero",
+    "marzo",
+    "abril",
+    "verano",
+    "mas caliente"
+   ],
+   "respuesta": "En la costa el peor momento todavía no llega. El Pacífico central suele tener su pico entre noviembre y enero, pero frente al Perú enero a abril es la época más caliente del año: aunque la anomalía baje, la temperatura real sube. En 1983, 1998 y 2017 los meses de desastre fueron febrero, marzo y abril. La estimación de la página pone el pico en febrero-marzo de 2027; si sigue como 1983 y 1998, llega a unos 29.8 °C en marzo y baja después.",
+   "fuente": "Página («Verano 2027 en la costa»), estimación por análogos con NOAA OISST v2.1",
+   "enlace": "index.html#verano"
+  },
+  {
+   "id": "verano-2027",
+   "pregunta": "¿Qué temperatura tendrá el mar en el verano 2027?",
+   "variantes": [
+    "como sera el verano 2027 en la costa",
+    "cuanto calor tendra el mar en enero y febrero",
+    "que pasara en el verano 2027",
+    "temperatura del mar en verano frente a piura"
+   ],
+   "palabras": [
+    "verano 2027",
+    "verano",
+    "enero",
+    "febrero",
+    "costa norte",
+    "proyeccion",
+    "grados",
+    "calor"
+   ],
+   "respuesta": "Frente a la costa norte (Niño 1+2), la estimación por análogos da 27.2 a 29.1 °C en enero-febrero de 2027 (lo normal es 24.5-26.1; en 2017 fue 25.6 y 27.2) y 28.5 a 29.8 °C en marzo, cuando el récord medido es 28.5 °C (marzo de 1998). El mar pasaría 5 a 8 meses a 27 °C o más entre junio y junio; en 2017 fueron 2 y en 1997-98, 5. Es estimación propia, no el pronóstico oficial del ENFEN.",
+   "fuente": "Página («Verano 2027 en la costa»); verano.json (NOAA OISST v2.1)",
+   "enlace": "index.html#verano"
+  },
+  {
+   "id": "lluvias-piura-cuando",
+   "pregunta": "¿Cuándo llueve más en Piura y la costa norte?",
+   "variantes": [
+    "cuando llueve mas en piura",
+    "en que meses hay mas lluvias en el norte",
+    "cuando hay mas riesgo de inundacion en tumbes y lambayeque",
+    "meses de lluvias en la costa norte"
+   ],
+   "palabras": [
+    "llueve",
+    "lluvia",
+    "lluvias",
+    "piura",
+    "tumbes",
+    "lambayeque",
+    "norte",
+    "inundacion",
+    "inundaciones",
+    "meses",
+    "cuando"
+   ],
+   "respuesta": "En el mapa de riesgo de la página, Tumbes, Piura y Lambayeque están en riesgo muy alto de lluvias, inundaciones y huaicos de diciembre de 2026 a marzo de 2027, y alto de abril a junio. La Libertad, muy alto en febrero y marzo; Áncash, en febrero. La regla: muy alto si el mar frente a esa costa pasa los 27 °C aun si El Niño se apaga rápido. Es una síntesis propia, no el pronóstico oficial (ENFEN, SENAMHI).",
+   "fuente": "riesgo_regiones.json (proyección propia con el mapa del calor)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "analogos",
+   "pregunta": "¿Con qué método se estimó el verano 2027?",
+   "variantes": [
+    "que son los analogos",
+    "como se estimo el verano 2027 en la costa",
+    "por que no usan el modelo de 400 futuros para la costa",
+    "que significa se apaga rapido"
+   ],
+   "palabras": [
+    "analogos",
+    "estimacion",
+    "metodo",
+    "se apaga rapido",
+    "extraordinarios",
+    "1982-83",
+    "1997-98",
+    "2015-16",
+    "2023-24",
+    "como se calculo",
+    "estimo",
+    "estimaron",
+    "calcula",
+    "verano 2027"
+   ],
+   "respuesta": "Por análogos: la anomalía de la costa en cada mes sigue, en proporción a la de noviembre, lo que pasó en otros Niños. «Se apaga rápido» usa 2015-16 y 2023-24; «sigue como los extraordinarios», 1982-83 y 1997-98. Temperatura real = normal del mes (1991-2020) + anomalía. Se usa porque el modelo de 400 futuros apaga los Niños demasiado pronto: solo 31 % de sus picos caen entre noviembre y enero, frente a 82 % en la realidad.",
+   "fuente": "Página («Verano 2027 en la costa»); verano.json (NOAA OISST v2.1)",
+   "enlace": "index.html#verano"
+  },
+  {
+   "id": "tramos-costa",
+   "pregunta": "¿Cómo estará el mar frente a cada tramo de la costa, de Tumbes a Ica?",
+   "variantes": [
+    "como estara el mar frente a lima",
+    "temperatura del mar en ica y ancash",
+    "que tramo de la costa se calienta primero",
+    "recuadro de la costa en el mapa del calor"
+   ],
+   "palabras": [
+    "tramo",
+    "tramos",
+    "recuadro",
+    "tumbes",
+    "ancash",
+    "lima",
+    "ica",
+    "la libertad",
+    "sur",
+    "primero",
+    "mapa del calor"
+   ],
+   "respuesta": "El mapa del calor tiene la proyección «Verano 2027» con un recuadro de temperatura real por tramo de costa. Si sigue como 1983 y 1998, el mar pasa los 27 °C primero en Tumbes y Piura (noviembre-diciembre), luego en Lambayeque y La Libertad y después en Áncash; Lima e Ica se acercan en enero-febrero (hasta unos 26.9 y 26.4 °C). Si se apaga rápido, febrero igual llega a 28-29 °C frente al norte y el mar se enfría desde abril, primero en el sur.",
+   "fuente": "Página («Mapa del calor», Verano 2027); sst_proy.json y riesgo_regiones.json",
+   "enlace": "mapa.html#calor"
+  },
+  {
+   "id": "lima-lluvias",
+   "pregunta": "¿Qué riesgo tiene Lima con este Niño?",
+   "variantes": [
+    "llovera en lima",
+    "lima tiene riesgo de lluvias",
+    "habra huaicos en lima",
+    "que pasa en lima con el nino 2026"
+   ],
+   "palabras": [
+    "lima",
+    "callao",
+    "riesgo",
+    "huaicos",
+    "lloverá",
+    "llovera",
+    "vigilar",
+    "capital"
+   ],
+   "respuesta": "En el mapa de riesgo por región, Lima y el Callao están en «vigilar» por lluvias de enero a abril de 2027: el mar frente a Lima llegaría a unos 26.9 °C en el caso 1983/1998, bajo el umbral de 27 °C. Lima también está en «vigilar» por dengue de marzo a junio. Por distrito, CENEPRED pone a 31 distritos de Lima en riesgo muy alto por lluvias de El Niño; el de más población es San Martín de Porres. Un escenario de riesgo no es un pronóstico de daño.",
+   "fuente": "riesgo_regiones.json; riesgo_distritos_min.json (CENEPRED, jun-2026; INEI 2020)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "riesgo-regiones",
+   "pregunta": "¿Qué regiones tienen más riesgo en 2026-27?",
+   "variantes": [
+    "que departamentos estan en mayor riesgo",
+    "mapa de riesgo por region",
+    "que regiones seran las mas afectadas",
+    "donde golpeara mas el nino"
+   ],
+   "palabras": [
+    "regiones",
+    "region",
+    "departamentos",
+    "departamento",
+    "mapa de riesgo",
+    "mas riesgo",
+    "afectadas",
+    "muy alto"
+   ],
+   "respuesta": "El Niño no golpea igual ni al mismo tiempo. En el mapa de riesgo de la página: lluvias, inundaciones y huaicos en la costa norte (Tumbes, Piura y Lambayeque, muy alto de diciembre a marzo); sequía en la sierra sur de diciembre a marzo (Puno muy alto, el resto alto); dengue tras las lluvias, de marzo a junio; y ríos muy bajos en Loreto, Ucayali y Madre de Dios de agosto a noviembre de 2027. Es síntesis propia, no el pronóstico oficial.",
+   "fuente": "riesgo_regiones.json (síntesis propia de proyecciones y advertencias publicadas)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "riesgo-distritos",
+   "pregunta": "¿Qué distritos tienen más riesgo?",
+   "variantes": [
+    "mi distrito tiene riesgo",
+    "riesgo por distrito",
+    "cuantos distritos estan en riesgo muy alto",
+    "como se si mi distrito esta en peligro",
+    "lista de distritos en riesgo"
+   ],
+   "palabras": [
+    "distrito",
+    "distritos",
+    "mi distrito",
+    "cenepred",
+    "riesgo muy alto",
+    "poblacion",
+    "pobreza",
+    "lista"
+   ],
+   "respuesta": "En «Mapa de riesgo», vista «Por distrito», se colorean 1,890 distritos con los escenarios de CENEPRED. Riesgo muy alto: 388 distritos por lluvias de El Niño (unos 10.2 millones de personas, 2020), 915 en el escenario de lluvias de enero a marzo de 2027, 397 por sequía o déficit hídrico y 338 por heladas y friaje. Toca tu región para ver la lista con población y pobreza. Un escenario de riesgo no es un pronóstico de daño.",
+   "fuente": "CENEPRED (escenarios 2026; heladas 2024); INEI (población 2020, pobreza 2018)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "riesgo-metodo",
+   "pregunta": "¿Cómo se calculó el nivel de riesgo de cada región?",
+   "variantes": [
+    "que significa vigilar alto y muy alto",
+    "de donde sale el mapa de riesgo",
+    "el mapa de riesgo es oficial",
+    "reglas del mapa de riesgo"
+   ],
+   "palabras": [
+    "nivel",
+    "niveles",
+    "vigilar",
+    "alto",
+    "muy alto",
+    "regla",
+    "reglas",
+    "calculo",
+    "mapa de riesgo",
+    "oficial"
+   ],
+   "respuesta": "Hay cuatro niveles por mes: sin señal, vigilar, alto y muy alto. Lluvias: muy alto si el mar frente a ese tramo de costa pasa los 27 °C aun si El Niño se apaga rápido; alto si los pasa solo en el caso 1983/1998; vigilar si pasa los 26 °C. Sequía, ríos bajos y dengue son referenciales, por analogía con advertencias y Niños pasados. Es una síntesis propia, no oficial: para decidir, ENFEN, SENAMHI, CENEPRED e INDECI.",
+   "fuente": "riesgo_regiones.json (reglas visibles en la página); umbral de 27 °C referencial (Woodman 1999)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "plan-ayuda",
+   "pregunta": "¿Qué ayuda hay que planificar?",
+   "variantes": [
+    "que deberia hacer el estado antes del nino",
+    "que se debe preparar antes durante y despues",
+    "plan de ayuda por region",
+    "que medidas hay que tomar"
+   ],
+   "palabras": [
+    "ayuda",
+    "planificar",
+    "plan",
+    "antes",
+    "durante",
+    "despues",
+    "medidas",
+    "preparar",
+    "prevencion",
+    "estado"
+   ],
+   "respuesta": "La página ordena la ayuda por peligro y momento. Antes: priorizar 1,110 centros poblados en riesgo muy alto de inundación y 18,453 de huaicos, limpiar cauces y gastar a tiempo la prevención. Durante: declarar emergencia, evaluar daños, mantener abiertos los establecimientos de salud y ubicar a adultos mayores. Después: bono de arrendamiento, rehabilitar agua y pistas, y reconstruir con drenaje, no solo reponer. Cada acción trae su responsable y su fuente.",
+   "fuente": "plan_ayuda.json (CENEPRED, INDECI, MEF, OPS/OMS; prensa donde se indica)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "bonos-damnificados",
+   "pregunta": "¿Qué ayuda recibe un damnificado?",
+   "variantes": [
+    "que bono dan si pierdo mi casa",
+    "bono de arrendamiento",
+    "seguro agricola por el nino",
+    "que apoyo hay para los afectados"
+   ],
+   "palabras": [
+    "damnificado",
+    "damnificados",
+    "bono",
+    "arrendamiento",
+    "alquiler",
+    "seguro agricola",
+    "perdi mi casa",
+    "apoyo"
+   ],
+   "respuesta": "Según el plan de la página: Bono de Arrendamiento de S/ 500 al mes, hasta 24 meses, para familias con vivienda colapsada o inhabitable (la municipalidad envía el padrón de damnificados); Seguro Agrícola Catastrófico de hasta S/ 1,000 por hectárea si se reportan los cultivos dañados; y bienes de ayuda humanitaria de INDECI. Los montos vienen de prensa (referencial); confírmalos con tu municipalidad o el INDECI.",
+   "fuente": "plan_ayuda.json (El Peruano, RM 202-2026-VIVIENDA; Agraria.pe; INDECI)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "presupuesto-prevencion",
+   "pregunta": "¿Cuánto dinero hay para prevenir los daños de El Niño?",
+   "variantes": [
+    "presupuesto para el nino",
+    "cuanto se ha gastado en prevencion",
+    "programa presupuestal 0068",
+    "cuantos distritos estan en emergencia",
+    "cuanto presupuesto hay para el nino"
+   ],
+   "palabras": [
+    "presupuesto",
+    "dinero",
+    "gasto",
+    "0068",
+    "prevencion",
+    "ejecutado",
+    "emergencia",
+    "fondos",
+    "mef",
+    "plata",
+    "cuanto presupuesto",
+    "presupuesto hay"
+   ],
+   "respuesta": "El Programa Presupuestal 0068 tenía en 2026 S/ 4,253 millones y había ejecutado S/ 1,915 millones (45 %) a septiembre, según el MEF. El plan ante lluvias (PLIA 2025-2027) suma S/ 798 millones y hay más de US$ 2,000 millones en fondos contingentes (prensa). Desde el 1 de septiembre de 2026 hay 893 distritos de 22 departamentos y el Callao en emergencia por peligro inminente de lluvias.",
+   "fuente": "plan_ayuda.json (MEF, 25-sep-2026; OPS/OMS; El Peruano)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "sequia-puno",
+   "pregunta": "¿Habrá sequía en Puno y la sierra sur?",
+   "variantes": [
+    "habra sequia en puno",
+    "va a llover menos en el altiplano",
+    "sequia en cusco y apurimac",
+    "que pasa con las alpacas y los cultivos en la sierra"
+   ],
+   "palabras": [
+    "sequia",
+    "puno",
+    "altiplano",
+    "sierra sur",
+    "deficit hidrico",
+    "alpacas",
+    "cusco",
+    "apurimac",
+    "secano",
+    "heladas"
+   ],
+   "respuesta": "Es el riesgo principal de la sierra sur. En el mapa de la página Puno está en riesgo muy alto de sequía de diciembre de 2026 a marzo de 2027 y el resto de la sierra sur, alto. SENAMHI advierte hasta 75 % menos lluvia en Puno (según la prensa). CENEPRED identifica 76 distritos en riesgo muy alto (622,301 personas, 170,284 ha de cultivo en secano, 1.13 millones de alpacas). En agosto se declaró emergencia por déficit hídrico en 607 distritos.",
+   "fuente": "riesgo_regiones.json; plan_ayuda.json (CENEPRED, jul-2026; OPS/OMS; SENAMHI vía prensa)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "rios-amazonia",
+   "pregunta": "¿Se secarán los ríos de la Amazonía?",
+   "variantes": [
+    "los rios de la selva bajaran",
+    "habra vaciante en loreto",
+    "el amazonas se va a secar",
+    "que pasa en la selva con el nino"
+   ],
+   "palabras": [
+    "rios",
+    "rio",
+    "amazonia",
+    "amazonas",
+    "selva",
+    "vaciante",
+    "loreto",
+    "ucayali",
+    "madre de dios",
+    "secaran",
+    "bajos"
+   ],
+   "respuesta": "Es posible, no automático. La página marca ríos muy bajos (nivel alto) en Loreto, Ucayali y Madre de Dios para la vaciante de agosto a noviembre de 2027, por analogía con 2023 y 2024, cuando tras El Niño hubo récords mínimos en Manaos y el Solimões. Depende también del Atlántico norte. En 2024 la vaciante aisló a 112 comunidades nativas en Loreto y 19 en Ucayali. Es referencial, no un pronóstico.",
+   "fuente": "riesgo_regiones.json; plan_ayuda.json (fuentes oficiales y prensa)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "dengue",
+   "pregunta": "¿Habrá más dengue por El Niño?",
+   "variantes": [
+    "dengue",
+    "habra epidemia de dengue",
+    "zancudos despues de las lluvias",
+    "enfermedades por el nino"
+   ],
+   "palabras": [
+    "dengue",
+    "zancudo",
+    "zancudos",
+    "epidemia",
+    "enfermedades",
+    "salud",
+    "malaria",
+    "leptospirosis",
+    "criaderos"
+   ],
+   "respuesta": "Es un riesgo tras las lluvias. El mapa de la página marca dengue alto de marzo a junio de 2027 en Tumbes, Piura, Lambayeque y La Libertad, y «vigilar» en Lima e Ica, por analogía con 2023: ese año el Perú tuvo su peor brote, 222,620 casos y 381 muertes solo entre enero y julio, unas 10 veces el promedio. Lo que se planifica: eliminar criaderos, larvicida, vigilancia y triaje. Es referencial, no un pronóstico.",
+   "fuente": "riesgo_regiones.json; plan_ayuda.json (fuentes citadas en la página)",
+   "enlace": "impacto.html#riesgo"
+  },
+  {
+   "id": "lima-agua",
+   "pregunta": "¿Lima se quedará sin agua?",
+   "variantes": [
+    "lima se queda sin agua",
+    "lima se va a quedar sin agua",
+    "habra agua en lima en el futuro",
+    "falta de agua en lima"
+   ],
+   "palabras": [
+    "agua",
+    "sin agua",
+    "lima",
+    "sedapal",
+    "escasez",
+    "abandono",
+    "estres hidrico",
+    "racionamiento"
+   ],
+   "respuesta": "Ninguna fuente seria revisada proyecta que Lima se abandone por falta de agua. Lo que sí se proyecta es estrés hídrico: más gente sin servicio, cortes, racionamiento y agua más cara si no se hacen las obras. Sedapal advirtió en el Congreso (2023) que, sin nuevas fuentes, en 2040 habría escasez y 1.8 millones de personas sin acceso. Los glaciares aportan menos del 1 % del agua de Lima: casi toda viene de la lluvia en la sierra.",
+   "fuente": "migracion.json (Sedapal vía Congreso, 2023; Buytaert et al. 2017; Aquafondo 2016)",
+   "enlace": "impacto.html#migracion"
+  },
+  {
+   "id": "glaciares-lima",
+   "pregunta": "¿El deshielo de los glaciares dejará sin agua a Lima?",
+   "variantes": [
+    "los glaciares dan agua a lima",
+    "cuanto glaciar perdio el peru",
+    "deshielo y agua de lima",
+    "se derriten los glaciares"
+   ],
+   "palabras": [
+    "glaciares",
+    "glaciar",
+    "deshielo",
+    "derriten",
+    "rimac",
+    "inaigem",
+    "nevados"
+   ],
+   "respuesta": "No directamente: los glaciares aportan menos del 1 % del agua de Lima en promedio (Buytaert et al. 2017); casi toda viene de la lluvia en la sierra. El Rímac da el 69 % del agua superficial, el Chillón el 20 % y el Lurín el 11 %. El Perú sí pierde glaciar: el INAIGEM habló de 56.22 % perdido en 58 años (2023), pero las cifras cambian según años, cordilleras y método y no forman una serie.",
+   "fuente": "migracion.json (Buytaert et al. 2017; Aquafondo 2016; INAIGEM vía prensa, referencial)",
+   "enlace": "impacto.html#migracion"
+  },
+  {
+   "id": "sedapal-2040",
+   "pregunta": "¿Qué obras faltan para el agua de Lima?",
+   "variantes": [
+    "sedapal 2040",
+    "obras de cabecera",
+    "desaladora de lima",
+    "cuanto cuesta asegurar el agua de lima"
+   ],
+   "palabras": [
+    "sedapal",
+    "2040",
+    "obras",
+    "obras de cabecera",
+    "desaladora",
+    "inversion",
+    "demanda",
+    "cisternas"
+   ],
+   "respuesta": "Sedapal calculó S/ 30,000 millones para cerrar la brecha de redes y reservorios. «Obras de Cabecera» se lanzó en 2014, se canceló en 2023 y se relanzó en 2025; su fase 1 (US$ 779.5 millones) se adjudicaría recién en el primer trimestre de 2027. La desaladora de Lima Norte (1 m³/s) no tiene fecha. La demanda pasaría de 26.8 m³/s (2015) a 38.3 m³/s (2045). Hoy 343 cisternas llevan agua a más de 200,000 familias sin red.",
+   "fuente": "migracion.json (Congreso 2023; Gestión 2026; Andina 2025; Aquafondo 2016)",
+   "enlace": "impacto.html#migracion"
+  },
+  {
+   "id": "mudar-ciudades",
+   "pregunta": "¿Habrá que mudar ciudades o planificar ciudades nuevas por el clima?",
+   "variantes": [
+    "habra que mudar ciudades",
+    "habra que reubicar pueblos",
+    "planificar ciudades nuevas por el clima",
+    "la gente tendra que mudarse por el nino"
+   ],
+   "palabras": [
+    "mudar",
+    "mudarse",
+    "ciudades",
+    "ciudades nuevas",
+    "reubicar",
+    "reubicacion",
+    "reasentamiento",
+    "pueblos",
+    "planificar"
+   ],
+   "respuesta": "Mudar un pueblo es el último recurso. La ley (Ley 29869) lo permite cuando la zona tiene riesgo muy alto no mitigable, pero en el Perú las reubicaciones tras los Niños han salido mal: obras paradas, casas en zonas que se vuelven a inundar y familias que regresan. Lo que habría que planificar: tierra segura antes del desastre, agua y accesos antes que las familias, cerca del trabajo, decidir rápido con la gente e impedir que se vuelva a ocupar la zona.",
+   "fuente": "migracion.json (Ley 29869 y 30645; Guía ACNUR-Brookings 2015)",
+   "enlace": "impacto.html#migracion"
+  },
+  {
+   "id": "migrantes-climaticos",
+   "pregunta": "¿Cuántos migrantes climáticos habrá?",
+   "variantes": [
+    "cuantos migrantes climaticos habra en 2050",
+    "cuanta gente se desplazara por el clima",
+    "migracion climatica en america latina",
+    "cuantos desplazados dejo el nino 2017"
+   ],
+   "palabras": [
+    "migrantes",
+    "migracion",
+    "migracion climatica",
+    "desplazados",
+    "desplazamientos",
+    "groundswell",
+    "banco mundial",
+    "2050"
+   ],
+   "respuesta": "El Banco Mundial (Groundswell) calcula hasta 17.1 millones de latinoamericanos migrando dentro de su país por el clima hacia 2050 en el escenario pesimista (rango 4.3-17.1), y 216 millones en el mundo. No da cifra para el Perú y solo mide efectos lentos, no inundaciones. El Niño costero de 2017 causó unos 295 000 desplazamientos (IDMC; movimientos, no personas). Ojo: un damnificado no es un migrante; la mayoría se queda o vuelve.",
+   "fuente": "migracion.json (Banco Mundial 2018 y 2021; IDMC GRID 2018)",
+   "enlace": "impacto.html#migracion"
+  },
+  {
+   "id": "reubicaciones-peru",
+   "pregunta": "¿Cómo les fue a las reubicaciones tras El Niño en el Perú?",
+   "variantes": [
+    "una sola fuerza piura",
+    "que paso con los reubicados de 2017",
+    "reasentamiento de mirave",
+    "funcionan las reubicaciones"
+   ],
+   "palabras": [
+    "reubicaciones",
+    "reubicados",
+    "una sola fuerza",
+    "mirave",
+    "catacaos",
+    "albergues",
+    "ley 29869",
+    "reconstruccion"
+   ],
+   "respuesta": "Mal en los casos revisados. «Una Sola Fuerza» (Piura, 259 familias, S/ 16.1 millones) se suspendió en 2020 con menos de 70 % de avance y en 2023 se inundó por estar en zona baja. En el Bajo Piura los albergues de 2017 se volvieron pueblos sin plan. En Mirave (Tacna) la decisión tardó más de tres años y muchas familias volvieron. Casi todas las fuentes de estos casos son de prensa (referencial).",
+   "fuente": "migracion.json (El Búho 2023; La República 2020; América TV 2023)",
+   "enlace": "impacto.html#migracion"
+  },
+  {
+   "id": "proximos-mas-calientes",
+   "pregunta": "¿Los próximos Niños serán más calientes?",
+   "variantes": [
+    "los proximos ninos seran mas calientes",
+    "cada nino sera mas caliente",
+    "que temperatura tendra el mar en 2050",
+    "habra ninos de 31 grados"
+   ],
+   "palabras": [
+    "proximos",
+    "mas calientes",
+    "temperatura real",
+    "pico",
+    "futuro",
+    "calentamiento de fondo",
+    "seran",
+    "calientes"
+   ],
+   "respuesta": "En temperatura real, sí: cada Niño ocurre sobre un mar más caliente. Con «si no se hace nada», el pico más caliente del Pacífico central sería unos 30.4 °C hacia 2050 y 31.4 °C hacia 2070 (mediana de los 400 futuros), frente al récord de 30.01 °C de 2026; 74 % de los futuros lo superan antes de 2050. Si el mundo cambia, unos 29.7 y 29.8 °C. Son supuestos de la simulación, no pronósticos, y pueden variar al recalcular.",
+   "fuente": "Página («En temperatura real» y «2050 y 2070»); base_calor.json (NOAA ERSST v5; IPCC AR6 SPM.1)",
+   "enlace": "index.html#real"
+  },
+  {
+   "id": "anomalia-esconde",
+   "pregunta": "¿Por qué la anomalía esconde el calentamiento?",
+   "variantes": [
+    "por que la anomalia oculta el calentamiento",
+    "por que se usa una base movil de 30 anos",
+    "la anomalia no muestra que el mar esta mas caliente",
+    "diferencia entre anomalia y temperatura real en el futuro"
+   ],
+   "palabras": [
+    "anomalia",
+    "esconde",
+    "oculta",
+    "movil",
+    "30 anos",
+    "calentamiento de fondo",
+    "temperatura real",
+    "clasificacion"
+   ],
+   "respuesta": "Porque la anomalía oficial se mide contra una base de 30 años que se va moviendo, y esa base absorbe el calentamiento de fondo. Sirve para contar cuántos Niños hay, pero esconde que cada uno ocurre sobre un mar más caliente. A las personas, los cultivos y el mar les afecta la temperatura real: en el Pacífico central, el pico de 2026 (30.01 °C) está 1.2 °C por encima del de 1982 (28.85 °C).",
+   "fuente": "Página («En temperatura real» y «¿Qué es un Niño fuerte?»); NOAA OISST v2.1",
+   "enlace": "index.html#real"
+  },
+  {
+   "id": "temperatura-real-metodo",
+   "pregunta": "¿Cómo calcula la página la temperatura real del futuro?",
+   "variantes": [
+    "como se calcula la temperatura real futura",
+    "que es la base de calentamiento de la pagina",
+    "por que 0.8 veces el ipcc",
+    "que es el ajuste de menos 0.30"
+   ],
+   "palabras": [
+    "base",
+    "base de calentamiento",
+    "0.8",
+    "ipcc",
+    "spm.1",
+    "ajuste",
+    "-0.30",
+    "normal del mes",
+    "metodo",
+    "temperatura real",
+    "base de calentamiento",
+    "calcula"
+   ],
+   "respuesta": "Temperatura real = normal del mes (1991-2020) + base de calentamiento + anomalía simulada, con un ajuste de −0.30 °C para que, con el clima de 1950-2025, el pico más caliente de cada década tenga la misma mediana que lo medido (28.88 °C). La base observada es la tendencia 1950-2025; la futura, 0.8 veces el calentamiento global del IPCC (AR6, Tabla SPM.1), un supuesto propio. Con «si no se hace nada», el mar de fondo sube 0.8 °C a 2050 y 1.6 °C a 2070.",
+   "fuente": "base_calor.json; página («En temperatura real»)",
+   "enlace": "index.html#real"
+  },
+  {
+   "id": "pacifico-se-calienta",
+   "pregunta": "¿El Pacífico central se está calentando de fondo?",
+   "variantes": [
+    "el mar se esta calentando",
+    "cuanto se calento el pacifico",
+    "por que suben los picos si el pacifico no se calienta",
+    "tendencia de la temperatura del mar"
+   ],
+   "palabras": [
+    "calentando",
+    "calento",
+    "tendencia",
+    "por decada",
+    "0.06",
+    "fondo",
+    "1980",
+    "modelos climaticos",
+    "discrepancia"
+   ],
+   "respuesta": "Poco. Desde 1950 el promedio de esa zona (Niño 3.4) subió solo +0.06 °C por década, y desde 1980 casi no se calentó, a diferencia de la tierra y de lo que proyectan los modelos climáticos (una discrepancia conocida). Los picos recientes subieron sobre todo porque los Niños fueron más intensos. Por eso la base futura del IPCC es un supuesto, y la página la compara con la tendencia medida.",
+   "fuente": "Página («En temperatura real»); base_calor.json (NOAA ERSST v5)",
+   "enlace": "index.html#real"
+  },
+  {
+   "id": "mundo-cambia",
+   "pregunta": "¿Qué pasa si el mundo baja sus emisiones?",
+   "variantes": [
+    "que pasa si el mundo cambia",
+    "sirve de algo bajar las emisiones",
+    "si cumplimos el acuerdo de paris",
+    "si cambiamos como consumimos"
+   ],
+   "palabras": [
+    "emisiones",
+    "mundo cambia",
+    "acuerdo de paris",
+    "consumo",
+    "reducir",
+    "1.5",
+    "wang",
+    "ssp1-2.6"
+   ],
+   "respuesta": "Hasta 2050 cambia poco: según Wang et al. (2017), aun estabilizando el calentamiento en 1.5 °C los Niños extremos se duplican hacia 2050, porque el océano tarda en ajustarse. Hacia 2070 sí cambia: en el modelo, un Niño muy fuerte cada 11.3 años frente a 8.8 si no se hace nada, y el planeta a +1.8 °C a fin de siglo frente a +4.4 °C (IPCC). Bajar emisiones evita que siga escalando; la adaptación depende del Perú desde ya.",
+   "fuente": "Página («2050 y 2070: dos caminos»); Wang et al. (2017); IPCC AR6 Tabla SPM.1",
+   "enlace": "index.html#caminos"
+  },
+  {
+   "id": "caminos-2050-2070",
+   "pregunta": "¿Cómo será El Niño en 2050 y 2070?",
+   "variantes": [
+    "el nino en 2050",
+    "cada cuanto habra ninos fuertes en 2070",
+    "dos caminos 2050 2070",
+    "cuantos ninos muy fuertes habra hacia 2050"
+   ],
+   "palabras": [
+    "2050",
+    "2070",
+    "dos caminos",
+    "caminos",
+    "no se hace nada",
+    "muy fuerte",
+    "cada cuanto",
+    "futuro"
+   ],
+   "respuesta": "En los 400 futuros, hasta hoy hubo un Niño muy fuerte cada 19.2 años. Si no se hace nada: cada 10.7 años hacia 2050 y cada 8.8 hacia 2070. Si el mundo cambia: cada 11.9 y 11.3. Un Niño fuerte, hoy cada 9.6 años, pasaría a cada 5.5 a 6.5. El calentamiento global sería +2.4 °C hacia 2050 y +4.4 °C a fin de siglo sin hacer nada, frente a +1.7 y +1.8 °C. Son supuestos del modelo, no pronósticos.",
+   "fuente": "Página («2050 y 2070: dos caminos»), simulación propia; IPCC AR6 Tabla SPM.1",
+   "enlace": "index.html#caminos"
+  },
+  {
+   "id": "esc-cambia",
+   "pregunta": "¿Qué supone el escenario «Si el mundo cambia»?",
+   "variantes": [
+    "escenario si el mundo cambia",
+    "que es el escenario de 1.5 a 2 grados",
+    "escenario de bajas emisiones",
+    "escenario paris"
+   ],
+   "palabras": [
+    "escenario",
+    "si el mundo cambia",
+    "1.5-2",
+    "bajas emisiones",
+    "wang",
+    "calibrado",
+    "supuesto"
+   ],
+   "respuesta": "Supuesto calibrado con la literatura, no pronóstico: el mundo baja sus emisiones y el calentamiento se estabiliza entre 1.5 y 2 °C (IPCC SSP1-2.6). Aun así, según Wang et al. (2017), los Niños extremos se duplican hacia 2050 y después suben despacio. En el modelo, la energía del Pacífico pasa de +9 % a un nivel que duplica los muy fuertes del promedio 1950-2025 en 2050, y sube algo más hacia 2100.",
+   "fuente": "Página (nota del escenario); Wang et al. (2017), Nature Climate Change 7:568",
+   "enlace": "index.html#caminos"
+  },
+  {
+   "id": "techo-costa",
+   "pregunta": "¿Hay un techo para la temperatura del mar frente a la costa?",
+   "variantes": [
+    "por que los picos de la costa no suben",
+    "la costa tiene un limite de temperatura",
+    "picos de la costa en 1983 1998 2017 2023",
+    "el mar de piura puede pasar 29 grados"
+   ],
+   "palabras": [
+    "techo",
+    "limite",
+    "costa",
+    "picos",
+    "28.5",
+    "1983",
+    "1998",
+    "2017",
+    "2023",
+    "temperatura",
+    "mar",
+    "maximo",
+    "supera"
+   ],
+   "respuesta": "Frente a la costa los picos de 1983, 1998, 2017 y 2023 rondan 28.2-28.5 °C, como si hubiera un techo, mientras en el Pacífico central cada gran Niño llegó más alto. El récord medido en la costa es 28.5 °C (marzo de 1998). La estimación por análogos de la página da 28.5 a 29.8 °C para marzo de 2027: de cumplirse el caso alto, rompería ese techo.",
+   "fuente": "Página («¿Qué es un Niño fuerte?» y «Verano 2027»); NOAA OISST v2.1",
    "enlace": "datos.html#escala"
   }
  ]
