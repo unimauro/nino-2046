@@ -258,7 +258,7 @@ function costaPeru(q, s) {
       return { nom, i: f * R.nlon + k };
     });
   }
-  const fil = 15 * s, w = 188 * s, h = fil * (TRAMOS.length + 1) + 12 * s, x = W - w - 8, y = H - h - 8;
+  const fil = 15 * s, w = 218 * s, h = fil * (TRAMOS.length + 1) + 12 * s, x = W - w - 8, y = H - h - 8;
   ctx.fillStyle = "#06121dd9"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill();
   rot("Mar frente a la costa (°C real)", x + 8, y + 15 * s, { tam: 10.5 * s, peso: 700, color: "#e8eef4" });
   celdasCosta.forEach(({ nom, i }, n) => {
