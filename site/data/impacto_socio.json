@@ -1,0 +1,886 @@
+{
+ "meta": {
+  "titulo": "Impacto socioeconómico de El Niño en el Perú",
+  "actualizado": "2026-11-30",
+  "estados": {
+   "verificado": "cifra leída en la fuente primaria citada",
+   "referencial": "cifra vista citada por un tercero o en un resumen; la fuente primaria no se pudo leer",
+   "sin_dato": "no se encontró la cifra en fuente primaria"
+  },
+  "advertencias": [
+   "Las variaciones sectoriales anuales mezclan El Niño con otros choques (crisis de la deuda en 1983, crisis asiática en 1998, Lava Jato en 2017, conflictos y recesión en 2023).",
+   "Las series del BCRP (año base 2007, consultadas el 30-11-2026) pueden diferir de las cifras preliminares del INEI; se indica cuál se usa.",
+   "No existe una elasticidad publicada del PBI peruano por °C de anomalía; las elasticidades se presentan como rangos por evento."
+  ],
+  "doc": "docs/impacto_socio.md"
+ },
+ "dimensiones": [
+  {
+   "id": "productivo",
+   "titulo": "Sectores productivos",
+   "indicadores": [
+    {
+     "evento": "1982-83",
+     "indicador": "Desembarque de anchoveta 1982",
+     "valor": 1720,
+     "unidad": "miles de TMB",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadro V.5.4-2 (fuente: Ministerio de Pesquería)",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1982-83",
+     "indicador": "Desembarque de anchoveta 1983",
+     "valor": 118,
+     "unidad": "miles de TMB",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadro V.5.4-2",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "Caída de 1,720 a 118 mil TMB entre 1982 y 1983."
+    },
+    {
+     "evento": "1982-83",
+     "indicador": "Variación del PBI pesca 1983",
+     "valor": -29.73,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "Serie BCRP año base 2007 (retropolada)."
+    },
+    {
+     "evento": "1982-83",
+     "indicador": "Variación del PBI agropecuario 1983",
+     "valor": -9.63,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "1983 combinó inundaciones en el norte y sequía en el sur (CAF 2000)."
+    },
+    {
+     "evento": "1982-83",
+     "indicador": "Variación del PBI construcción 1983",
+     "valor": -20.83,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "Coincide con la crisis de la deuda; no es atribuible solo a El Niño."
+    },
+    {
+     "evento": "1982-83",
+     "indicador": "Variación del PBI comercio 1983",
+     "valor": -18.04,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "Coincide con la crisis de la deuda."
+    },
+    {
+     "evento": "1982-83",
+     "indicador": "Daños totales (dólares de 1998)",
+     "valor": 3283,
+     "unidad": "millones de US$ de 1998",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadro III.2.1-6 (sobre cifras CEPAL 1983)",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "CAF indica que equivalieron a 'cerca del 7% del PIB'. Agropecuario 1,064; pesca 174; industria 786."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Desembarque de anchoveta 1997",
+     "valor": 5923,
+     "unidad": "miles de TMB",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadro V.5.4-2",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Desembarque de anchoveta 1998",
+     "valor": 1205,
+     "unidad": "miles de TMB",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadro V.5.4-2",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Desembarque pesquero total 1998 vs 1997",
+     "valor": -45,
+     "unidad": "%",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, sección 5.4.1",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "7,838 mil TMB (1997) a 4,310 mil TMB (1998); CAF dice 'del orden del 45%'."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Exportaciones pesqueras 1998 vs 1997",
+     "valor": -66.1,
+     "unidad": "%",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, sector pesca",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Variación del PBI pesca 1998",
+     "valor": -9.39,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "Otras fuentes con base distinta dan -35.6 % (citado en PLOS ONE 2023); se usa la serie BCRP vigente."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Variación del PBI agropecuario 1998",
+     "valor": 0.13,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Variación del PBI manufactura de recursos primarios 1998",
+     "valor": -3.62,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Variación del PBI construcción 1998",
+     "valor": 0.8,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "CAF señala que la reconstrucción impulsó construcción y servicios básicos."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Variación del PBI comercio 1998",
+     "valor": -2.63,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Superficie de cultivos anuales dañada",
+     "valor": 173000,
+     "unidad": "hectáreas",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, sector agropecuario",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "Papa, arroz, maíz, cebada y trigo, entre otros."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Daños totales",
+     "valor": 3500,
+     "unidad": "millones de US$",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadros III.2.1-2 y III.2.1-5",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "1,612 directos + 1,888 indirectos; 'más del 4,5% del PIB de 1997'. Agropecuario 612, pesca 26, industria 675, comercio 268 (Cuadro III.2.1-6)."
+    },
+    {
+     "evento": "2015-16",
+     "indicador": "Variación del PBI pesca 2016",
+     "valor": -10.09,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "El Niño 2015-16 fue fuerte en el Pacífico central pero trajo pocas lluvias a la costa peruana."
+    },
+    {
+     "evento": "2015-16",
+     "indicador": "Variación de la extracción de anchoveta 2016",
+     "valor": -24.44,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM05007AA-PM05008AA-PM05016AA-PM05040AA-PM05100AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2015-16",
+     "indicador": "Variación del PBI agropecuario 2016",
+     "valor": 2.7,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Variación del PBI pesca 2017",
+     "valor": 4.67,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "El Niño costero 2017 golpeó por lluvias e inundaciones, no por la pesca."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Variación del PBI agropecuario 2017",
+     "valor": 2.95,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "El agregado nacional creció; el daño fue regional. PLOS ONE (2023) reporta PBI agropecuario de Piura -20.2 % en 2017."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Variación de la producción de limón 2017",
+     "valor": -37.94,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM05007AA-PM05008AA-PM05016AA-PM05040AA-PM05100AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Variación de la producción de arroz cáscara 2017",
+     "valor": -1.59,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM05007AA-PM05008AA-PM05016AA-PM05040AA-PM05100AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Variación de la producción de plátano 2017",
+     "valor": -4.48,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM05007AA-PM05008AA-PM05016AA-PM05040AA-PM05100AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Variación de la producción de mango 2017",
+     "valor": 1.92,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM05007AA-PM05008AA-PM05016AA-PM05040AA-PM05100AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Variación del PBI construcción 2017",
+     "valor": 2.14,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Inversión requerida por el Plan Integral de Reconstrucción con Cambios",
+     "valor": 23338,
+     "unidad": "millones de S/",
+     "fuente": "Plan Integral de Reconstrucción con Cambios (versión 18-08-2017; aprobado luego por D.S. 091-2017-PCM), sección Educación, datos MINEDU-Pronied al 09/08/2017",
+     "url": "https://elregionalpiura.com.pe/web-pdf/Plan-Integral-de-Reconstruccion-con-Cambios-18082017.pdf",
+     "estado": "verificado",
+     "nota": "Cifra de la versión del 18-08-2017; montos posteriores del plan difieren. No es una medida de daño, sino de inversión planificada."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Hectáreas de cultivo perdidas",
+     "valor": null,
+     "unidad": "hectáreas",
+     "fuente": "MIDAGRI",
+     "url": "",
+     "estado": "sin_dato",
+     "nota": "No se ubicó la cifra en fuente primaria durante esta revisión."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación del PBI pesca 2023",
+     "valor": -19.75,
+     "unidad": "% anual",
+     "fuente": "INEI. Informe Técnico Producción Nacional, diciembre 2023 (N.º 02, feb-2024)",
+     "url": "https://m.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2023.pdf",
+     "estado": "verificado",
+     "nota": "Serie BCRP revisada: -21.23 %."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación de la extracción de anchoveta 2023",
+     "valor": -50.98,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM05007AA-PM05008AA-PM05016AA-PM05040AA-PM05100AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "Primera temporada 2023 no se inició (PRODUCE, 8-jun-2023) por alta presencia de juveniles; dato de la cancelación es referencial (prensa)."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación del PBI agropecuario 2023",
+     "valor": -2.91,
+     "unidad": "% anual",
+     "fuente": "INEI. Informe Técnico Producción Nacional, diciembre 2023 (N.º 02, feb-2024)",
+     "url": "https://m.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2023.pdf",
+     "estado": "verificado",
+     "nota": "Agrícola -4.08 %. INEI lo atribuye al Niño costero y al Niño global (sequías). Serie BCRP revisada: -2.04 %."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación de la producción de mango 2023",
+     "valor": -23.07,
+     "unidad": "% anual",
+     "fuente": "INEI. Informe Técnico Producción Nacional, diciembre 2023 (N.º 02, feb-2024)",
+     "url": "https://m.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2023.pdf",
+     "estado": "verificado",
+     "nota": "Serie BCRP revisada: -17.46 %."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación de la producción de limón 2023",
+     "valor": -8.28,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM05007AA-PM05008AA-PM05016AA-PM05040AA-PM05100AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación de la producción de arroz cáscara 2023",
+     "valor": -2.09,
+     "unidad": "% anual",
+     "fuente": "INEI. Informe Técnico Producción Nacional, diciembre 2023 (N.º 02, feb-2024)",
+     "url": "https://m.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2023.pdf",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación de la producción de plátano 2023",
+     "valor": -0.46,
+     "unidad": "% anual",
+     "fuente": "INEI. Informe Técnico Producción Nacional, diciembre 2023 (N.º 02, feb-2024)",
+     "url": "https://m.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2023.pdf",
+     "estado": "verificado",
+     "nota": "Serie BCRP revisada: -7.23 %."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación del PBI manufactura de recursos primarios 2023",
+     "valor": -2.3,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04968AA-PM04971AA-PM04976AA-PM04979AA-PM04980AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación del PBI construcción 2023",
+     "valor": -7.86,
+     "unidad": "% anual",
+     "fuente": "INEI. Informe Técnico Producción Nacional, diciembre 2023 (N.º 02, feb-2024)",
+     "url": "https://m.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2023.pdf",
+     "estado": "verificado",
+     "nota": "Caída con causas múltiples (inversión, conflictos); no atribuible solo a El Niño."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación del PBI comercio 2023",
+     "valor": 2.36,
+     "unidad": "% anual",
+     "fuente": "INEI. Informe Técnico Producción Nacional, diciembre 2023 (N.º 02, feb-2024)",
+     "url": "https://m.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2023.pdf",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Pérdida por cancelar la primera temporada de anchoveta",
+     "valor": 600,
+     "unidad": "millones de US$",
+     "fuente": "RPP (2023), citando estimaciones gremiales",
+     "url": "https://rpp.pe/economia/negocios/cancelar-i-temporada-de-pesca-de-anchoveta-provoco-perdidas-de-usd-600-millones-noticia-1501844",
+     "estado": "referencial",
+     "nota": "Estimación de prensa; no verificada en fuente oficial."
+    }
+   ],
+   "elasticidades": [
+    {
+     "nombre": "Cashin, Mohaddes y Raissi (2015/2017), efecto de un choque de El Niño de 1 desviación estándar del SOI sobre el PBI del Perú",
+     "valor": -0.33,
+     "unidad": "% del PBI a los 4 trimestres",
+     "fuente": "IMF WP/15/89 'Fair Weather or Foul? The Macroeconomic Effects of El Niño'",
+     "url": "https://www.imf.org/external/pubs/ft/wp/2015/wp1589.pdf",
+     "estado": "verificado",
+     "nota": "Los autores lo declaran estadísticamente no significativo: la ganancia agrícola compensa la pérdida pesquera. No sirve para proyectar."
+    }
+   ],
+   "frases": [
+    "En 1983 el desembarque de anchoveta cayó de 1.7 millones de toneladas a 118 mil (CAF, 2000).",
+    "En 1998 la anchoveta desembarcada cayó a 1.2 millones de toneladas, frente a 5.9 millones en 1997 (CAF, 2000).",
+    "En 2023 la extracción de anchoveta cayó 51 % y el PBI pesquero cerca de 20 % (BCRP, INEI).",
+    "En 2017 el golpe fue por lluvias y no por el mar: la pesca creció, pero la producción de limón cayó 38 % (BCRP).",
+    "Los daños de 1982-83 y de 1997-98 fueron de magnitud similar, unos US$3,300 a 3,500 millones cada uno (CAF, 2000)."
+   ]
+  },
+  {
+   "id": "educacion",
+   "titulo": "Educación",
+   "indicadores": [
+    {
+     "evento": "1982-83",
+     "indicador": "Daños en educación (dólares de 1998)",
+     "valor": 9,
+     "unidad": "millones de US$ de 1998",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadro III.2.1-6",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1982-83",
+     "indicador": "Locales escolares afectados",
+     "valor": null,
+     "unidad": "locales",
+     "fuente": "CEPAL (1983) E/CEPAL/G.1274",
+     "url": "",
+     "estado": "sin_dato",
+     "nota": "No se leyó la fuente primaria."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Centros escolares anegados, destruidos o dañados",
+     "valor": 2873,
+     "unidad": "centros escolares",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, sector educación (8.3)",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "Primaria, secundaria, tecnológico o especial. Cerca del 5 % debía reubicarse."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Daños en educación",
+     "valor": 228,
+     "unidad": "millones de US$",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadro V.8.3-1",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "638 millones de soles: 628 directos y 10 indirectos."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Aulas provisionales construidas",
+     "valor": 3136,
+     "unidad": "aulas",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, acciones del sector",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "En 1,312 centros educativos, para iniciar el año escolar en abril."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Alumnos beneficiados por aulas provisionales",
+     "valor": 200475,
+     "unidad": "alumnos",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, acciones del sector",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "Indicador de alumnos afectados que necesitaron aula provisional; no es el total de afectados."
+    },
+    {
+     "evento": "2015-16",
+     "indicador": "Locales escolares afectados",
+     "valor": null,
+     "unidad": "locales",
+     "fuente": "",
+     "url": "",
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Colegios dañados (todos los niveles de daño)",
+     "valor": 3703,
+     "unidad": "colegios",
+     "fuente": "Venkateswaran et al. (2023). Reflections on the impact and response to the Peruvian 2017 Coastal El Niño event. PLOS ONE 18(9): e0290767 (cita a INDECI, Compendio Estadístico 2017)",
+     "url": "https://doi.org/10.1371/journal.pone.0290767",
+     "estado": "referencial",
+     "nota": "El artículo indica además 141 colapsados y 315 inhabitables. No se pudo descargar el compendio de INDECI para verificarlo directamente. La cifra aparece también en el resumen del IGP, que advierte que no es un análisis de atribución."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Locales escolares con daño moderado o grave",
+     "valor": 1444,
+     "unidad": "locales escolares",
+     "fuente": "Plan Integral de Reconstrucción con Cambios (versión 18-08-2017; aprobado luego por D.S. 091-2017-PCM), sección Educación, datos MINEDU-Pronied al 09/08/2017",
+     "url": "https://elregionalpiura.com.pe/web-pdf/Plan-Integral-de-Reconstruccion-con-Cambios-18082017.pdf",
+     "estado": "verificado",
+     "nota": "En 307 distritos de 13 regiones; Piura 457, Áncash 346, La Libertad 305, Lambayeque 161. No es la misma cifra que 3,703: esta solo cuenta locales que necesitan reconstrucción o rehabilitación."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Locales con daño grave-severo (más del 50 % de la infraestructura)",
+     "valor": 687,
+     "unidad": "locales escolares",
+     "fuente": "Plan Integral de Reconstrucción con Cambios (versión 18-08-2017; aprobado luego por D.S. 091-2017-PCM), sección Educación, datos MINEDU-Pronied al 09/08/2017, Tabla 9",
+     "url": "https://elregionalpiura.com.pe/web-pdf/Plan-Integral-de-Reconstruccion-con-Cambios-18082017.pdf",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Inversión requerida en locales escolares",
+     "valor": 2407.77,
+     "unidad": "millones de S/",
+     "fuente": "Plan Integral de Reconstrucción con Cambios (versión 18-08-2017; aprobado luego por D.S. 091-2017-PCM), sección Educación, datos MINEDU-Pronied al 09/08/2017, Tabla 7",
+     "url": "https://elregionalpiura.com.pe/web-pdf/Plan-Integral-de-Reconstruccion-con-Cambios-18082017.pdf",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Estudiantes afectados",
+     "valor": null,
+     "unidad": "estudiantes",
+     "fuente": "MINEDU",
+     "url": "",
+     "estado": "sin_dato",
+     "nota": "No se ubicó una cifra consolidada en fuente primaria."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Estudiantes que no pudieron volver a clases al inicio del año escolar",
+     "valor": 1500000,
+     "unidad": "estudiantes",
+     "fuente": "Exitosa (marzo 2023), citando al ministro de Educación",
+     "url": "https://www.exitosanoticias.pe/politica/ano-escolar-2023-mas-15-millones-escolares-aun-empiezan-clases-debido-lluvias-n95325/amp",
+     "estado": "referencial",
+     "nota": "Lluvias de inicios de 2023 (Piura, Tumbes, Lambayeque). Cifra de prensa; se redacta como 'cerca de'."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Colegios en Tumbes, Piura y Lambayeque cubiertos por presupuesto preventivo",
+     "valor": 4897,
+     "unidad": "colegios",
+     "fuente": "Andina (2023), decreto de urgencia de S/ 67 millones",
+     "url": "https://andina.pe/agencia/noticia-nino-global-invertiran-s-67-millones-para-alistar-colegios-tumbes-piura-y-lambayeque-949460.aspx",
+     "estado": "referencial",
+     "nota": "Mide exposición o preparación (790,453 estudiantes), no daño."
+    }
+   ],
+   "elasticidades": [],
+   "frases": [
+    "En 1997-98, 2,873 centros escolares resultaron anegados, destruidos o dañados (CAF, 2000).",
+    "En 1998 se levantaron 3,136 aulas provisionales para que 200 mil alumnos empezaran clases en abril (CAF, 2000).",
+    "En 2017, 1,444 locales escolares quedaron con daño moderado o grave; 687 de ellos con daño grave-severo (PIRCC, MINEDU).",
+    "Muchas escuelas sirven de albergue durante El Niño, lo que retrasa el inicio de clases (CAF, 2000)."
+   ]
+  },
+  {
+   "id": "empleo",
+   "titulo": "Empleo y PEA",
+   "indicadores": [
+    {
+     "evento": "1982-83",
+     "indicador": "Empleos perdidos o afectados",
+     "valor": null,
+     "unidad": "personas",
+     "fuente": "",
+     "url": "",
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Desempleo abierto nacional 1998 frente a 1997",
+     "valor": null,
+     "unidad": "",
+     "fuente": "CAF (2000), Vol. V, efectos macroeconómicos",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "Valor null por ser cualitativo: CAF dice que la desaceleración 'no llegó en 1998 a manifestarse en el mercado de trabajo', con desempleo similar a 1997 y una 'leve caída del salario real'. Reporta impactos en empleo de pescadores de bajos ingresos del norte, sin cifra."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Pérdida de empleo formal en ciudades del norte",
+     "valor": null,
+     "unidad": "",
+     "fuente": "El Comercio (2018), con datos del MTPE",
+     "url": "https://elcomercio.pe/economia/perdida-formal-pais-acentuo-ano-pasado-noticia-496329",
+     "estado": "referencial",
+     "nota": "Valor null. La nota reporta caídas de empleo formal en Piura, Sullana y Paita en 2017; no aísla el efecto de El Niño."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Trabajadores pesqueros afectados por la cancelación de la primera temporada",
+     "valor": null,
+     "unidad": "personas",
+     "fuente": "PRODUCE",
+     "url": "",
+     "estado": "sin_dato",
+     "nota": "No se encontró una cifra oficial."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Empleo agrícola afectado",
+     "valor": null,
+     "unidad": "personas",
+     "fuente": "INEI / MIDAGRI",
+     "url": "",
+     "estado": "sin_dato",
+     "nota": ""
+    }
+   ],
+   "elasticidades": [],
+   "frases": [
+    "No hay cifras oficiales de empleos perdidos por El Niño: es un vacío de información.",
+    "En 1998 el desempleo nacional no subió de forma visible, pero cayó levemente el salario real (CAF, 2000).",
+    "El golpe al empleo se concentra en pescadores y jornaleros agrícolas del norte, la mayoría informales."
+   ]
+  },
+  {
+   "id": "ingreso",
+   "titulo": "PBI, ingreso y pobreza",
+   "indicadores": [
+    {
+     "evento": "1982-83",
+     "indicador": "Variación del PBI 1983",
+     "valor": -10.41,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04860AA-PM04863AA-PM04865AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "Coincide con la crisis de la deuda latinoamericana; no es atribuible solo a El Niño."
+    },
+    {
+     "evento": "1982-83",
+     "indicador": "Variación del PBI per cápita 1983",
+     "valor": -12.52,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04860AA-PM04863AA-PM04865AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Variación del PBI 1998",
+     "valor": -0.39,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04860AA-PM04863AA-PM04865AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "Coincide con la crisis asiática y rusa."
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "Variación del PBI per cápita 1998",
+     "valor": -2.13,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04860AA-PM04863AA-PM04865AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "indicador": "PBI 1998 con El Niño frente al escenario sin El Niño",
+     "valor": -2.83,
+     "unidad": "% del PBI",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadro III.2.2-2 (cálculo propio: 179,473,774 / 184,703,534 miles de S/ corrientes)",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "Escenario contrafactual de CAF/CEPAL. El cociente es cálculo propio sobre sus cifras."
+    },
+    {
+     "evento": "2015-16",
+     "indicador": "Variación del PBI 2016",
+     "valor": 3.95,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04860AA-PM04863AA-PM04865AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "Sin caída visible del PBI nacional."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Variación del PBI 2017",
+     "valor": 2.52,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04860AA-PM04863AA-PM04865AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": "2016: 3.95 %. La Memoria BCRP 2017 atribuye la desaceleración al Niño Costero y al caso Lava Jato."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Variación del PBI per cápita 2017",
+     "valor": 0.69,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04860AA-PM04863AA-PM04865AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Menor crecimiento atribuido al Niño Costero",
+     "valor": -1.2,
+     "unidad": "puntos porcentuales",
+     "fuente": "MEF (2017), proyecciones citadas en prensa",
+     "url": "https://www.mef.gob.pe/es/notas-de-prensa-y-comunicados/5253-economia-peruana-se-acelerara-en-los-proximos-trimestres-y-crecera-3-0-y-4-5-en-el-2017-y-2018-respectivamente",
+     "estado": "referencial",
+     "nota": "Según lo reportado, el MEF estimó 1.2 pp por El Niño y 1.5 pp combinado con la paralización de obras. No se leyó el documento original del BCRP; la cifra de -1.5 pp sería la combinada."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Pobreza monetaria 2017",
+     "valor": 21.7,
+     "unidad": "% de la población",
+     "fuente": "INEI. Evolución de la pobreza monetaria 2007-2017 (abr-2018)",
+     "url": "https://www1.inei.gob.pe/descargar/encuestas/documentos/informe-tecnico-pobreza-2007-2017.pdf/",
+     "estado": "verificado",
+     "nota": "+1.0 pp frente a 2016 (375 mil pobres más); costa +1.6 pp (12.8 a 14.4); Lima Metropolitana +2.3 pp. El INEI no atribuye el aumento a El Niño."
+    },
+    {
+     "evento": "2017 costero",
+     "indicador": "Diferencia de pobreza en provincias más afectadas",
+     "valor": 10,
+     "unidad": "puntos porcentuales",
+     "fuente": "BCRP. Reporte de Inflación dic-2023, Recuadro 3 (visto solo en resumen de búsqueda)",
+     "url": "https://www.bcrp.gob.pe/docs/Publicaciones/Reporte-Inflacion/2023/diciembre/reporte-de-inflacion-diciembre-2023-recuadro-3.pdf",
+     "estado": "referencial",
+     "nota": "El PDF está bloqueado para lectura automática. Se reporta 'alrededor de 10 pp' más de pobreza en las provincias más afectadas. Hay que verificarlo antes de publicarlo."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación del PBI 2023",
+     "valor": -0.55,
+     "unidad": "% anual",
+     "fuente": "INEI. Informe Técnico Producción Nacional, diciembre 2023 (N.º 02, feb-2024)",
+     "url": "https://m.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2023.pdf",
+     "estado": "verificado",
+     "nota": "Serie BCRP revisada: -0.35 %."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Variación del PBI per cápita 2023",
+     "valor": -1.32,
+     "unidad": "% anual",
+     "fuente": "BCRP, series estadísticas anuales (PBI por sectores, año base 2007), consultadas vía API el 30-11-2026",
+     "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04860AA-PM04863AA-PM04865AA/json/1981/2024",
+     "estado": "verificado",
+     "nota": ""
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Menor crecimiento atribuido al Niño costero",
+     "valor": -1.1,
+     "unidad": "puntos porcentuales",
+     "fuente": "BCRP. Reporte de Inflación set-2025, Recuadro 2 (tabla de choques); también Andina 2024",
+     "url": "https://www.bcrp.gob.pe/docs/Publicaciones/Reporte-Inflacion/2025/setiembre/reporte-de-inflacion-setiembre-2025-recuadro-2.pdf",
+     "estado": "referencial",
+     "nota": "El PDF del BCRP está bloqueado para lectura automática; la cifra se vio en resúmenes. Según ellos, el total de choques sumó 2.7 pp y los conflictos sociales 0.8 pp."
+    },
+    {
+     "evento": "2023 costero",
+     "indicador": "Pobreza monetaria 2023",
+     "valor": 29.0,
+     "unidad": "% de la población",
+     "fuente": "INEI. Nota de prensa, 9-may-2024",
+     "url": "https://www.gob.pe/institucion/inei/noticias/951234-pobreza-monetaria-afecto-al-29-0-de-la-poblacion-el-ano-2023",
+     "estado": "verificado",
+     "nota": "+1.5 pp frente a 2022 (27.5 %). El INEI no lo atribuye a El Niño; en 2023 también influyeron la inflación y la recesión."
+    }
+   ],
+   "elasticidades": [
+    {
+     "nombre": "Daño total como % del PBI por evento extraordinario",
+     "valor": null,
+     "rango": [
+      4.5,
+      7
+     ],
+     "unidad": "% del PBI",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "1982-83 'cerca del 7%' y 1997-98 'más del 4,5%' (CAF también lo redondea a 5 %). Es una medida de daño por evento, no una elasticidad por °C."
+    },
+    {
+     "nombre": "Menor crecimiento del PBI en el año de un Niño costero moderado o fuerte",
+     "valor": null,
+     "rango": [
+      -1.2,
+      -1.1
+     ],
+     "unidad": "puntos porcentuales",
+     "fuente": "MEF 2017 (1.2 pp) y BCRP 2025 (1.1 pp para 2023)",
+     "url": "",
+     "estado": "referencial",
+     "nota": "Son dos eventos costeros con lluvias intensas en el norte."
+    },
+    {
+     "nombre": "PBI 1998 frente al contrafactual sin El Niño",
+     "valor": -2.83,
+     "unidad": "% del PBI",
+     "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: Memoria, retos y soluciones. Vol. V: Perú, Cuadro III.2.2-2",
+     "url": "https://scioteca.caf.com",
+     "estado": "verificado",
+     "nota": "Es un cálculo propio sobre las cifras de CAF. PLOS ONE (2023) lo resume como 'habría crecido 3% en vez de caer 0.4%'."
+    },
+    {
+     "nombre": "Callahan y Mankin (2023): PBI de países tropicales costeros como Perú e Indonesia en 2003, frente al escenario sin el Niño 1997-98",
+     "valor": -10,
+     "unidad": "% del PBI (cota: 'more than 10%')",
+     "fuente": "Callahan & Mankin (2023), Science 380, doi:10.1126/science.adf2983; nota de prensa de Dartmouth",
+     "url": "https://home.dartmouth.edu/news/2023/05/years-after-el-nino-global-economy-loses-trillions",
+     "estado": "referencial",
+     "nota": "Proviene de la nota de prensa; no se leyó el artículo completo. Es un efecto persistente modelado ('al menos cinco años', hasta 14). Las pérdidas globales fueron US$4.1 billones (1982-83) y 5.7 billones (1997-98)."
+    },
+    {
+     "nombre": "Liu et al. (2023): pérdida global no lineal por El Niño extremo",
+     "valor": null,
+     "unidad": "billones de US$",
+     "fuente": "Liu, Cai, Lin, Li, Zhang (2023). Nonlinear El Niño impacts on the global economy under climate change. Nat. Commun. 14:5887",
+     "url": "https://doi.org/10.1038/s41467-023-41551-9",
+     "estado": "verificado",
+     "nota": "El artículo atribuye US$2.1 billones (1997-98) y 3.9 billones (2015-16) a escala global; el daño crece durante 3 años y aumenta 'exponencialmente' con la variabilidad ENSO (mediana adicional de US$14-33 billones en el siglo XXI según el escenario). No da cifras para el Perú."
+    }
+   ],
+   "frases": [
+    "En 1983 el PBI cayó 10.4 % y el PBI per cápita 12.5 %, en plena crisis de la deuda (BCRP).",
+    "Según CAF, sin El Niño el PBI de 1998 habría sido cerca de 2.8 % mayor.",
+    "El Niño costero restó alrededor de 1 punto al crecimiento en 2017 y en 2023 (MEF, BCRP).",
+    "En 2017 la pobreza en la costa subió 1.6 puntos, aunque el INEI no lo atribuye a El Niño.",
+    "Un estudio en Science estima que el Niño 1997-98 aún restaba más de 10 % al PBI del Perú en 2003 (Callahan y Mankin, 2023)."
+   ]
+  }
+ ]
+}

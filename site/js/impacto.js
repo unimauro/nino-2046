@@ -17,7 +17,8 @@ function mostrar(id) {
   const d = datos.dimensiones.find((x) => x.id === id);
   document.querySelectorAll("#imp-dim button").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
   const filas = (d.indicadores || []).map((i) => `<tr><td>${esc(i.evento)}</td><td>${esc(i.indicador)}${i.nota ? `<br><small>${esc(i.nota)}</small>` : ""}</td><td class="n">${num(i.valor)} ${esc(i.unidad || "")}</td><td>${insignia(i.estado)}</td><td>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.fuente)}</a>` : esc(i.fuente)}</td></tr>`).join("");
-  const elas = (d.elasticidades || []).map((e) => `<li>${esc(typeof e === "string" ? e : e.descripcion || e.texto || JSON.stringify(e))}</li>`).join("");
+  const elas = (d.elasticidades || []).map((e) => typeof e === "string" ? `<li>${esc(e)}</li>`
+    : `<li><b>${esc(e.nombre || e.descripcion || "")}</b>${e.valor != null ? `: ${num(e.valor)} ${esc(e.unidad || "")}` : ""} ${insignia(e.estado)}${e.nota ? ` — ${esc(e.nota)}` : ""}${e.url ? ` <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.fuente || "fuente")}</a>` : e.fuente ? ` (${esc(e.fuente)})` : ""}</li>`).join("");
   $("#imp-cont").innerHTML = `
     <h3>${esc(d.titulo || ICONO[id] || id)}</h3>
     ${(d.frases || []).length ? `<ul class="frases">${d.frases.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
@@ -28,5 +29,6 @@ if (datos) {
   $("#imp-dim").innerHTML = datos.dimensiones.map((d) => `<button data-id="${esc(d.id)}">${esc(ICONO[d.id] || d.titulo || d.id)}</button>`).join("");
   $("#imp-dim").onclick = (e) => { const id = e.target.dataset?.id; if (id) mostrar(id); };
   mostrar(datos.dimensiones[0].id);
-  if (datos.meta?.nota || datos.meta?.descripcion) $("#imp-esc-socio").innerHTML = `<p class="nota">${esc(datos.meta.nota || datos.meta.descripcion)}</p>`;
+  const adv = datos.meta?.advertencias || [];
+  if (adv.length) $("#imp-esc-socio").innerHTML = `<p class="nota"><b>Cómo leer estas cifras:</b></p><ul class="nota">${adv.map((a) => `<li>${esc(a)}</li>`).join("")}</ul><p class="nota">Detalle de fuentes y vacíos: <a href="https://github.com/unimauro/nino-2046/blob/main/docs/impacto_socio.md">docs/impacto_socio.md</a>.</p>`;
 }
