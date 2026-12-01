@@ -283,3 +283,24 @@ html[data-tema="oscuro"] .escala i.hoy { color: #d8b4fe; border-color: #d8b4fe; 
 .picos-reales i { display: block; height: 14px; width: calc(var(--w) * 1%); min-width: 4px; background: linear-gradient(90deg, #fb923c, #ef4444); border-radius: 4px; }
 .picos-reales .hoy i { background: linear-gradient(90deg, #ef4444, #a855f7); }
 .picos-reales b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+/* mapa de riesgo */
+.chips.mini button { font-size: 0.76rem; padding: 4px 9px; }
+#riesgo-peligros button i, .r-peligro p i, .riesgo-ley i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.riesgo-grid { display: grid; gap: 14px; margin-top: 10px; }
+.riesgo-mapa { height: clamp(420px, 70vh, 640px); background: #bfe3f0; }
+.riesgo-lado { min-width: 0; }
+.r-sel { font-size: 0.86rem; color: var(--tenue); display: block; margin-bottom: 8px; }
+.r-sel select { font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--borde-ctrl); background: var(--panel); color: var(--tinta); }
+#riesgo-ficha h3 { margin: 0 0 6px; font-size: 1.3rem; }
+.r-dato { font-size: 0.86rem; color: var(--tenue); margin: 4px 0; } .r-dato b { color: var(--tinta); }
+.r-peligro { border-top: 1px solid var(--borde); padding-top: 8px; margin-top: 8px; }
+.r-peligro p { margin: 0 0 4px; font-size: 0.9rem; } .r-peligro small { color: var(--tenue); }
+.r-meses { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+.r-meses span { height: 12px; border-radius: 2px; } .r-meses span.hoy { outline: 2px solid var(--tinta); }
+.r-plan { margin-top: 6px; font-size: 0.86rem; } .r-plan summary { cursor: pointer; font-weight: 700; color: var(--acento); }
+.r-plan ul { margin: 2px 0 6px; padding-left: 18px; } .r-plan li { margin-bottom: 3px; } .r-plan small { color: var(--tenue); }
+.r-fase { margin: 6px 0 0; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta); }
+.riesgo-ley { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--tenue); margin-top: 8px; }
+.r-como { margin-top: 10px; } .r-como summary { cursor: pointer; font-weight: 600; }
+@media (min-width: 900px) { .riesgo-grid { grid-template-columns: 1.15fr 1fr; } .riesgo-lado { max-height: 640px; overflow: auto; } }

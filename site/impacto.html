@@ -25,13 +25,13 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=44">
+<link rel="stylesheet" href="css/estilo.css?v=45">
 </head>
 
 
 <body>
 
-<header class="barra"><div class="arriba"><a class="marca" href="index.html">El Niño y su impacto</a><nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html">Datos e historia</a><a href="impacto.html" aria-current="page">Impacto en el Perú</a></nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a><button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button></div><nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><a href="#descargas">Descargas</a><a href="#impacto">Impacto</a></div></nav></header>
+<header class="barra"><div class="arriba"><a class="marca" href="index.html">El Niño y su impacto</a><nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html">Datos e historia</a><a href="impacto.html" aria-current="page">Impacto en el Perú</a></nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a><button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button></div><nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><a href="#descargas">Descargas</a><a href="#riesgo">Mapa de riesgo</a><a href="#impacto">Impacto</a></div></nav></header>
 
 <main>
 
@@ -58,6 +58,23 @@
     <a class="desc video" href="video/planeta-1970-2026.mp4" download><b>Video: el planeta 1970-2026</b><span>MP4 · 16:9</span></a>
   </div>
   <p class="nota">Si un archivo todavía no está disponible, el enlace no descargará nada: los informes y videos se generan con los datos más recientes y se publican por partes.</p>
+</section>
+
+<section id="riesgo">
+  <h2>Mapa de riesgo 2026-27: qué región, cuándo y qué ayuda</h2>
+  <p class="intro">El Niño no golpea igual en todo el Perú ni al mismo tiempo: lluvias e inundaciones en la costa norte de enero a abril, sequía en la sierra sur de diciembre a marzo, dengue después de las lluvias y ríos muy bajos en la Amazonía hacia fines de 2027. Elige un mes y un peligro, y toca una región para ver qué ayuda planificar.</p>
+  <div class="chips mini" id="riesgo-meses" aria-label="Mes"></div>
+  <div class="chips" id="riesgo-peligros" aria-label="Peligro"></div>
+  <div class="riesgo-grid">
+    <div class="lienzo-caja riesgo-mapa" id="riesgo-caja"><canvas id="c-riesgo" aria-label="Mapa del Perú por departamento coloreado según el nivel de riesgo del mes elegido"></canvas></div>
+    <div class="riesgo-lado">
+      <label class="r-sel">Región: <select id="riesgo-dep"></select></label>
+      <div id="riesgo-ficha" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="riesgo-ley" id="riesgo-ley"></div>
+  <details class="r-como"><summary>Cómo se calculó cada nivel</summary><ul class="linea" id="riesgo-reglas"></ul>
+  <p class="nota">Es una síntesis propia de proyecciones de esta página y de advertencias publicadas, no el pronóstico oficial. Para decisiones: ENFEN, SENAMHI, CENEPRED e INDECI. Por ahora el mapa es por departamento; el detalle por distrito se está preparando con los escenarios de riesgo de CENEPRED.</p></details>
 </section>
 
 <section id="impacto">
@@ -116,11 +133,13 @@
 })();
 </script>
 
-<script type="module" src="js/impacto.js?v=44"></script>
+<script type="module" src="js/impacto.js?v=45"></script>
 
-<script type="module" src="js/asistente.js?v=44"></script>
+<script type="module" src="js/riesgo.js?v=45"></script>
 
-<script type="module" src="js/audio.js?v=44"></script>
+<script type="module" src="js/asistente.js?v=45"></script>
+
+<script type="module" src="js/audio.js?v=45"></script>
 
 </body>
 </html>
