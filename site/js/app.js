@@ -1,6 +1,9 @@
 import { crearRng, simular, media3, eventos, mediana, NOMBRE, NIVEL, tendencia } from "./modelo.js";
 
-const $ = (s, r = document) => r.querySelector(s);
+// En páginas que no tienen una sección, $ devuelve un objeto inerte que acepta cualquier uso sin fallar.
+const NULO = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => "" : k === "checked" || k === "hidden" ? false : NULO), set: () => true, apply: () => NULO });
+const $ = (s, r = document) => r.querySelector(s) || NULO;
+const existe = (s) => !!document.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const COLOR = ["#fde68a", "#fb923c", "#ef4444", "#f0abfc"];
 const TENUE = "#93a7b8", TINTA = "#e8eef4", BORDE = "#1c3549", FRIO = "#38bdf8";
@@ -131,6 +134,7 @@ const destacada = () => futuros(kActual())[estado.destacado % N];
 // ---------- utilidades de lienzo ----------
 const lienzos = [];
 function lienzo(id, dibujar) {
+  if (!existe(id)) return { c: NULO, w: 0, h: 0, pintar() {}, falta: true };
   const c = $(id), ctx = c.getContext("2d");
   const o = { c, ctx, w: 0, h: 0, pintar() { if (o.w) { ctx.setTransform(o.dpr, 0, 0, o.dpr, 0, 0); ctx.clearRect(0, 0, o.w, o.h); dibujar(ctx, o.w, o.h); } } };
   new ResizeObserver(() => {
@@ -259,7 +263,7 @@ $("#hero-vistas").onclick = (e) => {
   else if (b.dataset.zoom) acercar(+b.dataset.zoom);
 };
 {
-  const c = heroe.c, dedos = new Map(); let previo = null;
+  const c = heroe.falta ? document.createElement("canvas") : heroe.c, dedos = new Map(); let previo = null;
   const tDe = (e) => heroe.aT(e.clientX - c.getBoundingClientRect().left);
   c.addEventListener("pointerdown", (e) => { dedos.set(e.pointerId, e.clientX); previo = null; c.setPointerCapture(e.pointerId); });
   c.addEventListener("pointermove", (e) => {
@@ -573,11 +577,16 @@ const impDec = lienzo("#c-imp", (ctx, w, h) => {
   let xl = w - mr; [...ids].reverse().forEach((id) => { const n = ESC[id].nombre.split(":")[0].replace(" (por defecto)", ""); ctx.font = `11px ${FUENTE}`; const tw = ctx.measureText(n).width; xl -= tw + 22; if (w > 640) { ctx.fillStyle = cols[id]; ctx.fillRect(xl, 6, 10, 10); texto(ctx, n, xl + 14, 15, { tam: 11 }); } });
 });
 function pintarTodo() {
-  seccionHoy(); notaHeroe(); titular(); seccionImpacto();
+  // cada página calcula solo lo que muestra
+  if (existe("#ahora")) seccionHoy();
+  if (existe("#nota-hero")) notaHeroe();
+  if (existe("#titular")) titular();
+  if (existe("#imp-stats")) seccionImpacto();
   $$(".esc-chips button").forEach((b) => b.classList.toggle("on", b.dataset.esc === estado.esc));
   $("#estres").hidden = estado.esc !== "estres";
   lienzos.forEach((l) => l.pintar());
-  tarjetasFuturo(); tarjetasRec();
+  if (existe("#stats")) tarjetasFuturo();
+  if (existe("#stats-rec")) tarjetasRec();
 }
 
 // ---------- validación y pie ----------
@@ -596,5 +605,5 @@ pintarTodo();
 const qs = new URLSearchParams(location.search);
 if (ESC[qs.get("esc")]) { estado.esc = qs.get("esc"); pintarTodo(); }
 const tramo = (qs.get("tramo") || "").split(",").map(Number);
-if (tramo.length === 2 && tramo.every(Number.isFinite)) new ResizeObserver((e, ro) => { if (heroe.w) { verTramo(tramo[0], tramo[1]); ro.disconnect(); } }).observe(heroe.c);
-else new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { reproducir(); io.disconnect(); } }).observe(heroe.c);
+if (!heroe.falta && tramo.length === 2 && tramo.every(Number.isFinite)) new ResizeObserver((e, ro) => { if (heroe.w) { verTramo(tramo[0], tramo[1]); ro.disconnect(); } }).observe(heroe.c);
+else if (!heroe.falta) new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { reproducir(); io.disconnect(); } }).observe(heroe.c);

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND66PHN2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El calor del Pacífico, mes a mes · Perú 2046</title>
+<meta name="description" content="156 años de datos y 400 futuros simulados para responder cada cuánto vuelve El Niño y si alcanzará el tiempo para adaptarse.">
+<meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
+<meta property="og:description" content="Octubre de 2026 fue el mes más caliente medido por NOAA en el Pacífico central. Datos de NOAA y 400 futuros simulados: cada cuánto vuelve, a quién golpea y qué pasa si la tendencia sigue.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unimauro.github.io/nino-2046/">
+<meta property="og:image" content="https://unimauro.github.io/nino-2046/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://unimauro.github.io/nino-2046/img/og.png">
+<meta name="theme-color" content="#f5f7f9">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
+<link rel="stylesheet" href="css/estilo.css?v=24">
+</head>
+
+
+<body>
+
+
+<button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button>
+
+
+
+<header class="hero corto">
+  <p class="sobre"><a href="index.html">← Perú 2046 · El Niño</a></p>
+  <h1>Mapa del calor</h1>
+  <p class="bajada">Cómo se mueve el agua caliente por el Pacífico, desde 1970 hasta futuros simulados, y a quién golpea.</p>
+</header>
+
+<nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html" aria-current="page">Mapa del calor</a><a href="datos.html">Datos e historia</a><a href="impacto.html">Impacto en el Perú</a></nav>
+<nav class="indice" aria-label="Secciones de esta página"><a href="#calor">Mapa del calor</a><a href="#como">Cómo ocurre</a><a href="#zonas">Zonas</a></nav>
+
+<main>
+
+<section id="calor">
+  <h2>El calor moviéndose, con datos reales</h2>
+  <p class="intro">Así se movió la masa de agua caliente, mes a mes. Celeste: mar normal; amarillo, naranja y rojo: más caliente; violeta: lo más intenso (+4 °C o más); azul profundo: más frío. Elige un gran Niño o recorre todo desde 1970, en el Pacífico o en todo el planeta, y superpone las zonas afectadas. Mira cómo el calor viaja de Asia hacia el Perú.</p>
+  <div class="fila-ctrl">
+    <span class="conmutador" id="calor-pest" role="tablist"><button data-p="eventos" class="on">Grandes Niños</button><button data-p="serie">Todo desde 1970</button></span>
+    <span class="conmutador" id="calor-vista"><button data-v="pacifico" class="on">Pacífico</button><button data-v="planeta">Planeta</button></span>
+    <button class="btn sec" id="calor-zonas" type="button">Zonas afectadas</button>
+  </div>
+  <div class="chips" id="calor-ev" aria-label="Elegir evento"></div>
+  <div class="futuro-calor" id="calor-fut" hidden>
+    <label class="interruptor"><input type="checkbox" id="calor-fut-on" checked> Seguir con un futuro simulado hasta 2100</label>
+    <div class="chips" id="calor-fut-esc" aria-label="Escenario del futuro simulado"><button data-e="tend">Si la tendencia sigue</button><button data-e="tend2">Tendencia acelerada ×2</button><button data-e="altas">Si sigue subiendo +17 %</button><button data-e="estres">Prueba de estrés +40 %</button></div>
+    <div class="fila-ctrl"><button class="btn sec" id="calor-fut-otro" type="button">Otro futuro</button><button class="btn" id="calor-fut-ir" type="button">▶ Ver desde hoy</button></div>
+    <p class="nota" id="calor-fut-res"></p>
+  </div>
+  <div class="chips" id="calor-saltos" hidden><button data-d="-1">◀ Niño fuerte anterior</button><button data-d="1">Siguiente Niño fuerte ▶</button></div>
+  <div class="lienzo-caja alto-calor" id="calor-caja"><canvas id="c-calor" aria-label="Mapa animado de la anomalía de temperatura del mar en el Pacífico tropical"></canvas><p class="cargando" id="calor-estado"></p></div>
+  <div class="lienzo-caja alto-serie"><canvas id="c-calor-serie" aria-label="Temperatura del Pacífico central y de la costa del Perú a lo largo del evento; toca para ir a un mes"></canvas></div>
+  <div class="leyenda-grad" id="calor-ley"></div>
+  <div class="fila-ctrl">
+    <button class="btn" id="calor-play">▶ Reproducir</button>
+    <label class="desliz"><span id="calor-fecha">mes</span> <input type="range" id="calor-mes" min="0" max="17" step="1" value="0" aria-label="Mes"></label>
+    <span class="conmutador mini" id="calor-modo"><button data-modo="anom" class="on">Anomalía</button><button data-modo="abs">Temperatura</button></span>
+    <span class="conmutador mini" id="calor-vel" aria-label="Velocidad"><button data-v="0.5">½×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="4">4×</button></span>
+    <button class="btn sec" id="calor-video">● Grabar video</button>
+  </div>
+  <p class="pie-diag" id="calor-texto"></p>
+  <p class="nota">Datos: NOAA ERSST v5, rejilla de 2°, anomalía contra el promedio 1991-2020 (dominio público). Es una reconstrucción suavizada: muestra el patrón de gran escala, no el detalle de la costa. La rejilla y la escala horizontal se estiran en pantallas angostas.</p>
+</section>
+
+<section id="como">
+  <h2>Cómo ocurre, paso a paso</h2>
+  <p class="intro">Un corte del Pacífico ecuatorial, de Indonesia a Piura. En un año normal los vientos alisios empujan el agua caliente hacia Asia y frente al Perú aflora agua fría. En un Niño los vientos se debilitan y el agua caliente regresa.</p>
+  <div class="chips" id="oc-pasos"></div>
+  <div class="lienzo-caja alto-oc"><canvas id="c-oceano" aria-label="Corte animado del Pacífico ecuatorial, de un año normal a El Niño"></canvas></div>
+  <p class="pie-diag" id="oc-texto" aria-live="polite"></p>
+  <div class="fila-ctrl">
+    <button class="btn" id="oc-auto">▶ Ver el proceso</button>
+    <label class="desliz">Normal <input type="range" id="oc-n" min="0" max="1" step="0.01" value="0" aria-label="De año normal a El Niño"> El Niño</label>
+  </div>
+  <p class="nota">Esquema ilustrativo: las temperaturas son valores típicos redondeados y las proporciones están exageradas para que se vea el mecanismo.</p>
+  <p class="nota">El índice <b>Niño 3.4</b> mide la temperatura del Pacífico central; el <b>Niño 1+2</b>, la del mar frente a Piura y Tumbes. No siempre suben juntos: en 2017 la costa se calentó sola (“Niño costero”) mientras el Pacífico central estaba neutro.</p>
+</section>
+
+<section id="zonas">
+  <h2>Dónde golpea</h2>
+  <p class="intro">El Niño no afecta a todos por igual ni de la misma forma: donde a unos les llueve de más, a otros les deja sin agua. Estas son las zonas con impacto documentado y lo que ya les pasó. Toca una zona o elígela en la lista. Arrastra para moverte y acércate con los botones, doble clic o pellizcando.</p>
+  <div class="conmutador" id="conm-mapa">
+    <button data-vista="mundo">Mundo</button>
+    <button data-vista="latam">Latinoamérica</button>
+    <button data-vista="peru">Perú</button>
+  </div>
+  <div class="lienzo-caja alto-mapa"><canvas id="c-mapa" aria-label="Mapa de zonas afectadas por El Niño"></canvas>
+    <div class="zoom-ctrl" id="mapa-zoom"><button data-z="0.6" aria-label="Acercar">＋</button><button data-z="1.6" aria-label="Alejar">－</button><button data-z="0" aria-label="Vista completa">⟲</button></div></div>
+  <div class="leyenda ley-mapa" id="zona-leyenda"></div>
+  <div class="chips" id="zona-lista"></div>
+  <article class="ficha" id="zona-ficha" aria-live="polite"></article>
+  <p class="nota" id="zona-nota"></p>
+</section>
+
+</main>
+
+<footer>
+  <p>Carlos Cárdenas Fernández · <a href="https://unimauro.github.io">unimauro.github.io</a> · Elaborado con apoyo de IA. Datos al <span id="f-fecha"></span>.</p>
+</footer>
+
+<script>
+(() => {
+  const b = document.getElementById("b-tema"), poner = (o) => { if (o) document.documentElement.dataset.tema = "oscuro"; else delete document.documentElement.dataset.tema; b.textContent = o ? "◐ Modo claro" : "◐ Modo oscuro"; b.setAttribute("aria-pressed", o); };
+  poner(document.documentElement.dataset.tema === "oscuro");
+  b.onclick = () => { const o = document.documentElement.dataset.tema !== "oscuro"; poner(o); try { localStorage.setItem("nino-tema", o ? "oscuro" : "claro"); } catch (e) {} };
+})();
+</script>
+
+<script type="module" src="js/oceano.js?v=24"></script>
+
+<script type="module" src="js/calor.js?v=24"></script>
+
+<script type="module" src="js/mapa.js?v=24"></script>
+
+<script type="module" src="js/asistente.js?v=24"></script>
+
+</body>
+</html>

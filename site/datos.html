@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND66PHN2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos, historia y método · Perú 2046</title>
+<meta name="description" content="156 años de datos y 400 futuros simulados para responder cada cuánto vuelve El Niño y si alcanzará el tiempo para adaptarse.">
+<meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
+<meta property="og:description" content="Octubre de 2026 fue el mes más caliente medido por NOAA en el Pacífico central. Datos de NOAA y 400 futuros simulados: cada cuánto vuelve, a quién golpea y qué pasa si la tendencia sigue.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unimauro.github.io/nino-2046/">
+<meta property="og:image" content="https://unimauro.github.io/nino-2046/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://unimauro.github.io/nino-2046/img/og.png">
+<meta name="theme-color" content="#f5f7f9">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
+<link rel="stylesheet" href="css/estilo.css?v=24">
+</head>
+
+
+<body>
+
+
+<button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button>
+
+
+
+<header class="hero corto">
+  <p class="sobre"><a href="index.html">← Perú 2046 · El Niño</a></p>
+  <h1>Datos e historia</h1>
+  <p class="bajada">Cada cuánto vuelve El Niño según los datos, si está aumentando, qué se advirtió y cómo se hizo esta página.</p>
+</header>
+
+<nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html" aria-current="page">Datos e historia</a><a href="impacto.html">Impacto en el Perú</a></nav>
+<nav class="indice" aria-label="Secciones de esta página"><a href="#respuesta">Cada cuánto</a><a href="#decadas">Décadas</a><a href="#reloj">Esperas</a><a href="#aumenta">¿Aumenta?</a><a href="#historia">¿Se advirtió?</a><a href="#ysi">¿Y si…?</a><a href="#costo">Costos</a><a href="#metodo">Método</a></nav>
+
+<main>
+
+<section id="respuesta">
+  <h2>La respuesta corta</h2>
+  <p class="intro">“Cada cuánto” depende de qué tan fuerte. Un Niño cualquiera llega cada 3 años; uno que rompe puentes, bastante menos. Promedios medidos desde 1950, cuando los datos son más confiables.</p>
+  <div class="conmutador" role="tablist" aria-label="Región">
+    <button class="on" data-reg="34" role="tab">Pacífico central</button>
+    <button data-reg="12" role="tab">Costa peruana</button>
+  </div>
+  <div class="tarjetas" id="tarjetas"></div>
+  <p class="nota" id="nota-reg"></p>
+</section>
+
+<section id="decadas">
+  <h2>Sucesos por década</h2>
+  <p class="intro">Cada círculo es un episodio de El Niño en el Pacífico central, ubicado en la década de su pico. Los rellenos ocurrieron; los huecos son <b>un</b> futuro simulado con el escenario que elijas.</p>
+  <div class="chips esc-chips"></div>
+  <div class="lienzo-caja alto-m"><canvas id="c-dec" aria-label="Episodios de El Niño por década desde 1870, con un futuro simulado hasta 2100"></canvas></div>
+  <div class="fila-ctrl">
+    <button class="btn b-otro2">Otro futuro</button>
+    <span class="leyenda"><i class="p n0"></i>Débil <i class="p n1"></i>Moderado <i class="p n2"></i>Fuerte <i class="p n3"></i>Muy fuerte</span>
+  </div>
+  <p class="detalle" id="det-dec">Toca un círculo para ver el episodio.</p>
+  <p class="nota" id="lista-fuertes"></p>
+</section>
+
+<section id="reloj">
+  <h2>No es un reloj</h2>
+  <p class="intro">Años de espera entre un Niño fuerte (o mayor) y el siguiente. Las barras son 40 000 años simulados con el escenario elegido; las marcas blancas, las esperas que realmente ocurrieron desde 1870.</p>
+  <div class="lienzo-caja alto-s"><canvas id="c-hist" aria-label="Distribución de los años de espera entre Niños fuertes"></canvas></div>
+  <p class="nota" id="nota-hist"></p>
+</section>
+
+<section id="aumenta">
+  <h2>¿Está aumentando la intensidad?</h2>
+  <p class="intro">Sí en los datos; la causa todavía no se puede probar con ellos. La línea roja mide qué tan fuertes son las oscilaciones del Pacífico central en ventanas de 30 años.</p>
+  <div class="lienzo-caja alto-s"><canvas id="c-sd" aria-label="Variabilidad del Niño 3.4 en ventanas de 30 años desde 1885"></canvas></div>
+  <p class="nota" id="nota-sd"></p>
+</section>
+
+<section id="historia">
+  <h2>¿Esto se advirtió hace décadas?</h2>
+  <p class="intro">En parte. La alarma temprana vino de las observaciones, no de los modelos.</p>
+  <ol class="linea">
+    <li><b>1990.</b> El IPCC reconoció que no podía responder: sus modelos aún no simulaban bien El Niño.</li>
+    <li><b>1996.</b> Trenberth y Hoar calcularon que el Niño largo de 1990-95 era de “una vez en 2 000 años” y plantearon la posibilidad de un vínculo con los gases de efecto invernadero.</li>
+    <li><b>1996-97.</b> Los modelos de la época no predijeron más Niños: uno no encontró cambio de frecuencia y otro, Niños algo más débiles.</li>
+    <li><b>1999.</b> Timmermann y otros publicaron el primer modelo con “condiciones tipo El Niño más frecuentes”. Otros modelos no lo confirmaron.</li>
+    <li><b>2001.</b> El IPCC advirtió lo que hoy se sostiene: aunque El Niño no cambie, sus lluvias y sequías serán más extremas.</li>
+    <li><b>2021.</b> El IPCC (AR6) considera con confianza media que El Niño varía más desde 1950, y con confianza baja que lo cause el ser humano. Los corales indican cerca de 25 % más variabilidad que antes de la industrialización.</li>
+  </ol>
+  <p class="nota">Fuentes leídas en el original o en su resumen oficial: IPCC FAR (1990), SAR (1995), TAR (2001) y AR6 (2021); Trenberth y Hoar (1996, 1997); Meehl y Washington (1996); Knutson, Manabe y Gu (1997); Timmermann et al. (1999); Grothe et al. (2020). Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/historia.md">docs/historia.md</a>.</p>
+</section>
+
+<section id="ysi">
+  <h2>La cifra que hay que vigilar: el mar frente a Piura en marzo</h2>
+  <p class="intro">¿Puede llegar a +8 o +10 °C? Lo que hace daño no es la anomalía sino la temperatura real del mar, y esa depende del mes. Elige una zona, un mes y una anomalía: la página te dice a qué temperatura real equivale y si alguna vez se midió algo así.</p>
+  <div class="chips" id="ysi-rap" aria-label="Casos rápidos">
+    <button data-caso="n12,9,5.3">Costa hoy (oct, +5.3)</button>
+    <button data-caso="n12,2,5.3">Si +5.3 llega a marzo</button>
+    <button data-caso="n12,2,8">Costa +8 en marzo</button>
+    <button data-caso="n34,10,8">Pacífico central +8</button>
+    <button data-caso="n34,10,10">Pacífico central +10</button>
+  </div>
+  <div class="conmutador" id="ysi-reg"><button data-reg="n12">Costa del Perú</button><button data-reg="n34">Pacífico central</button></div>
+  <div class="chips" id="ysi-mes" aria-label="Mes"></div>
+  <div class="estres"><label for="ysi-a">Anomalía: <b id="ysi-v">+5.3 °C</b></label><input type="range" id="ysi-a" min="0" max="10" step="0.1" value="5.3"></div>
+  <div class="lienzo-caja alto-ysi"><canvas id="c-ysi" aria-label="Temperatura real del mar implicada frente al récord medido"></canvas></div>
+  <div id="ysi-ver" aria-live="polite"></div>
+  <div class="tabla-caja" id="ysi-mod"></div>
+  <p class="nota"><b>Lo que dicen los Niños pasados:</b> la anomalía de la costa suele bajar al llegar el verano, pero la temperatura real sube. En 1997-98 pasó de +3.7 °C en diciembre a +1.9 °C en marzo, y aun así el mar llegó a 28.5 °C, el récord. Por eso la pregunta clave para 2027 no es si la anomalía sigue en +5, sino si el mar frente a Piura pasa de 28.5 °C en febrero o marzo. Eso lo pronostican el ENFEN y la NOAA, no esta página.</p>
+  <p class="nota">Temperaturas normales por mes y récords: NOAA CPC (OISST, 1982-2026), promedios de cada zona. Los umbrales de ~27 °C (costa) y ~28 °C (Pacífico central) son aproximados y referenciales. Ningún escenario publicado proyecta anomalías de +8 o +10 °C en el Pacífico central: en el modelo de esta página hace falta triplicar la energía del Pacífico para acercarse a +8.</p>
+</section>
+
+<section id="costo">
+  <h2>Lo que ya costó</h2>
+  <div class="costos">
+    <article><img src="img/nasa_topex_1997.jpg" alt="Anomalía del nivel del mar en el Pacífico, diciembre de 1997" loading="lazy">
+      <h3>1982-83 y 1997-98</h3>
+      <p>El PBI peruano cayó 10.4 % en 1983 (BCRP). En 1997-98 el Perú perdió US$ 3 500 millones, más de 4.5 % de su PBI, y la Comunidad Andina US$ 7 543 millones (CAF, 2000).</p>
+      <small>Imagen: NASA/JPL-Caltech y CNES, TOPEX/Poseidon. Dominio público.</small></article>
+    <article><img src="img/piura2017_aerea.jpg" alt="Vista aérea de Piura inundada en 2017" loading="lazy">
+      <h3>2017, Niño costero</h3>
+      <p>285 453 damnificados y 1 454 051 afectados (INDECI, informe preliminar), 879 distritos en emergencia, 493 puentes colapsados y 6 428 km de vías destruidas. El plan de reconstrucción se presupuestó en S/ 25 655 millones.</p>
+      <small>Foto: Ministerio de Defensa del Perú, CC BY 2.0.</small></article>
+    <article><img src="img/piura2017_inundacion.jpg" alt="Calles inundadas en Piura, marzo de 2017" loading="lazy">
+      <h3>El costo que no se ve</h3>
+      <p>Callahan y Mankin (2023) estiman que el ingreso global perdido en los cinco años posteriores fue de US$ 4.1 billones tras 1982-83 y US$ 5.7 billones tras 1997-98 (billón = 10¹²). Es una estimación discutida: Liu et al. (2023) calculan US$ 2.1 billones para 1997-98.</p>
+      <small>Foto: Ministerio de Defensa del Perú, CC BY 2.0.</small></article>
+  </div>
+  <p class="nota">Seguimiento del evento 2026-27 en tiempo real (avisos, quebradas, caudales): <a href="https://unimauro.github.io/observatorio-ambiental-peruano/#/nino">Observatorio Ambiental Peruano</a>.</p>
+</section>
+
+<section id="metodo">
+  <h2>Cómo se hizo y qué no dice</h2>
+  <ol class="pasos">
+    <li><b>Datos</b><span>Temperatura del mar HadISST, 1870-2026, y NOAA CPC para los últimos meses</span></li>
+    <li><b>Sin calentamiento</b><span>Anomalía contra una climatología móvil de 31 años</span></li>
+    <li><b>Eventos</b><span>≥ 0.5 °C durante 5 meses; categoría según el pico</span></li>
+    <li><b>Modelo</b><span>Oscilador de recarga con ruido, calibrado a 1950-2025</span></li>
+    <li><b>Futuros</b><span>400 corridas desde el último mes observado, por escenario</span></li>
+  </ol>
+  <div class="tabla-caja"><table id="t-valid"></table></div>
+  <ul class="limites">
+    <li><b>Es un modelo estadístico, no un modelo climático.</b> Reproduce el ritmo y la intensidad observados de El Niño; no simula la atmósfera ni el océano.</li>
+    <li><b>Los escenarios futuros son supuestos, no proyecciones.</b> Subimos la variabilidad del modelo 9 % y 17 %, y la bajamos 9 %. La mayoría de modelos climáticos proyecta un Pacífico entre 10 y 15 % más variable este siglo (Cai et al. 2021, 2022), pero el IPCC (AR6) concluye que no hay consenso y algunos estudios proyectan menos variabilidad (Wengel et al. 2021; Callahan et al. 2021). Lo que el IPCC sí considera muy probable es que las lluvias asociadas a El Niño sean más variables.</li>
+    <li><b>El “doble de Niños extremos” de otros estudios mide otra cosa.</b> Cai et al. (2014) cuentan Niños con lluvias extremas en el Pacífico oriental. Esta página cuenta Niños por temperatura en el Pacífico central. No son comparables.</li>
+    <li><b>El cambio se aplica de golpe desde 2027.</b> En los modelos climáticos llega de a pocos a lo largo del siglo. Para 2046, los escenarios exageran; léalos como “qué pasaría si”.</li>
+    <li><b>La prueba de estrés no es una proyección.</b> Sirve para ver cuánta energía extra haría falta para llegar a un Niño fuerte cada pocos años.</li>
+    <li><b>La costa peruana no se simula aparte.</b> El modelo es del Pacífico central. Los Niños costeros como 1925 o 2017 pueden ocurrir sin él, así que el riesgo para Piura es algo mayor que el que aquí se cuenta. No hay proyección confiable de su frecuencia: un estudio proyecta más eventos (Peng et al. 2019) y un preprint de 2025 proyecta menos, pero con más lluvia por evento.</li>
+    <li><b>Antes de 1950 hay pocas mediciones.</b> Eventos como 1925 aparecen más débiles de lo que fueron. Los índices se recalcularon aquí y pueden diferir en décimas del ICEN (ENFEN) y del índice relativo que la NOAA usa desde febrero de 2026, que descuenta el calentamiento de otra manera.</li>
+    <li><b>Intensidad no es daño.</b> El daño depende de dónde vive la gente y de cómo está construida la infraestructura; 2017 fue débil en el índice y devastador en tierra.</li>
+  </ul>
+  <p class="nota">Fuentes: Rayner et al. (2003), HadISST, vía NOAA Physical Sciences Laboratory · Jin (1997), <i>J. Atmos. Sci.</i> 54 · Cai et al. (2014), <i>Nature Climate Change</i> 4 · Cai et al. (2021), <i>Nat. Rev. Earth Environ.</i> 2 · Cai et al. (2022), <i>Nature Climate Change</i> 12 · Wengel et al. (2021) y Callahan et al. (2021), <i>Nature Climate Change</i> 11 · Peng et al. (2019), <i>Nature Communications</i> 10 · IPCC AR6 WG1 (2021) · Liu et al. (2023), <i>Nature Communications</i> 14 · INDECI (2017) · Callahan y Mankin (2023), <i>Science</i> 380 · CAF (2000) · BCRP · IGP · ENFEN. Código y datos: <a href="https://github.com/unimauro/nino-2046">github.com/unimauro/nino-2046</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Carlos Cárdenas Fernández · <a href="https://unimauro.github.io">unimauro.github.io</a> · Elaborado con apoyo de IA. Datos al <span id="f-fecha"></span>.</p>
+</footer>
+
+<script>
+(() => {
+  const b = document.getElementById("b-tema"), poner = (o) => { if (o) document.documentElement.dataset.tema = "oscuro"; else delete document.documentElement.dataset.tema; b.textContent = o ? "◐ Modo claro" : "◐ Modo oscuro"; b.setAttribute("aria-pressed", o); };
+  poner(document.documentElement.dataset.tema === "oscuro");
+  b.onclick = () => { const o = document.documentElement.dataset.tema !== "oscuro"; poner(o); try { localStorage.setItem("nino-tema", o ? "oscuro" : "claro"); } catch (e) {} };
+})();
+</script>
+
+<script type="module" src="js/app.js?v=24"></script>
+
+<script type="module" src="js/ysi.js?v=24"></script>
+
+<script type="module" src="js/asistente.js?v=24"></script>
+
+</body>
+</html>

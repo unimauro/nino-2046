@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND66PHN2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impacto en el Perú: producción, educación, empleo e ingreso · Perú 2046</title>
+<meta name="description" content="156 años de datos y 400 futuros simulados para responder cada cuánto vuelve El Niño y si alcanzará el tiempo para adaptarse.">
+<meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
+<meta property="og:description" content="Octubre de 2026 fue el mes más caliente medido por NOAA en el Pacífico central. Datos de NOAA y 400 futuros simulados: cada cuánto vuelve, a quién golpea y qué pasa si la tendencia sigue.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unimauro.github.io/nino-2046/">
+<meta property="og:image" content="https://unimauro.github.io/nino-2046/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://unimauro.github.io/nino-2046/img/og.png">
+<meta name="theme-color" content="#f5f7f9">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
+<link rel="stylesheet" href="css/estilo.css?v=24">
+</head>
+
+
+<body>
+
+
+<button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button>
+
+
+
+<header class="hero corto">
+  <p class="sobre"><a href="index.html">← Perú 2046 · El Niño</a></p>
+  <h1>Impacto en el Perú</h1>
+  <p class="bajada">Qué le hace El Niño a la producción, la educación, el empleo y el ingreso, según los Niños ya ocurridos, y qué implicaría cada escenario.</p>
+</header>
+
+<nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html">Datos e historia</a><a href="impacto.html" aria-current="page">Impacto en el Perú</a></nav>
+<nav class="indice" aria-label="Secciones de esta página"><a href="#impacto">Impacto</a><a href="#descargas">Descargas</a></nav>
+
+<main>
+
+<section id="impacto">
+  <h2>¿Qué le hace El Niño al Perú?</h2>
+  <p class="intro">Cuatro dimensiones del riesgo, con lo que ya pasó en 1982-83, 1997-98, 2017 y 2023. Cada cifra lleva su fuente y su estado: verificado, referencial o sin dato.</p>
+  <div class="conmutador" id="imp-dim" role="tablist"></div>
+  <div id="imp-cont" aria-live="polite"><p class="nota">Cargando datos de impacto…</p></div>
+  <div id="imp-esc-socio"></div>
+</section>
+
+<section id="descargas">
+  <h2>Descargas: informes y videos</h2>
+  <p class="intro">Un informe en PDF por cada escenario y videos listos para compartir. Los escenarios son supuestos, no pronósticos; cada PDF lo dice en la portada.</p>
+  <div class="descargas">
+    <a class="desc" href="pdf/hoy.pdf" download><b>El Niño 2026-27, hoy</b><span>PDF · situación y cifras con su fuente</span></a>
+    <a class="desc" href="pdf/escenario-hist.pdf" download><b>Promedio 1950-2025</b><span>PDF · escenario base</span></a>
+    <a class="desc" href="pdf/escenario-tend.pdf" download><b>Si la tendencia sigue</b><span>PDF · escenario por defecto</span></a>
+    <a class="desc" href="pdf/escenario-tend2.pdf" download><b>Tendencia acelerada ×2</b><span>PDF · escenario alarmista</span></a>
+    <a class="desc" href="pdf/escenario-cat.pdf" download><b>Catastrófico</b><span>PDF · un Niño fuerte cada 3-4 años</span></a>
+    <a class="desc" href="pdf/escenario-cat2.pdf" download><b>Catastrófico hasta 2060</b><span>PDF · y luego baja</span></a>
+    <a class="desc video" href="video/pacifico-1970-2026.mp4" download><b>Video: el Pacífico 1970-2026</b><span>MP4 · 16:9</span></a>
+    <a class="desc video" href="video/nino-2026-vertical.mp4" download><b>Video: El Niño 2026-27</b><span>MP4 · vertical para WhatsApp</span></a>
+    <a class="desc video" href="video/comparacion-1997-2026.mp4" download><b>Video: 1997-98 frente a 2026</b><span>MP4 · 16:9</span></a>
+    <a class="desc video" href="video/planeta-1970-2026.mp4" download><b>Video: el planeta 1970-2026</b><span>MP4 · 16:9</span></a>
+  </div>
+  <p class="nota">Si un archivo todavía no está disponible, el enlace no descargará nada: los informes y videos se generan con los datos más recientes y se publican por partes.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Carlos Cárdenas Fernández · <a href="https://unimauro.github.io">unimauro.github.io</a> · Elaborado con apoyo de IA. Datos al <span id="f-fecha"></span>.</p>
+</footer>
+
+<script>
+(() => {
+  const b = document.getElementById("b-tema"), poner = (o) => { if (o) document.documentElement.dataset.tema = "oscuro"; else delete document.documentElement.dataset.tema; b.textContent = o ? "◐ Modo claro" : "◐ Modo oscuro"; b.setAttribute("aria-pressed", o); };
+  poner(document.documentElement.dataset.tema === "oscuro");
+  b.onclick = () => { const o = document.documentElement.dataset.tema !== "oscuro"; poner(o); try { localStorage.setItem("nino-tema", o ? "oscuro" : "claro"); } catch (e) {} };
+})();
+</script>
+
+<script type="module" src="js/impacto.js?v=24"></script>
+
+<script type="module" src="js/asistente.js?v=24"></script>
+
+</body>
+</html>

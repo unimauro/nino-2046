@@ -1,0 +1,126 @@
+"""Divide el sitio en páginas livianas a partir de site/index.html (fuente única de las secciones).
+
+Uso: ~/.venvs/nino-2046/bin/python etl/paginas.py
+Lee site/fuente.html (si no existe, lo crea copiando el index.html actual) y escribe:
+  index.html   Inicio: simulaciones primero (gráfico principal, futuros, catastrófico, recuperación), hoy y conclusión
+  mapa.html    Cómo ocurre, mapa del calor y zonas afectadas
+  datos.html   Cada cuánto, décadas, esperas, intensidad, historia, ¿y si?, costos y método
+  impacto.html Impacto productivo, educación, empleo e ingreso (sección propia) + descargas
+Cada página carga solo el JavaScript que usa.
+"""
+import re
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+FUENTE = SITE / "fuente.html"
+if not FUENTE.exists():
+    FUENTE.write_text((SITE / "index.html").read_text())
+src = FUENTE.read_text()
+
+head = src[: src.index("<body>")]
+cuerpo = src[src.index("<body>") + len("<body>"): src.index("<main>")]
+hero = cuerpo[cuerpo.index('<header class="hero">'): cuerpo.index("</header>") + len("</header>")]
+boton_tema = cuerpo[: cuerpo.index('<header class="hero">')]
+pie = src[src.index("<footer>"): src.index("</footer>") + len("</footer>")]
+tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
+secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
+VERSION = "24"
+
+PAGINAS = {
+    "index.html": {
+        "titulo": "¿Cada cuánto vuelve El Niño? · Perú 2046",
+        "hero": True,
+        "secciones": ["futuros", "catastrofe", "recuperar", "ahora", "conclusion", "descargas"],
+        "js": ["app"],
+    },
+    "mapa.html": {
+        "titulo": "El calor del Pacífico, mes a mes · Perú 2046",
+        "secciones": ["calor", "como", "zonas"],
+        "js": ["oceano", "calor", "mapa"],
+        "intro": ("Mapa del calor", "Cómo se mueve el agua caliente por el Pacífico, desde 1970 hasta futuros simulados, y a quién golpea."),
+    },
+    "datos.html": {
+        "titulo": "Datos, historia y método · Perú 2046",
+        "secciones": ["respuesta", "decadas", "reloj", "aumenta", "historia", "ysi", "costo", "metodo"],
+        "js": ["app", "ysi"],
+        "intro": ("Datos e historia", "Cada cuánto vuelve El Niño según los datos, si está aumentando, qué se advirtió y cómo se hizo esta página."),
+    },
+    "impacto.html": {
+        "titulo": "Impacto en el Perú: producción, educación, empleo e ingreso · Perú 2046",
+        "secciones": ["impacto", "descargas"],
+        "js": ["impacto"],
+        "intro": ("Impacto en el Perú", "Qué le hace El Niño a la producción, la educación, el empleo y el ingreso, según los Niños ya ocurridos, y qué implicaría cada escenario."),
+    },
+}
+
+SECCIONES_EXTRA = {
+    "descargas": '''<section id="descargas">
+  <h2>Descargas: informes y videos</h2>
+  <p class="intro">Un informe en PDF por cada escenario y videos listos para compartir. Los escenarios son supuestos, no pronósticos; cada PDF lo dice en la portada.</p>
+  <div class="descargas">
+    <a class="desc" href="pdf/hoy.pdf" download><b>El Niño 2026-27, hoy</b><span>PDF · situación y cifras con su fuente</span></a>
+    <a class="desc" href="pdf/escenario-hist.pdf" download><b>Promedio 1950-2025</b><span>PDF · escenario base</span></a>
+    <a class="desc" href="pdf/escenario-tend.pdf" download><b>Si la tendencia sigue</b><span>PDF · escenario por defecto</span></a>
+    <a class="desc" href="pdf/escenario-tend2.pdf" download><b>Tendencia acelerada ×2</b><span>PDF · escenario alarmista</span></a>
+    <a class="desc" href="pdf/escenario-cat.pdf" download><b>Catastrófico</b><span>PDF · un Niño fuerte cada 3-4 años</span></a>
+    <a class="desc" href="pdf/escenario-cat2.pdf" download><b>Catastrófico hasta 2060</b><span>PDF · y luego baja</span></a>
+    <a class="desc video" href="video/pacifico-1970-2026.mp4" download><b>Video: el Pacífico 1970-2026</b><span>MP4 · 16:9</span></a>
+    <a class="desc video" href="video/nino-2026-vertical.mp4" download><b>Video: El Niño 2026-27</b><span>MP4 · vertical para WhatsApp</span></a>
+    <a class="desc video" href="video/comparacion-1997-2026.mp4" download><b>Video: 1997-98 frente a 2026</b><span>MP4 · 16:9</span></a>
+    <a class="desc video" href="video/planeta-1970-2026.mp4" download><b>Video: el planeta 1970-2026</b><span>MP4 · 16:9</span></a>
+  </div>
+  <p class="nota">Si un archivo todavía no está disponible, el enlace no descargará nada: los informes y videos se generan con los datos más recientes y se publican por partes.</p>
+</section>''',
+    "impacto": '''<section id="impacto">
+  <h2>¿Qué le hace El Niño al Perú?</h2>
+  <p class="intro">Cuatro dimensiones del riesgo, con lo que ya pasó en 1982-83, 1997-98, 2017 y 2023. Cada cifra lleva su fuente y su estado: verificado, referencial o sin dato.</p>
+  <div class="conmutador" id="imp-dim" role="tablist"></div>
+  <div id="imp-cont" aria-live="polite"><p class="nota">Cargando datos de impacto…</p></div>
+  <div id="imp-esc-socio"></div>
+</section>''',
+}
+
+NAV_PAGINAS = [("index.html", "Inicio y simulaciones"), ("mapa.html", "Mapa del calor"), ("datos.html", "Datos e historia"), ("impacto.html", "Impacto en el Perú")]
+
+
+def nav(actual, secciones):
+    pags = "".join(f'<a href="{p}"{" aria-current=\"page\"" if p == actual else ""}>{n}</a>' for p, n in NAV_PAGINAS)
+    nombres = {"futuros": "Futuros", "catastrofe": "¿Catastrófico?", "recuperar": "Recuperación", "ahora": "Hoy", "conclusion": "Conclusión",
+               "descargas": "Descargas", "calor": "Mapa del calor", "como": "Cómo ocurre", "zonas": "Zonas", "respuesta": "Cada cuánto",
+               "decadas": "Décadas", "reloj": "Esperas", "aumenta": "¿Aumenta?", "historia": "¿Se advirtió?", "ysi": "¿Y si…?", "costo": "Costos",
+               "metodo": "Método", "impacto": "Impacto"}
+    anclas = "".join(f'<a href="#{s}">{nombres.get(s, s)}</a>' for s in secciones)
+    return f'''<nav class="paginas" aria-label="Páginas">{pags}</nav>
+<nav class="indice" aria-label="Secciones de esta página">{anclas}</nav>'''
+
+
+def construir(nombre, cfg):
+    h = re.sub(r"<title>.*?</title>", f"<title>{cfg['titulo']}</title>", head)
+    h = re.sub(r'href="(css/estilo\.css)\?v=\d+"', rf'href="\1?v={VERSION}"', h)
+    partes = [h, "<body>", boton_tema]
+    if cfg.get("hero"):
+        partes.append(hero)
+    else:
+        t, d = cfg["intro"]
+        partes.append(f'''<header class="hero corto">
+  <p class="sobre"><a href="index.html">← Perú 2046 · El Niño</a></p>
+  <h1>{t}</h1>
+  <p class="bajada">{d}</p>
+</header>''')
+    partes.append(nav(nombre, cfg["secciones"]))
+    partes.append("<main>")
+    for s in cfg["secciones"]:
+        partes.append(SECCIONES_EXTRA.get(s) or secciones[s])
+    partes.append("</main>")
+    partes.append(pie)
+    partes.append(tema_js)
+    for j in cfg["js"]:
+        partes.append(f'<script type="module" src="js/{j}.js?v={VERSION}"></script>')
+    partes.append(f'<script type="module" src="js/asistente.js?v={VERSION}"></script>')
+    partes.append("</body>\n</html>\n")
+    (SITE / nombre).write_text("\n\n".join(partes))
+    print(nombre, len(cfg["secciones"]), "secciones")
+
+
+for n, c in PAGINAS.items():
+    construir(n, c)
