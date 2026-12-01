@@ -258,3 +258,22 @@ footer { padding-bottom: 80px; }
 .apoya { flex: none; text-decoration: none; font-size: 0.78rem; font-weight: 700; color: #742284; border: 1px solid #74228466; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
 html[data-tema="oscuro"] .apoya { color: #e9a8f5; border-color: #e9a8f566; }
 @media (max-width: 520px) { .apoya span { display: none; } .apoya { padding: 4px 8px; } }
+
+/* «Me preguntan»: escala de intensidad */
+.escala-caja { margin-top: 22px; padding: 16px; border: 1px solid var(--borde); border-left: 4px solid var(--n3); border-radius: 12px; background: var(--panel); }
+.escala-pre { margin: 0; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--acento); }
+.escala-caja h3 { margin: 4px 0 10px; font-size: 1.2rem; }
+.escala-tit { margin: 16px 0 6px; font-size: 0.82rem; font-weight: 700; color: var(--tinta); }
+.escala { position: relative; height: 34px; margin-bottom: 26px; border-radius: 8px; overflow: visible; }
+.escala span { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); background: var(--c); color: #1a1200; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; }
+.escala span:first-child { border-radius: 8px 0 0 8px; } .escala span:nth-child(5) { border-radius: 0 8px 8px 0; }
+.escala { margin-top: 40px; }
+.escala i { position: absolute; left: calc(var(--x) * 1%); top: -36px; bottom: 0; border-left: 2px solid var(--tinta); font-style: normal; font-size: 0.7rem; font-weight: 700; color: var(--tinta); padding-left: 4px; white-space: nowrap; line-height: 1; }
+.escala i.izq { border-left: 0; border-right: 2px solid var(--tinta); padding: 0 4px 0 0; transform: translateX(-100%); }
+.escala i.fila2 { top: -18px; }
+.escala i.hoy { border-color: #7c3aed; color: #7c3aed; }
+html[data-tema="oscuro"] .escala i.hoy { color: #d8b4fe; border-color: #d8b4fe; }
+.escala-ejes { position: relative; height: 16px; margin-top: -20px; margin-bottom: 4px; }
+.escala-ejes b { position: absolute; left: calc(var(--x) * 1%); transform: translateX(-50%); font-size: 0.68rem; font-weight: 500; color: var(--tenue); white-space: nowrap; }
+.escala-ejes b:last-child { transform: translateX(-100%); }
+@media (max-width: 520px) { .escala span { font-size: 0.6rem; } .escala-ejes b:nth-child(odd):not(:last-child) { display: none; } }

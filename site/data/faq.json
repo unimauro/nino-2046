@@ -113,7 +113,7 @@
    ],
    "respuesta": "En el Pacífico central la página usa el pico de la anomalía trimestral: débil desde +0.5 °C, moderado desde +1.0, fuerte desde +1.5 y muy fuerte desde +2.0 °C; un evento cuenta si pasa +0.5 °C durante 5 meses. Para la costa (Niño 1+2) usa 0.4 / 1.0 / 1.7 / 3.0 °C, al estilo del ICEN de 2012, y llama extraordinario al de +3.0 °C o más; es una aproximación, porque el ENFEN cambió en 2024 a categorías por percentiles.",
    "fuente": "Página («La respuesta corta» y «Método»)",
-   "enlace": "datos.html#respuesta"
+   "enlace": "datos.html#escala"
   },
   {
    "id": "hoy",
@@ -1649,6 +1649,77 @@
    "respuesta": "Solo sé de El Niño y de esta página. Para sismos y tsunamis consulta las fuentes oficiales del Perú, como el IGP y el INDECI.",
    "fuente": "Alcance del asistente",
    "enlace": "index.html"
+  },
+  {
+   "id": "unidad-medida",
+   "pregunta": "¿En qué unidad se mide si un Niño es fuerte?",
+   "variantes": [
+    "cuál es la unidad de medida de El Niño",
+    "cómo se mide la intensidad",
+    "qué mide el índice",
+    "en qué se mide El Niño",
+    "grados de qué",
+    "en qué se mide el niño",
+    "cómo definimos fuerte"
+   ],
+   "palabras": [
+    "unidad",
+    "medida",
+    "mide",
+    "mido",
+    "grados",
+    "celsius",
+    "anomalia",
+    "intensidad",
+    "indice"
+   ],
+   "respuesta": "En grados Celsius de anomalía: cuánto más caliente está el mar que lo normal para ese mes del año, promediado en una zona fija del océano y en 3 meses. No es la temperatura del agua ni la lluvia. Ejemplo: si lo normal en octubre son 26.8 °C en el Pacífico central y el mar está a 30 °C, la anomalía es +3.2 °C. En el Pacífico central: débil desde +0.5, moderado desde +1.0, fuerte desde +1.5 y muy fuerte desde +2.0 °C.",
+   "fuente": "NOAA CPC (ONI); convención de categorías de uso común",
+   "enlace": "datos.html#escala"
+  },
+  {
+   "id": "quien-decide",
+   "pregunta": "¿Quién decide si un Niño es fuerte o extraordinario?",
+   "variantes": [
+    "quién clasifica El Niño",
+    "es oficial la categoría fuerte",
+    "qué dice el ENFEN sobre la magnitud",
+    "NOAA dice fuerte"
+   ],
+   "palabras": [
+    "quien",
+    "decide",
+    "oficial",
+    "clasifica",
+    "enfen",
+    "noaa",
+    "magnitud",
+    "extraordinario",
+    "categoria"
+   ],
+   "respuesta": "NOAA declara El Niño con su índice ONI del Pacífico central; la escala débil-moderado-fuerte-muy fuerte es una convención muy usada, no una categoría oficial de NOAA. En el Perú, el ENFEN clasifica la magnitud del Niño costero (región Niño 1+2); desde 2024 lo hace por percentiles. La escala de la costa de esta página (0.4 / 1.0 / 1.7 / 3.0 °C) es una aproximación al ICEN de 2012, no la oficial.",
+   "fuente": "NOAA CPC; ENFEN",
+   "enlace": "datos.html#escala"
+  },
+  {
+   "id": "fuerte-vs-dano",
+   "pregunta": "¿Un Niño fuerte siempre hace más daño?",
+   "variantes": [
+    "fuerte significa más daño",
+    "un niño fuerte hace más daño siempre",
+    "2015 fue fuerte pero no pasó nada"
+   ],
+   "palabras": [
+    "fuerte",
+    "significa",
+    "siempre",
+    "mas",
+    "dano",
+    "intensidad"
+   ],
+   "respuesta": "No. «Fuerte» describe el calor del mar, no el daño. 2015-16 fue muy fuerte en el Pacífico central y casi no golpeó al Perú; en 2017, el Niño costero causó enormes daños sin que hubiera Niño en el Pacífico central. Para la costa importa la temperatura real del mar frente al norte, sobre todo si pasa de unos 27 °C en el verano.",
+   "fuente": "NOAA OISST; esta página",
+   "enlace": "datos.html#escala"
   }
  ]
 }

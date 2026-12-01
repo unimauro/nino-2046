@@ -94,6 +94,33 @@
   </div>
   <div class="tarjetas" id="tarjetas"></div>
   <p class="nota" id="nota-reg"></p>
+
+  <div class="escala-caja" id="escala">
+    <p class="escala-pre">Me preguntan</p>
+    <h3>¿Qué es un Niño «fuerte»? ¿En qué se mide?</h3>
+    <ul class="linea">
+      <li><b>La unidad son grados Celsius de anomalía:</b> cuánto más caliente está el mar que lo normal para ese mes del año. No es la temperatura del agua, ni la lluvia, ni el daño. Si lo normal en octubre son 26.8 °C y el mar está a 30 °C, la anomalía es +3.2 °C.</li>
+      <li><b>Se mide en una zona fija del océano,</b> promediando todo el mar de esa caja: el <b>Pacífico central</b> (Niño 3.4, el que usa el mundo) o la <b>costa del Perú y Ecuador</b> (Niño 1+2, el que usa el ENFEN).</li>
+      <li><b>Se promedia en 3 meses</b> para no confundir un mes raro con un Niño, y para contar como Niño debe pasar de +0.5 °C durante al menos 5 meses seguidos. La categoría la da el pico de ese promedio.</li>
+    </ul>
+    <p class="escala-tit">Pacífico central (Niño 3.4), pico del promedio de 3 meses</p>
+    <div class="escala" role="img" aria-label="Escala: débil desde +0.5 °C, moderado desde +1.0, fuerte desde +1.5, muy fuerte desde +2.0. 2015-16 llegó a +2.6, 1997-98 a +2.4 y 2026 a +3.1.">
+      <span style="--a:0;--b:12.5;--c:#e2e8f0">normal</span><span style="--a:12.5;--b:25;--c:#fde68a">débil</span><span style="--a:25;--b:37.5;--c:#fb923c">moderado</span><span style="--a:37.5;--b:50;--c:#ef4444">fuerte</span><span style="--a:50;--b:100;--c:#d8b4fe">muy fuerte</span>
+      <i class="izq" style="--x:60">1997-98 +2.4</i><i class="fila2" style="--x:65">2015-16 +2.6</i><i class="hoy" style="--x:77.5">2026 +3.1</i>
+    </div>
+    <div class="escala-ejes"><b style="--x:12.5">+0.5</b><b style="--x:25">+1.0</b><b style="--x:37.5">+1.5</b><b style="--x:50">+2.0</b><b style="--x:75">+3.0</b><b style="--x:100">+4.0 °C</b></div>
+    <p class="escala-tit">Costa del Perú (Niño 1+2), escala aproximada al estilo del ICEN</p>
+    <div class="escala" role="img" aria-label="Escala de la costa: débil desde +0.4 °C, moderado desde +1.0, fuerte desde +1.7, extraordinario desde +3.0. 2026 llegó a +5.0.">
+      <span style="--a:0;--b:6.7;--c:#e2e8f0"></span><span style="--a:6.7;--b:16.7;--c:#fde68a">débil</span><span style="--a:16.7;--b:28.3;--c:#fb923c">moder.</span><span style="--a:28.3;--b:50;--c:#ef4444">fuerte</span><span style="--a:50;--b:100;--c:#d8b4fe">extraordinario</span>
+      <i class="hoy" style="--x:83.3">2026 +5.0</i>
+    </div>
+    <div class="escala-ejes"><b style="--x:6.7">+0.4</b><b style="--x:16.7">+1.0</b><b style="--x:28.3">+1.7</b><b style="--x:50">+3.0</b><b style="--x:100">+6.0 °C</b></div>
+    <ul class="linea">
+      <li><b>«Fuerte» habla del calor del mar, no del daño.</b> 2015-16 fue muy fuerte en el Pacífico central y casi no golpeó al Perú; en 2017, el Niño costero causó enormes daños sin que hubiera Niño en el Pacífico central. Por eso esta página mira las dos zonas y, para la costa, también la temperatura real del mar.</li>
+      <li><b>¿Quién lo decide?</b> NOAA declara El Niño con su índice ONI (Niño 3.4); la escala débil-moderado-fuerte-muy fuerte es una convención muy usada, no una categoría oficial de NOAA. En el Perú, el ENFEN clasifica la magnitud del Niño costero; desde 2024 lo hace por percentiles, así que la escala de la costa de esta página es una aproximación.</li>
+      <li><b>Las cifras cambian un poco según la fuente:</b> 2026 es +3.1 °C en el índice de esta página, +3.25 °C en el dato mensual de NOAA de octubre y menos en el ONI, que promedia otros meses. Todas dicen lo mismo: es el más intenso medido en el Pacífico central.</li>
+    </ul>
+  </div>
 </section>
 
 <section id="como">
@@ -213,7 +240,7 @@
   <div class="lienzo-caja alto-l"><canvas id="c-lluvia" aria-label="Sesenta futuros simulados con sus episodios de El Niño entre 2027 y 2100"></canvas></div>
   <div class="tarjetas" id="stats"></div>
   <div class="tabla-caja"><table id="t-picos"></table></div>
-  <p class="nota"><b>¿Por qué los Niños futuros no superan al de 2026?</b> Porque 2026 es un récord, y un récord es por definición raro: si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes sean parecidos a los de 1982, 1997 o 2015, no más fuertes. Para que cada Niño sea más fuerte que el anterior hace falta que el Pacífico siga volviéndose más variable con los años. Eso es lo que muestra el escenario <b>“Si la tendencia sigue”</b>: compara la tabla con el resto.</p>
+  <p class="nota"><b>¿Por qué los Niños futuros no superan al de 2026?</b> Porque 2026 es un récord, y un récord es por definición raro: si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes sean parecidos a los de 1982, 1997 o 2015, no más fuertes. Para que cada Niño sea más fuerte que el anterior hace falta que el Pacífico siga volviéndose más variable con los años. Eso es lo que muestra el escenario <b>“Si la tendencia sigue”</b>: compara la tabla con el resto. <a href="datos.html#escala">¿Qué es un Niño «fuerte» y en qué se mide? →</a></p>
 </section>
 
 <section id="verano">
