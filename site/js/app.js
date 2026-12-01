@@ -621,7 +621,7 @@ function seccionCaminos() {
     ${fila("Un Niño fuerte cada…", `${f1(hoyF)} años`, (v) => `${f1(v.cadaF)} años`)}
     ${fila("Un Niño muy fuerte cada…", `${f1(hoyMF)} años`, (v) => `${f1(v.cadaMF)} años`)}
     ${fila("Dos o más muy fuertes en esos 20 años", "—", (v) => pct(v.p2))}
-    ${fila("El Niño más fuerte de esos 20 años (mediana)", "+2.6 °C (2015-16)", (v) => `+${f1(v.pico)} °C`)}
+    ${fila("El Niño más fuerte de esos 20 años (mediana)", `+${f1(Math.max(...ob.map((e) => e.pico)))} °C (2026)`, (v) => `+${f1(v.pico)} °C`)}
     <tr><td>Calentamiento global sobre 1850-1900 (IPCC)</td><td>+1.1 °C (2011-2020)</td><td>${IPCC.nada["hacia 2050"]}</td><td>${IPCC.nada["hacia 2070"]}</td><td>${IPCC.cambia["hacia 2050"]}</td><td>${IPCC.cambia["hacia 2070"]}</td></tr>`;
   const n50 = V.nada[0], c50 = V.cambia[0], n70 = V.nada[1], c70 = V.cambia[1];
   $("#caminos-frase").innerHTML = `Hacia 2050 los dos caminos se parecen: un Niño muy fuerte cada <b>${f1(n50.cadaMF)}</b> años si no se hace nada y cada <b>${f1(c50.cadaMF)}</b> si el mundo cambia (antes: cada ${f1(hoyMF)}). Hacia 2070 se separan: cada <b>${f1(n70.cadaMF)}</b> frente a cada <b>${f1(c70.cadaMF)}</b>, y el planeta estaría ${IPCC.nada["hacia 2070"].split(" ")[0]} frente a ${IPCC.cambia["hacia 2070"].split(" ")[0]} hacia fin de siglo: cada Niño golpearía sobre un mar y un aire mucho más calientes.`;
