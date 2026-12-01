@@ -29,7 +29,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "48"
+VERSION = "49"
 
 PAGINAS = {
     "index.html": {
@@ -84,7 +84,9 @@ SECCIONES_EXTRA = {
     "riesgo": '''<section id="riesgo">
   <h2>Mapa de riesgo 2026-27: qué región, cuándo y qué ayuda</h2>
   <p class="intro">El Niño no golpea igual en todo el Perú ni al mismo tiempo: lluvias e inundaciones en la costa norte de enero a abril, sequía en la sierra sur de diciembre a marzo, dengue después de las lluvias y ríos muy bajos en la Amazonía hacia fines de 2027. Elige un mes y un peligro, y toca una región para ver qué ayuda planificar.</p>
+  <div class="fila-ctrl"><span class="conmutador" id="riesgo-vista"><button data-v="dep" class="on">Por región</button><button data-v="dist">Por distrito (CENEPRED)</button></span><button class="btn sec" id="riesgo-zoom" type="button">Acercar a la región</button><span class="nota" id="riesgo-estado"></span></div>
   <div class="chips mini" id="riesgo-meses" aria-label="Mes"></div>
+  <div class="chips" id="riesgo-pd" aria-label="Peligro por distrito" hidden></div>
   <div class="chips" id="riesgo-peligros" aria-label="Peligro"></div>
   <div class="riesgo-grid">
     <div class="lienzo-caja riesgo-mapa" id="riesgo-caja"><canvas id="c-riesgo" aria-label="Mapa del Perú por departamento coloreado según el nivel de riesgo del mes elegido"></canvas></div>
@@ -94,9 +96,10 @@ SECCIONES_EXTRA = {
     </div>
   </div>
   <div class="riesgo-ley" id="riesgo-ley"></div>
+  <div id="riesgo-lista"></div>
   <div id="riesgo-lecciones"></div>
   <details class="r-como"><summary>Cómo se calculó cada nivel</summary><ul class="linea" id="riesgo-reglas"></ul>
-  <p class="nota">Es una síntesis propia de proyecciones de esta página y de advertencias publicadas, no el pronóstico oficial. Para decisiones: ENFEN, SENAMHI, CENEPRED e INDECI. Por ahora el mapa es por departamento; el detalle por distrito se está preparando con los escenarios de riesgo de CENEPRED. Acciones y programas: fuentes oficiales (CENEPRED, INDECI, MEF, ENFEN, OPS/OMS, Defensoría) y, donde se indica, prensa. Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/plan_ayuda.md">docs/plan_ayuda.md</a>.</p></details>
+  <p class="nota">Es una síntesis propia de proyecciones de esta página y de advertencias publicadas, no el pronóstico oficial. Para decisiones: ENFEN, SENAMHI, CENEPRED e INDECI. La vista por región es una síntesis propia por mes. La vista por distrito usa los escenarios de riesgo de CENEPRED: lluvias asociadas a El Niño (junio 2026), lluvias de enero a marzo de 2027 (octubre 2026), déficit hídrico 2026-27 y heladas y friaje (2024), con población 2020 y pobreza 2018 del INEI. Límites distritales del INEI 2025. Un escenario de riesgo no es un pronóstico de daño. Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/riesgo_distritos.md">docs/riesgo_distritos.md</a>. Acciones y programas: fuentes oficiales (CENEPRED, INDECI, MEF, ENFEN, OPS/OMS, Defensoría) y, donde se indica, prensa. Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/plan_ayuda.md">docs/plan_ayuda.md</a>.</p></details>
 </section>''',
     "impacto": '''<section id="impacto">
   <h2>¿Qué le hace El Niño al Perú?</h2>

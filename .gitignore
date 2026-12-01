@@ -4,3 +4,6 @@ data/raw/zonas/*.pdf
 data/audio_crudo/
 data/video_master/
 data/tmp_narrar/
+# riesgo_distritos: descargas >20 MB (ver docs/riesgo_distritos.md para URLs)
+data/raw/distritos/fen_lluvias_13_excel.zip
+data/raw/distritos/inei_mapa_pobreza_2018_Libro.pdf
