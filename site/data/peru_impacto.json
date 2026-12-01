@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "titulo": "Perú: qué se rompe en cada gran Niño y cuánto tarda la recuperación",
+    "actualizado": "2026-11-30",
+    "estados": {
+      "verificado": "cifra leída en la fuente primaria u oficial enlazada",
+      "referencial": "cifra leída en una fuente secundaria (prensa, repositorio) o solo vista citada; no se abrió el documento original",
+      "sin_dato": "no se pudo leer la cifra en ninguna fuente; valor null"
+    },
+    "advertencias": [
+      "Las cifras de daños no son comparables entre eventos: cambian la fuente (CEPAL, CAF, INDECI), la fecha de corte y la categoría (destruido, dañado, afectado).",
+      "Para 1982-83 las cifras físicas disponibles son solo de Tumbes, Piura y Lambayeque (INP, citado por El Peruano).",
+      "Para 1997-98 las cifras físicas vienen de los cuadros de costos de la CAF (km y puentes a rehabilitar o reconstruir), no de un censo de daños.",
+      "Para 2023 solo hay un corte parcial de INDECI (17-abr-2023) que mezcla la temporada de lluvias, el ciclón Yaku y El Niño costero.",
+      "Las caídas del PBI de 1983 y 1998 también tienen otras causas (crisis de deuda en 1983; crisis asiática y rusa en 1998). No se atribuyen enteras a El Niño.",
+      "Los datos de daños de 2017 no salen de un análisis de atribución (lo advierte el propio IGP)."
+    ]
+  },
+  "eventos": [
+    {
+      "evento": "1982-83",
+      "carreteras_km": 1685,
+      "puentes": 36,
+      "viviendas_destruidas": null,
+      "viviendas_afectadas": 15245,
+      "colegios": null,
+      "salud": null,
+      "cultivos_ha": 113000,
+      "danos_usd_millones": 3283,
+      "danos_nota": "US$ de 1998, estimación CAF sobre cifras CEPAL; Andina lo da como 11.6 % del PBI de 1983",
+      "departamentos": ["Tumbes", "Piura", "Lambayeque"],
+      "nota": "Cifras físicas solo para Tumbes, Piura y Lambayeque (Diagnóstico del Programa Integral de Rehabilitación y Reconstrucción, INP). 1.33 millones de personas afectadas en el país. Carreteras 'destruidas', puentes 'dañados', viviendas 'afectadas', cultivos 'afectados'.",
+      "fuente": "El Peruano (2016), citando al INP; CAF (2000) cuadro III.2.1-6 para el monto",
+      "url": "https://www.elperuano.pe/noticia/38870-historia-deel-nino",
+      "estado": "referencial"
+    },
+    {
+      "evento": "1997-98",
+      "carreteras_km": 4017,
+      "puentes": 47,
+      "viviendas_destruidas": null,
+      "viviendas_afectadas": null,
+      "colegios": 2873,
+      "salud": 557,
+      "cultivos_ha": 204191,
+      "danos_usd_millones": 3500,
+      "danos_nota": "1,612 directos + 1,888 indirectos; más del 4.5 % del PIB de 1997 (CAF)",
+      "departamentos": ["Piura", "La Libertad", "Lambayeque", "Ica", "Tumbes"],
+      "nota": "Carreteras: 1,944 km asfaltados a rehabilitar + 2,073 km asfaltados a reconstruir (CAF cuadro V.3.4-1); además 15,414 km de caminos secundarios y vecinales a rehabilitar y 18,891 km de 'caminos varios' a reconstruir. Puentes: 12 a rehabilitar + 35 a reconstruir. Colegios: centros escolares anegados, destruidos o dañados. Salud: establecimientos con daños. Cultivos: 204,191 ha afectadas o perdidas (73,047 perdidas). Viviendas: la CAF da solo montos (S/ 625 millones), no número. El BCRP (2014), citando a CAF/INEI/MTC, da 146 puentes y 6.4 mil km de carreteras afectados (no leído en el original: referencial).",
+      "fuente": "CAF (2000). El Fenómeno El Niño 1997-1998: memoria, retos y soluciones. Vol. V: Perú",
+      "url": "https://dipecholac.net/docs/files/996-publicacion-caf-peru-nino-97-98.pdf",
+      "estado": "verificado"
+    },
+    {
+      "evento": "2017",
+      "carreteras_km": 6428,
+      "puentes": 493,
+      "viviendas_destruidas": null,
+      "viviendas_afectadas": 49000,
+      "colegios": 3703,
+      "salud": 1159,
+      "cultivos_ha": null,
+      "danos_usd_millones": 3000,
+      "danos_nota": "Pérdidas económicas estimadas por el BCRP, 1.6 % del PBI (citado por Andina, referencial). Costo de reconstrucción de infraestructura pública: US$ 7,712 millones (D.S. 091-2017-PCM, según IGP).",
+      "departamentos": ["Piura", "Lambayeque", "La Libertad", "Áncash", "Tumbes", "Lima", "Ica"],
+      "nota": "1,644,879 personas afectadas. 'km de carreteras y vías rurales destruidas'; 'viviendas afectadas o dañadas' (49,000). El conteo de INDECI cambia según la fecha de corte: el Congreso (7-ago-2017) mostraba 489 puentes y 4,391 km de carreteras destruidos más 3,956 km de caminos rurales. Andina habla de 65,950 casas colapsadas (no verificado). 879 distritos en emergencia: no se pudo leer en fuente (sin_dato). Departamentos: los de mayor cartera de reconstrucción (ARCC/ANIN), no un ranking de daños.",
+      "fuente": "IGP, ficha de interpretación de Venkateswaran et al. (2023) PLOS ONE, con datos de INDECI y D.S. 091-2017-PCM",
+      "url": "https://cienciaclimatica.igp.gob.pe/interpretaciones/1939548589/descargar-docx",
+      "estado": "verificado"
+    },
+    {
+      "evento": "2023",
+      "carreteras_km": null,
+      "puentes": null,
+      "viviendas_destruidas": 6197,
+      "viviendas_inhabitables": 11807,
+      "colegios": null,
+      "salud": null,
+      "cultivos_ha": null,
+      "danos_usd_millones": null,
+      "departamentos": ["Piura", "Tumbes", "Lambayeque", "La Libertad"],
+      "nota": "Corte INDECI al 17-abr-2023 (temporada de lluvias completa: El Niño costero + ciclón Yaku): 6,197 viviendas destruidas, 11,807 inhabitables, 280,000 personas afectadas. No se encontró un balance final oficial de infraestructura.",
+      "fuente": "Andina, 17-abr-2023, citando a INDECI",
+      "url": "https://andina.pe/agencia/noticia-emergencia-lluvias-84-muertos-y-mas-47000-damnificados-dejan-eventos-naturales-936808.aspx",
+      "estado": "referencial"
+    }
+  ],
+  "reconstruccion": [
+    {
+      "evento": "1982-83",
+      "programa": "Programa Integral de Rehabilitación y Reconstrucción de las Zonas Afectadas (INP)",
+      "monto": null,
+      "inicio": "1983",
+      "avance": null,
+      "fecha_avance": null,
+      "nota": "Solo consta que el INP elaboró un diagnóstico; no se halló monto ni duración.",
+      "fuente": "El Peruano (2016)",
+      "url": "https://www.elperuano.pe/noticia/38870-historia-deel-nino",
+      "estado": "sin_dato"
+    },
+    {
+      "evento": "1997-98",
+      "programa": "CEREN (Comité Ejecutivo para la Reconstrucción de El Niño), D.S. 028-98-PCM del 24-jun-1998",
+      "monto": "US$ 610 millones (plan 1998-2000)",
+      "inicio": "1998-06-24",
+      "avance": "Plan presentado en agosto de 1998 para ejecutarse en tres años (1998-2000); al cerrar el estudio de la CAF la reconstrucción 'estaba en marcha'. Algunas obras de urgencia fueron dañadas otra vez por las crecidas del verano de 1999.",
+      "fecha_avance": "2000",
+      "nota": "No se encontró una fecha de cierre del CEREN ni un porcentaje final de ejecución.",
+      "fuente": "CAF (2000), Vol. V Perú, cap. VI.3",
+      "url": "https://dipecholac.net/docs/files/996-publicacion-caf-peru-nino-97-98.pdf",
+      "estado": "verificado"
+    },
+    {
+      "evento": "2017",
+      "programa": "Plan Integral para la Reconstrucción con Cambios (PIRCC), D.S. 091-2017-PCM; ejecutado por la ARCC",
+      "monto": "S/ 25,655.49 millones (presupuesto global asignado)",
+      "inicio": "2017",
+      "avance": "37.4 % ejecutado (S/ 9,602.13 millones) a cuatro años de iniciado",
+      "fecha_avance": "2021-04",
+      "fuente": "Contraloría General de la República, citada por El Comercio (5-abr-2021)",
+      "url": "https://elcomercio.pe/economia/peru/reconstruccion-con-cambios-solo-tiene-avance-del-374-por-que-la-demora-en-su-ejecucion-ncze-noticia/",
+      "estado": "referencial"
+    },
+    {
+      "evento": "2017",
+      "programa": "ARCC: cierre de gestión",
+      "monto": "S/ 26,277 millones de 'inversión ejecutada' según la propia ARCC",
+      "inicio": "2017",
+      "avance": "7,840 intervenciones culminadas en 13 regiones; la ARCC se extinguió el 31-dic-2023 y su cartera pasó a la ANIN",
+      "fecha_avance": "2023-12-19",
+      "nota": "Cifra autoinformada; supera el monto del plan, por lo que no debe leerse como 'plan terminado' (en 2024 la ANIN recibió obras pendientes por S/ 20,519 millones). La extinción el 31-dic-2023 consta en el dictamen del PL 13644/2025-PE.",
+      "fuente": "ARCC, nota de prensa en gob.pe; Congreso, dictamen PL 13644/2025-PE",
+      "url": "https://www.gob.pe/institucion/rcc/noticias/888127-autoridad-para-la-reconstruccion-con-cambios-entrega-7-840-intervenciones-culminadas",
+      "estado": "verificado"
+    },
+    {
+      "evento": "2017",
+      "programa": "Cartera de reconstrucción heredada por la ANIN",
+      "monto": "S/ 20,519 millones por ejecutar en 9 departamentos",
+      "inicio": "2024-01-01",
+      "avance": "Las dos obras más grandes con 0 % de ejecución física; 19 proyectos con menos de 70 % de avance en diseño; drenajes de Sullana, Talara y Paita con 0 % de obra",
+      "fecha_avance": "2024-05",
+      "fuente": "El Comercio, reproducido por PPU Legal (24-may-2024)",
+      "url": "https://ppulegal.com/actualidad-legal/que-avance-tienen-las-obras-de-la-reconstruccion-que-pasaron-a-cargo-de-la-anin/",
+      "estado": "referencial"
+    },
+    {
+      "evento": "2017",
+      "programa": "Auditoría de la Contraloría a obras Gobierno a Gobierno del PIRCC",
+      "monto": "32 obras: S/ 843 millones contratados → S/ 2,029 millones al cierre comercial (+140.7 %)",
+      "inicio": "2020",
+      "avance": "Plazo acumulado previsto 4,414 días; real 19,093 días (+332.6 %). Son 32 de las 141 inversiones G2G del plan.",
+      "fecha_avance": "2026-07",
+      "fuente": "Contraloría, citada por El Comercio (20-jul-2026) e Infomercado (22-jul-2026)",
+      "url": "https://elcomercio.pe/lima/contraloria-detecta-32-obras-que-variaron-su-costo-y-plazo-de-ejecucion-noticia/",
+      "estado": "referencial"
+    }
+  ],
+  "macro": [
+    {
+      "evento": "1982-83",
+      "indicador": "PBI real, variación % 1983",
+      "valor": -10.4,
+      "nota": "El PBI real (S/ 2007) pasó de 176,507 millones (1982) a 158,136 (1983) y no superó el nivel de 1982 hasta 1986 (182,981). También pesó la crisis de la deuda.",
+      "fuente": "BCRPData, series PM04863AA y PM05000AA",
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04863AA/json/1981/1986",
+      "estado": "verificado"
+    },
+    {
+      "evento": "1997-98",
+      "indicador": "PBI real, variación % 1998",
+      "valor": -0.4,
+      "nota": "Tras +6.5 % en 1997. El nivel de 1997 se superó en 1999. La CAF suma El Niño y la crisis Asia/Rusia. Daños de El Niño: más del 4.5 % del PIB de 1997 (CAF).",
+      "fuente": "BCRPData, serie PM04863AA; CAF (2000)",
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PM04863AA/json/1996/1999",
+      "estado": "verificado"
+    },
+    {
+      "evento": "2017",
+      "indicador": "Efecto de El Niño costero en el crecimiento del PBI (pp)",
+      "valor": null,
+      "nota": "El −1.5 pp del deck previo no se pudo leer en una fuente del BCRP (sitio bloqueado a descargas automáticas). La Memoria 2017 del BCRP atribuye la caída del crecimiento (4.0 % → 2.5 %) a El Niño costero y a Lava Jato juntos. El MEF estimó −0.8 pp por El Niño y luego −1.2 pp (El Comercio, solo visto en titular). Andina cita al BCRP: pérdidas de US$ 3,000 millones, 1.6 % del PBI.",
+      "fuente": "BCRP Memoria 2017 (vista en resumen de búsqueda); El Comercio; Andina",
+      "url": "https://www.bcrp.gob.pe/docs/Publicaciones/Memoria/2017/memoria-bcrp-2017-1.pdf",
+      "estado": "sin_dato"
+    },
+    {
+      "evento": "2023",
+      "indicador": "Efecto de El Niño costero en el crecimiento del PBI (pp)",
+      "valor": -1.1,
+      "nota": "El BCRP (RI dic-2023, reproducido en RI set-2025, recuadro 2) atribuye −1.1 pp a El Niño costero dentro de choques que sumaron −2.7 pp. Visto solo en resumen de búsqueda; el PDF del BCRP no se pudo abrir. PBI 2023: −0.35 % (BCRPData, verificado).",
+      "fuente": "BCRP, Reporte de Inflación diciembre 2023, recuadro 1; RI setiembre 2025, recuadro 2",
+      "url": "https://www.bcrp.gob.pe/docs/Publicaciones/Reporte-Inflacion/2025/setiembre/reporte-de-inflacion-setiembre-2025-recuadro-2.pdf",
+      "estado": "referencial"
+    },
+    {
+      "evento": "persistencia",
+      "indicador": "Años que dura la pérdida de crecimiento tras un Niño fuerte",
+      "valor": 5,
+      "nota": "Callahan y Mankin (2023, Science 380:1064-1069): en los trópicos el crecimiento queda 'delayed for at least five years'; sus datos sugieren que la caída 'could last as long as 14 years, if not longer'. En 2003 el PBI de Perú e Indonesia era más de 10 % menor que sin los Niños de 1982-83 y 1997-98. Otro estudio (Liu et al. 2023) da menos de la mitad de la pérdida global de 1997-98: el resultado no es consenso.",
+      "fuente": "Dartmouth News (18-may-2023), sobre Callahan y Mankin (2023)",
+      "url": "https://home.dartmouth.edu/news/2023/05/years-after-el-nino-global-economy-loses-trillions",
+      "estado": "verificado"
+    },
+    {
+      "evento": "persistencia_peru",
+      "indicador": "Reducción acumulada del crecimiento del PBI per cápita de Perú a 1, 3 y 5 años de un Niño (pp)",
+      "valor": [-1.94, -4.48, -6.21],
+      "nota": "Visto solo en el resumen de la ficha IICA que cita a Callahan y Mankin (2023); la página no cargó sin JavaScript.",
+      "fuente": "IICA, ficha de evidencia 2677",
+      "url": "https://paesa.iica.int/es/evidences-2677-",
+      "estado": "referencial"
+    }
+  ],
+  "frases": [
+    {
+      "texto": "Cuatro años después de El Niño costero de 2017, la reconstrucción solo había ejecutado el 37 % de su presupuesto.",
+      "sustento": "Contraloría vía El Comercio, abr-2021 (referencial)"
+    },
+    {
+      "texto": "En 2024, siete años después, todavía quedaban S/ 20,500 millones en obras por hacer, y las dos más grandes no habían empezado.",
+      "sustento": "El Comercio vía PPU Legal, may-2024 (referencial)"
+    },
+    {
+      "texto": "En las obras que revisó la Contraloría, la reconstrucción tardó cuatro veces lo previsto: 19,093 días en vez de 4,414.",
+      "sustento": "Contraloría vía El Comercio, jul-2026 (referencial)"
+    },
+    {
+      "texto": "Si un Niño fuerte llegara cada 3 o 4 años, el siguiente caería antes de terminar de reconstruir el anterior.",
+      "sustento": "Inferencia: reconstrucción de 2017 abierta 7-9 años después frente a un ciclo supuesto de 3-4 años"
+    },
+    {
+      "texto": "En 1983 la economía cayó 10.4 % y tardó tres años en volver a su tamaño anterior (también pesó la crisis de la deuda).",
+      "sustento": "BCRPData (verificado)"
+    },
+    {
+      "texto": "Según Callahan y Mankin, tras un Niño fuerte el crecimiento de países como el Perú sigue frenado al menos cinco años; con golpes cada 3-4 años, el freno no se soltaría nunca.",
+      "sustento": "Dartmouth/Science 2023 (verificado) + inferencia; su magnitud es discutida (Liu et al. 2023)"
+    },
+    {
+      "texto": "Cada gran Niño reciente destruyó miles de kilómetros de vías y cientos de puentes; en 2017, 6,428 km y 493 puentes.",
+      "sustento": "IGP con datos de INDECI (verificado)"
+    }
+  ]
+}

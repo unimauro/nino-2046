@@ -1,0 +1,748 @@
+{
+ "meta": {
+  "descripcion": "Costos e impactos por país y por evento El Niño en la costa pacífica de América, para el escenario 'un Niño fuerte cada 3-4 años'. Cada cifra lleva fuente; null significa que no se encontró o no se pudo leer.",
+  "generado": "2026-11-30",
+  "estados": {
+   "verificado": "la cifra se leyó en la fuente indicada (PDF o página) durante esta revisión",
+   "referencial": "la cifra se vio citada por otra fuente (prensa, artículo, buscador) o no se pudo abrir el original",
+   "sin_dato": "no se encontró una cifra utilizable"
+  },
+  "criterio_impacto": "alto: daños >= ~2 % del PIB, o >= 100 muertos, o >= 500 mil afectados/damnificados en el país; moderado: impacto nacional documentado pero menor (p. ej. 0,3-2 % del PIB o decenas de muertos); bajo: impacto menor o casi normal; sin_dato: no hay base para clasificar. En Centroamérica 2015-16 el impacto humanitario fue alto aunque el costo en % del PIB sea bajo.",
+  "nota_dolares": "No mezclar años: CAF (2000) expresa 1997-98 en US$ corrientes de 1997-98 y re-expresa 1982-83 en US$ de 1998 (Perú Cuadro III.2.1-6; Ecuador Cuadro III.2.1-4). CEPAL/Bitrán (1998) usa US$ de 1987 para 1982-83. Peru 2017 en US$ de 2017. Para sumar o comparar hay que llevar todo a un mismo año con el IPC de EE. UU. (BLS CPI-U); esa conversión no está hecha aquí.",
+  "probabilidad_impacto_alto_en_ninos_muy_fuertes": {
+   "eventos_considerados": [
+    "1982-83",
+    "1997-98",
+    "2015-16"
+   ],
+   "PER": "2/3",
+   "ECU": "2/3",
+   "COL": "0/2 con dato (1982-83 sin dato); nunca alto en la costa pacífica",
+   "CHL": "0/3",
+   "GTM/SLV/HND/NIC": "0/2 con dato en costo; 2015-16 alto en lo humanitario",
+   "PAN/CRI/MEX": "sin datos suficientes"
+  }
+ },
+ "paises": [
+  {
+   "iso3": "PER",
+   "nombre": "Perú",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": 3283,
+     "anio_dolares": 1998,
+     "pct_pib": 7,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": 380,
+     "impacto": "alto",
+     "fuente": "CAF (2000) Las lecciones de El Niño. Perú, Cuadro III.2.1-6 (p. 54-55) y texto cap. III.2.1 ('representaron cerca del 7% del PIB'); muertos: OPS (2000) Crónicas de desastres: Fenómeno El Niño 1997-1998, cap. 5, Cuadro 1",
+     "url": "https://scioteca.caf.com/bitstream/handle/123456789/676/Las%20lecciones%20de%20El%20Ni%C3%B1o.Per%C3%BA.pdf",
+     "estado": "verificado",
+     "nota": "Daños re-expresados por CAF en US$ de 1998 a partir de CEPAL (1984) E/CEPAL/G.1274. El 7 % es 'cerca del 7 % del PIB' (texto CAF). Otra fuente (French y Mechler 2017, citada en ISET 2018, Tabla 1) da 512 muertos y 1,27 millones de afectados (referencial). CEPAL/Bitrán (1998, LC/MEX/R.641) atribuye al Perú el 57 % de ~US$3.970 M de 1987 para Bolivia+Ecuador+Perú.",
+     "afectados_referencial": 1270000,
+     "muertos_alternativo": 512
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": 3500,
+     "anio_dolares": 1998,
+     "pct_pib": 4.5,
+     "damnificados": 531104,
+     "afectados": null,
+     "muertos": 354,
+     "impacto": "alto",
+     "fuente": "CAF (2000) Las lecciones de El Niño. Perú, Cuadro III.2.1-6 y texto ('más del 4,5% del PIB de 1997', Cuadro III.2.1-5); Jovel (CAF) en EIRD Informa n.º 1 (2001): US$3.498 M; muertos: OPS (2000) cap. 5, Cuadro 1 (acumulado al 30-abr-1998)",
+     "url": "https://scioteca.caf.com/bitstream/handle/123456789/676/Las%20lecciones%20de%20El%20Ni%C3%B1o.Per%C3%BA.pdf",
+     "estado": "verificado",
+     "nota": "El 4,5 % es un mínimo ('más del 4,5 %'). Damnificados 531.104: dato provisto por el equipo (INDECI-CEPIG 2015), no reverificado aquí. Jovel/EIRD da US$3.498 M para el mismo cálculo. French y Mechler (vía ISET 2018) dan 366 muertos y 0,53 M afectados.",
+     "muertos_alternativo": 366
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": 1100,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": 16000,
+     "afectados": 410000,
+     "muertos": 24,
+     "impacto": "bajo",
+     "fuente": "Martínez, Hernández y Costa (2017) 'Evolución, vulnerabilidad e impactos económicos y sociales de El Niño 2015-2016 en América Latina', Investigaciones Geográficas 68: 65-78 (CIIFEN), sección 3.3",
+     "url": "https://redalyc.org/jatsRepo/176/17653923004/html/index.html",
+     "estado": "referencial",
+     "nota": "Los US$1.100 M son una estimación de APESEG (aseguradoras) citada por el artículo; no se pudo leer la fuente original ni el año de los dólares. Coherente con norte del Perú casi normal (Cai et al. 2020). Impacto bajo frente a 1983/1998."
+    },
+    {
+     "evento": "2017 (Niño costero)",
+     "danos_usd_millones": 3124,
+     "anio_dolares": 2017,
+     "pct_pib": 1.6,
+     "damnificados": 285453,
+     "afectados": 1454051,
+     "muertos": 162,
+     "impacto": "alto",
+     "fuente": "Daños: Macroconsult (2017) vía El Comercio, US$3.124 M ≈1,6 % del PBI; rango ISET (2018) Tabla 1: '~3 to 9 billion (in 2017 USD)'; muertos: ISET (2018) p. 1 (162 muertos, >1,5 M afectados, con base INDECI)",
+     "url": "https://elcomercio.pe/economia/negocios/danos-nino-us-3-124-millones-macroconsult-408266-noticia/",
+     "estado": "referencial",
+     "nota": "Cifra de daños de consultora (prensa), no de CEPAL/CAF. Rango ISET: 3.000-9.000 M US$ de 2017. Damnificados/afectados: dato del equipo (INDECI, informe preliminar), no reverificado aquí. Muertos 162: verificado en ISET (2018), que cita INDECI.",
+     "danos_rango_usd_millones": [
+      3000,
+      9000
+     ],
+     "url_rango": "https://i-s-e-t.org/wp-content/uploads/Learning-from-El-Nino-Costero-2017-Opportunities-for-building-resilience-in-Peru.pdf"
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "BCRP, Reporte de Inflación setiembre 2025, Recuadro 2 (vía resumen de buscador): el Niño costero 2023 restó ~1,1 p.p. al crecimiento del PBI de 2023",
+     "url": "https://www.bcrp.gob.pe/docs/Publicaciones/Reporte-Inflacion/2025/setiembre/reporte-de-inflacion-setiembre-2025-recuadro-2.pdf",
+     "estado": "referencial",
+     "nota": "No se pudo abrir el PDF (bloqueo del sitio). No es un costo en US$ sino un efecto en crecimiento. Sin cifra consolidada de daños, damnificados ni muertos para el evento."
+    }
+   ]
+  },
+  {
+   "iso3": "ECU",
+   "nombre": "Ecuador",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": 1051,
+     "anio_dolares": 1998,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": 220,
+     "impacto": "alto",
+     "fuente": "CAF (2000) Las lecciones de El Niño. Ecuador, Cuadro III.2.1-4 (comparativo 1982-83 vs 1997-98, US$ de 1998); muertos: OPS (2000) cap. 5, Cuadro 1",
+     "url": "https://dipecholac.net/docs/files/995-publicacion-caf-ecuador-nino-97-98.pdf",
+     "estado": "verificado",
+     "nota": "Cifra CEPAL 1984 re-expresada por CAF en US$ de 1998. % del PIB no consignado por país en lo leído (CEPAL/Bitrán 1998 indica ~10 % del PIB para los tres países andinos en conjunto, 1983). La evaluación CEPAL de febrero de 1983 (E/CEPAL/IN.26) daba 165 M interinos, superada por la final."
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": 2882,
+     "anio_dolares": 1998,
+     "pct_pib": 14.58,
+     "damnificados": 20738,
+     "afectados": 31691,
+     "muertos": 208,
+     "impacto": "alto",
+     "fuente": "CAF (2000) Las lecciones de El Niño. Ecuador, cap. III.2.1 (texto: US$2.882 M, 29 % directos) y Cuadro II.2.2-1 (14,58 % del PIB); Jovel/EIRD 2001 (14,6 % del PIB); muertos: OPS (2000) cap. 5, Cuadro 1 (al 30-abr-1998)",
+     "url": "https://dipecholac.net/docs/files/995-publicacion-caf-ecuador-nino-97-98.pdf",
+     "estado": "verificado",
+     "nota": "US$ corrientes de 1997-98 (CAF los usa como US$ de 1998 en su comparativo). Damnificados/afectados y 244 muertos: SGR Ecuador (2023) Plan de acción ante El Niño, cap. 6, citando CAF 2000 (referencial; la SGR da 17 % del PIB, distinto del 14,58 % del cuadro CAF).",
+     "muertos_alternativo": 244
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": 3.5,
+     "anio_dolares": 2016,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": 27000,
+     "muertos": null,
+     "impacto": "bajo",
+     "fuente": "Martínez et al. (2017) Investigaciones Geográficas 68, sección 3.3 (citando SGR al 30-may-2016)",
+     "url": "https://redalyc.org/jatsRepo/176/17653923004/html/index.html",
+     "estado": "referencial",
+     "nota": "US$3,5 M solo sector agropecuario; ~27 mil personas afectadas. El terremoto de abril de 2016 no es atribuible a El Niño."
+    },
+    {
+     "evento": "2017 (Niño costero)",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "Sin balance oficial consolidado encontrado (solo SGR, informe de situación 24-feb-2017: 7 fallecidos, 2.525 familias afectadas, vía buscador)",
+     "url": "https://files.eluniverso.com/archivos/2017/02/informe_de_situacion_-_etapa_invernal_-24022017_11h00_vbh.pdf",
+     "estado": "sin_dato",
+     "nota": "Clasificación 'moderado' es provisional; faltan cifras de cierre."
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": 3786,
+     "afectados": 199006,
+     "muertos": 15,
+     "impacto": "bajo",
+     "fuente": "SGR Ecuador, SITREP de cierre por lluvias con influencia ENOS 01-12-2023 al 08-05-2024",
+     "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2024/05/SITREP-de-Cierre-por-Lluvias-con-influencia-ENOS-01122023-al-08052024-rv2-1.pdf",
+     "estado": "verificado",
+     "nota": "Sin cifra de daños en US$. 44.857 viviendas afectadas, 334 destruidas."
+    }
+   ]
+  },
+  {
+   "iso3": "COL",
+   "nombre": "Colombia",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "UNGRD (2014) Plan Nacional de Contingencia FEN 2014-2015, cap. 2: menciona el evento sin cifras",
+     "url": "https://portal.gestiondelriesgo.gov.co/Documents/Fenomeno-del-Nino/0.PNC%20FEN%202014-2015_final.pdf",
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": 564,
+     "anio_dolares": 1998,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": 3,
+     "impacto": "moderado",
+     "fuente": "Jovel (CAF) en EIRD Informa n.º 1 (2001): US$564 M; UNGRD (2014) Plan Nacional de Contingencia, cap. 2.1 citando CAF (2000) vol. III: US$563,5 M, 'cerca del 1% del PIB nacional de 1998'; muertos: OPS (2000) cap. 5, Cuadro 1",
+     "url": "https://www.eird.org/esp/revista/No1_2001/pagina22.htm",
+     "estado": "verificado",
+     "nota": "pct_pib en null a propósito: CAF dice 'menos que el 1 % del PIB de 1997' y UNGRD 'cerca del 1 % del PIB de 1998'. 90 % fueron costos indirectos (US$507,7 M). El daño fue por SEQUÍA en las regiones Andina y Caribe; en la costa del Pacífico El Niño trae excedentes de lluvia (UNGRD). Para un escenario de la costa pacífica, el costo atribuible es mucho menor y no está cuantificado."
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": 0.6,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "DNP vía prensa (El Tiempo): ~COP 3,1 billones en sectores productivos ≈0,6 % del PIB de 2015",
+     "url": "https://www.eltiempo.com/vida/medio-ambiente/fenomeno-de-el-nino-los-devastadores-efectos-que-colombia-vivio-en-anos-anteriores-768995",
+     "estado": "referencial",
+     "nota": "No se leyó el informe del DNP. Impacto por sequía, incendios (UNGRD: 4.299 incendios, 108.900 ha) y desabastecimiento de agua; no costero-pacífico."
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin balance oficial consolidado (según El Colombiano 2026, solo 1997-98 y 2015-16 tienen estudios oficiales)",
+     "url": "https://www.elcolombiano.com/negocios/el-nino-2026-perdidas-economia-colombia-AF38974589",
+     "estado": "sin_dato",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "iso3": "CHL",
+   "nombre": "Chile",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": 2,
+     "impacto": "bajo",
+     "fuente": "OPS (2000) cap. 5, Cuadro 1",
+     "url": "https://eird.org/esp/cdcapra/pdf/spa/doc12863/doc12863-5.pdf",
+     "estado": "referencial",
+     "nota": "Solo muertos; sin daños ni afectados en fuentes leídas. Clasificación 'bajo' basada solo en mortalidad."
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": 87000,
+     "afectados": null,
+     "muertos": 2,
+     "impacto": "moderado",
+     "fuente": "OPS (2000) Crónicas de desastres, cap. 4 'Cronología de ENOS 1997-1998' p. 28, citando ONEMI, Informe consolidado temporales junio 1997 (30-jul-1997); muertos: OPS cap. 5, Cuadro 1",
+     "url": "https://www.eird.org/estrategias/pdf/spa/doc12863/doc12863-4.pdf",
+     "estado": "verificado",
+     "nota": "87.000 damnificados por temporales may-jun 1997 (10.000 albergados). Daños en US$ sin dato (solo una estimación temprana de prensa de US$20 M, no usable). Otras fuentes de prensa dan ~20 muertos en los temporales de junio 1997; el 2 de OPS es al 30-abr-1998 y puede no cubrir todo."
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": 16588,
+     "afectados": null,
+     "muertos": 31,
+     "impacto": "moderado",
+     "fuente": "Martínez et al. (2017) Investigaciones Geográficas 68, sección 3.3, citando ONEMI 2015",
+     "url": "https://redalyc.org/jatsRepo/176/17653923004/html/index.html",
+     "estado": "referencial",
+     "nota": "Corresponde a las inundaciones de 2015 (aluviones de Atacama, marzo 2015), cuya atribución a El Niño 2015-16 es discutible porque el evento aún no estaba maduro. Usar con cautela."
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "iso3": "GTM",
+   "nombre": "Guatemala",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída con cifras por país",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "OPS (2000) cap. 4, citando FAO (25-nov-1997): pérdidas de cosechas de 1997 de 15-20 % en promedio en América Central y el Caribe; incendios forestales 1998 (~2,93 M ha en México y Centroamérica)",
+     "url": "https://www.eird.org/estrategias/pdf/spa/doc12863/doc12863-4.pdf",
+     "estado": "referencial",
+     "nota": "Sin cifras en US$ por país (CEPAL no evaluó El Niño 1997-98 por país en lo hallado)."
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": 133,
+     "anio_dolares": 2015,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "Martínez et al. (2017), sección 3.2 (citando WFP 2016)",
+     "url": "https://redalyc.org/jatsRepo/176/17653923004/html/index.html",
+     "estado": "referencial",
+     "nota": "Más de US$133 M solo en maíz y frijol; >175 mil familias afectadas; impacto humanitario alto (Corredor Seco: 3,5 M personas necesitaban asistencia, FAO jun-2016) pero costo bajo como % del PIB.",
+     "familias_afectadas": 175000
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "iso3": "SLV",
+   "nombre": "El Salvador",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída con cifras por país",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "OPS (2000) cap. 4, citando FAO (25-nov-1997): pérdidas de cosechas de 1997 de 15-20 % en promedio en América Central y el Caribe; incendios forestales 1998 (~2,93 M ha en México y Centroamérica)",
+     "url": "https://www.eird.org/estrategias/pdf/spa/doc12863/doc12863-4.pdf",
+     "estado": "referencial",
+     "nota": "Sin cifras en US$ por país."
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": 28,
+     "anio_dolares": 2015,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "Martínez et al. (2017), sección 3.2 (citando FAO 2015)",
+     "url": "https://redalyc.org/jatsRepo/176/17653923004/html/index.html",
+     "estado": "referencial",
+     "nota": "US$28 M en maíz y frijol (pérdidas >50 % primer semestre 2015)."
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "iso3": "HND",
+   "nombre": "Honduras (Corredor Seco)",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída con cifras por país",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "OPS (2000) cap. 4, citando FAO (25-nov-1997): pérdidas de cosechas de 1997 de 15-20 % en promedio en América Central y el Caribe; incendios forestales 1998 (~2,93 M ha en México y Centroamérica)",
+     "url": "https://www.eird.org/estrategias/pdf/spa/doc12863/doc12863-4.pdf",
+     "estado": "referencial",
+     "nota": "Sin cifras en US$ por país."
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "FAO (2016) Corredor Seco América Central, Informe de situación junio 2016 (vía buscador)",
+     "url": "https://reliefweb.int/report/guatemala/corredor-seco-am-rica-central-informe-de-situaci-n-junio-2016",
+     "estado": "sin_dato",
+     "nota": "Incluido en la cifra regional de 3,5 M personas que necesitaban asistencia (Guatemala, Honduras, El Salvador, Nicaragua); sin cifra nacional verificada."
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "iso3": "NIC",
+   "nombre": "Nicaragua",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída con cifras por país",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "OPS (2000) cap. 4, citando FAO (25-nov-1997): pérdidas de cosechas de 1997 de 15-20 % en promedio en América Central y el Caribe; incendios forestales 1998 (~2,93 M ha en México y Centroamérica)",
+     "url": "https://www.eird.org/estrategias/pdf/spa/doc12863/doc12863-4.pdf",
+     "estado": "referencial",
+     "nota": "Sin cifras en US$ por país."
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "Martínez et al. (2017), sección 3.2",
+     "url": "https://redalyc.org/jatsRepo/176/17653923004/html/index.html",
+     "estado": "referencial",
+     "nota": "50 % del área sembrada con daños; sin cifra en US$."
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "iso3": "PAN",
+   "nombre": "Panamá",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": "OPS (2000) cap. 5 menciona proyectos de salud por US$600.000, no daños."
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "moderado",
+     "fuente": "S&P Global Market Intelligence y prensa (vía buscador)",
+     "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/07/panama-canal-imposes-crossing-restrictions",
+     "estado": "referencial",
+     "nota": "Sequía restringió el Canal: de 36 a ~22 tránsitos diarios; ~20-21 % menos buques en el año fiscal 2024. Estimaciones de pérdida de ingresos contradictorias (US$200 M a US$500-700 M proyectados) mientras la ACP reportó ingresos +1 %. No usar como costo."
+    }
+   ]
+  },
+  {
+   "iso3": "CRI",
+   "nombre": "Costa Rica",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída con cifras",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída con cifras",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": "Existe un estudio CEPAL (1998) sobre ENOS 1997-98 en Costa Rica, citado pero no leído."
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída con cifras",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída con cifras",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "iso3": "MEX",
+   "nombre": "México (costa del Pacífico)",
+   "eventos": [
+    {
+     "evento": "1982-83",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "CEPAL/Bitrán (1998) LC/MEX/R.641, p. 15",
+     "url": "https://repositorio.cepal.org/server/api/core/bitstreams/313f1398-62f3-44dc-95b4-fa7030282c47/content",
+     "estado": "sin_dato",
+     "nota": "CEPAL: 'no existe evidencia física' de relación de El Niño 1982-83 con escurrimientos excesivos o sequías en cuencas de México."
+    },
+    {
+     "evento": "1997-98",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "OPS (2000) cap. 4",
+     "url": "https://www.eird.org/estrategias/pdf/spa/doc12863/doc12863-4.pdf",
+     "estado": "sin_dato",
+     "nota": "Huracán Pauline (oct-1997, Oaxaca y Guerrero, 123 muertos en Guerrero) e incendios de 1998 ocurrieron en el año Niño, pero no hay atribución cuantificada a El Niño; no sumar."
+    },
+    {
+     "evento": "2015-16",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    },
+    {
+     "evento": "2023-24",
+     "danos_usd_millones": null,
+     "anio_dolares": null,
+     "pct_pib": null,
+     "damnificados": null,
+     "afectados": null,
+     "muertos": null,
+     "impacto": "sin_dato",
+     "fuente": "Sin fuente leída",
+     "url": null,
+     "estado": "sin_dato",
+     "nota": ""
+    }
+   ]
+  }
+ ]
+}

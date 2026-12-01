@@ -24,7 +24,7 @@ boton_tema = cuerpo[: cuerpo.index('<header class="hero">')]
 pie = src[src.index("<footer>"): src.index("</footer>") + len("</footer>")]
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "24"
+VERSION = "25"
 
 PAGINAS = {
     "index.html": {
@@ -90,14 +90,14 @@ def nav(actual, secciones):
                "decadas": "Décadas", "reloj": "Esperas", "aumenta": "¿Aumenta?", "historia": "¿Se advirtió?", "ysi": "¿Y si…?", "costo": "Costos",
                "metodo": "Método", "impacto": "Impacto"}
     anclas = "".join(f'<a href="#{s}">{nombres.get(s, s)}</a>' for s in secciones)
-    return f'''<nav class="paginas" aria-label="Páginas">{pags}</nav>
-<nav class="indice" aria-label="Secciones de esta página">{anclas}</nav>'''
+    return f'<nav class="paginas" aria-label="Páginas">{pags}</nav>', f'<nav class="indice" aria-label="Secciones de esta página">{anclas}</nav>'
 
 
 def construir(nombre, cfg):
     h = re.sub(r"<title>.*?</title>", f"<title>{cfg['titulo']}</title>", head)
     h = re.sub(r'href="(css/estilo\.css)\?v=\d+"', rf'href="\1?v={VERSION}"', h)
-    partes = [h, "<body>", boton_tema]
+    nav_pag, nav_sec = nav(nombre, cfg["secciones"])
+    partes = [h, "<body>", boton_tema, nav_pag]
     if cfg.get("hero"):
         partes.append(hero)
     else:
@@ -107,7 +107,7 @@ def construir(nombre, cfg):
   <h1>{t}</h1>
   <p class="bajada">{d}</p>
 </header>''')
-    partes.append(nav(nombre, cfg["secciones"]))
+    partes.append(nav_sec)
     partes.append("<main>")
     for s in cfg["secciones"]:
         partes.append(SECCIONES_EXTRA.get(s) or secciones[s])
