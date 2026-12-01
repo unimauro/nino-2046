@@ -165,7 +165,7 @@ section { scroll-margin-top: 54px; }
 
 /* navegación entre páginas */
 .arriba { display: flex; align-items: center; gap: 10px; max-width: 1180px; margin: 0 auto; padding: 10px 16px; }
-.paginas { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; padding: 3px; border-radius: 12px; background: var(--panel); border: 1px solid var(--borde); }
+.paginas { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; padding: 3px; border-radius: 12px; background: var(--panel); border: 1px solid var(--borde); }
 .paginas::-webkit-scrollbar { display: none; }
 .paginas a { flex: none; text-decoration: none; color: var(--tenue); font-weight: 600; font-size: 0.88rem; padding: 7px 12px; border-radius: 9px; }
 .paginas a:hover { color: var(--tinta); }
@@ -181,6 +181,7 @@ main > section:first-child { border-top: 0; margin-top: 0; padding-top: 24px; }
 .video-dest video { width: 100%; max-width: 360px; aspect-ratio: 9 / 16; border-radius: 12px; background: var(--lienzo); border: 1px solid var(--borde); }
 .video-dest figcaption { color: var(--tenue); font-size: 0.92rem; max-width: 60ch; }
 .video-dest figcaption b { color: var(--tinta); }
+@media (max-width: 520px) { .tema { font-size: 0; padding: 7px 10px; } .tema::first-letter { font-size: 0.9rem; } }
 @media (min-width: 760px) { .video-dest { grid-template-columns: 360px 1fr; } }
 .descargas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
 .desc { display: block; text-decoration: none; color: var(--tinta); background: var(--panel); border: 1px solid var(--borde); border-left: 4px solid var(--n2); border-radius: 10px; padding: 12px 14px; }
