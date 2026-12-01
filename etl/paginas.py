@@ -29,7 +29,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "36"
+VERSION = "37"
 
 PAGINAS = {
     "index.html": {
@@ -112,26 +112,21 @@ def nav(actual, secciones):
                "decadas": "Décadas", "reloj": "Esperas", "aumenta": "¿Aumenta?", "historia": "¿Se advirtió?", "ysi": "¿Y si…?", "costo": "Costos",
                "metodo": "Método", "impacto": "Impacto", "verano": "Verano 2027", "caminos": "2050 y 2070"}
     anclas = "".join(f'<a href="#{s}">{nombres.get(s, s)}</a>' for s in secciones)
-    arriba = f'<div class="arriba"><nav class="paginas" aria-label="Páginas">{pags}</nav>{boton_tema.strip()}</div>'
-    return arriba, f'<nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><span class="indice-et">En esta página</span>{anclas}</div></nav>'
+    return (f'<header class="barra"><div class="arriba"><a class="marca" href="index.html">Perú 2046 · <b>El Niño</b></a>'
+            f'<nav class="paginas" aria-label="Páginas">{pags}</nav>{boton_tema.strip()}</div>'
+            f'<nav class="indice" aria-label="Secciones de esta página"><div class="indice-in">{anclas}</div></nav></header>')
 
 
 def construir(nombre, cfg):
     h = re.sub(r"<title>.*?</title>", f"<title>{cfg['titulo']}</title>", head)
     h = re.sub(r'href="(css/estilo\.css)\?v=\d+"', rf'href="\1?v={VERSION}"', h)
-    nav_pag, nav_sec = nav(nombre, cfg["secciones"])
-    partes = [h, "<body>", nav_pag]
+    partes = [h, "<body>", nav(nombre, cfg["secciones"])]
     if cfg.get("hero"):
         partes.append(hero)
-    else:
-        t, d = cfg["intro"]
-        partes.append(f'''<header class="hero corto">
-  <p class="sobre"><a href="index.html">← Perú 2046 · El Niño</a></p>
-  <h1>{t}</h1>
-  <p class="bajada">{d}</p>
-</header>''')
-    partes.append(nav_sec)
     partes.append("<main>")
+    if not cfg.get("hero"):
+        t, d = cfg["intro"]  # título para lectores de pantalla y buscadores; la página arranca directo en su primera sección
+        partes.append(f'<h1 class="solo-lector">{t}: {d}</h1>')
     for s in cfg["secciones"]:
         partes.append(SECCIONES_EXTRA.get(s) or secciones[s])
     partes.append("</main>")
