@@ -479,9 +479,10 @@ const MESL = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "a
 const fechaL = (t) => `${MESL[Math.round((t % 1) * 12) % 12]} de ${Math.floor(t + 1e-6)}`;
 const CLIMA = obs.clima;
 const PARECIDOS = (() => { // cuándo terminaron los Niños muy fuertes anteriores desde 1980
-  const ev = obs.eventos34.filter((e) => !e.en_curso && e.pico >= 2 && e.pico_t > 1980), fin = ev.map((e) => e.fin).sort((a, b) => a - b);
-  const m = (t) => MESL[Math.round((t % 1) * 12) % 12];
-  return { rango: `${m(fin[0])}–${m(fin[fin.length - 1])}`, detalle: ev.map((e) => `${Math.floor(e.inicio)}-${String(Math.floor(e.inicio) + 1).slice(2)}: ${m(e.fin)}`).join(" · ") };
+  const ev = obs.eventos34.filter((e) => !e.en_curso && e.pico >= 2 && e.pico_t > 1980);
+  const mi = (t) => Math.round((t % 1) * 12) % 12, meses = ev.map((e) => mi(e.fin)).sort((a, b) => a - b);
+  const nom = (e) => { const k = Math.round(e.pico_t * 12), y = Math.floor(k / 12) - (k % 12 >= 6 ? 0 : 1); return `${y}-${String(y + 1).slice(2)}`; };
+  return { rango: `${MESL[meses[0]]}–${MESL[meses[meses.length - 1]]}`, detalle: ev.map((e) => `${nom(e)}: ${MESL[mi(e.fin)]}`).join(" · ") };
 })();
 function seccionHoy() {
   const r = enCurso(kActual()), o = r.o;
