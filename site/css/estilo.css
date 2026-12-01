@@ -242,3 +242,19 @@ footer { padding-bottom: 80px; }
 .escuchar-prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--boton); transform-origin: left; transform: scaleX(0); transition: transform 0.25s linear; pointer-events: none; }
 @media (max-width: 520px) { .escuchar .tx { display: none; } .escuchar { padding: 4px 8px; } }
 .firma-amor { color: var(--acento); font-weight: 600; }
+
+/* apoyo: Yape, café, PayPal, WhatsApp (pie de todas las páginas) */
+.apoyo-caja { border: 1px solid var(--borde); background: var(--panel); border-radius: 14px; padding: 16px; margin: 24px 0 14px; scroll-margin-top: 90px; }
+.apoyo-tit { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 0; color: var(--tinta); }
+.apoyo-sub { color: var(--tenue); margin: 4px 0 12px; font-size: 0.92rem; }
+.apoyo { display: flex; flex-wrap: wrap; gap: 8px; }
+.b-pay { font: inherit; font-size: 0.9rem; font-weight: 700; padding: 9px 16px; border-radius: 999px; border: 0; cursor: pointer; text-decoration: none; color: #fff; }
+.b-yape { background: #742284; } .b-cafe { background: #ffdd00; color: #1a1200; } .b-paypal { background: #003087; } .b-wa { background: #25d366; color: #06301a; }
+.b-pay:hover, .b-pay:focus-visible { filter: brightness(1.08); outline: 2px solid var(--boton); outline-offset: 2px; }
+.yape { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.yape img { border-radius: 10px; background: #fff; padding: 6px; }
+.yape p { margin: 0; color: var(--tenue); font-size: 0.9rem; }
+.yape b { color: var(--tinta); }
+.apoya { flex: none; text-decoration: none; font-size: 0.78rem; font-weight: 700; color: #742284; border: 1px solid #74228466; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+html[data-tema="oscuro"] .apoya { color: #e9a8f5; border-color: #e9a8f566; }
+@media (max-width: 520px) { .apoya span { display: none; } .apoya { padding: 4px 8px; } }

@@ -25,13 +25,13 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=40">
+<link rel="stylesheet" href="css/estilo.css?v=41">
 </head>
 
 
 <body>
 
-<header class="barra"><div class="arriba"><a class="marca" href="index.html">Perú 2046 · <b>El Niño</b></a><nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html" aria-current="page">Datos e historia</a><a href="impacto.html">Impacto en el Perú</a></nav><button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button></div><nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><a href="#respuesta">Cada cuánto</a><a href="#decadas">Décadas</a><a href="#reloj">Esperas</a><a href="#aumenta">¿Aumenta?</a><a href="#historia">¿Se advirtió?</a><a href="#ysi">¿Y si…?</a><a href="#costo">Costos</a><a href="#metodo">Método</a></div></nav></header>
+<header class="barra"><div class="arriba"><a class="marca" href="index.html">Perú 2046 · <b>El Niño</b></a><nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html" aria-current="page">Datos e historia</a><a href="impacto.html">Impacto en el Perú</a></nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a><button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button></div><nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><a href="#respuesta">Cada cuánto</a><a href="#decadas">Décadas</a><a href="#reloj">Esperas</a><a href="#aumenta">¿Aumenta?</a><a href="#historia">¿Se advirtió?</a><a href="#ysi">¿Y si…?</a><a href="#costo">Costos</a><a href="#metodo">Método</a></div></nav></header>
 
 <main>
 
@@ -154,8 +154,22 @@
 </main>
 
 <footer>
+  <div class="apoyo-caja" id="apoyo">
+    <p class="apoyo-tit">💛 ¿Te sirvió? Apoya este trabajo</p>
+    <p class="apoyo-sub">Este sitio es independiente y gratuito, sin publicidad. Si te sirvió, puedes invitarme un café.</p>
+    <div class="apoyo">
+      <button class="b-pay b-yape" id="yape-btn" type="button" aria-expanded="false" aria-controls="yape-box">Yápeame</button>
+      <a class="b-pay b-cafe" href="https://buymeacoffee.com/unimauro" target="_blank" rel="noopener">Invítame un café</a>
+      <a class="b-pay b-paypal" href="https://paypal.me/unimauro" target="_blank" rel="noopener">PayPal</a>
+      <a class="b-pay b-wa" href="https://wa.me/51940584307" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="yape" id="yape-box" hidden>
+      <img src="img/yape.png" alt="Código QR de Yape de Carlos Cárdenas Fernández" width="180" height="176">
+      <p><b>Yape: Carlos Cárdenas Fernández</b><br>940 584 307 · Escanea el código desde la app de Yape.</p>
+    </div>
+  </div>
+  <p class="firma-amor">💛 Elaborado por <b>Unimauro</b> porque creemos en el Amor de los Seres Humanos.</p>
   <p>Carlos Cárdenas Fernández · <a href="https://unimauro.github.io">unimauro.github.io</a> · Elaborado con apoyo de IA. Datos al <span id="f-fecha">noviembre de 2026</span>.</p>
-  <p class="firma-amor">Creemos en el Amor de los Seres Humanos.</p>
 </footer>
 
 <script>
@@ -177,13 +191,21 @@
 })();
 </script>
 
-<script type="module" src="js/app.js?v=40"></script>
+<script>
+(() => { const b = document.getElementById("yape-btn"), x = document.getElementById("yape-box"); if (!b || !x) return;
+  const abrir = (si) => { x.hidden = !si; b.setAttribute("aria-expanded", String(si)); };
+  b.onclick = () => abrir(x.hidden);
+  document.querySelectorAll('a[href="#apoyo"]').forEach((a) => a.addEventListener("click", () => abrir(true)));
+})();
+</script>
 
-<script type="module" src="js/ysi.js?v=40"></script>
+<script type="module" src="js/app.js?v=41"></script>
 
-<script type="module" src="js/asistente.js?v=40"></script>
+<script type="module" src="js/ysi.js?v=41"></script>
 
-<script type="module" src="js/audio.js?v=40"></script>
+<script type="module" src="js/asistente.js?v=41"></script>
+
+<script type="module" src="js/audio.js?v=41"></script>
 
 </body>
 </html>
