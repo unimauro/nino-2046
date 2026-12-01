@@ -125,7 +125,7 @@ footer { max-width: 1180px; margin: 50px auto 0; padding: 22px 16px 40px; border
 .indice a.activo { color: var(--tinta); background: var(--panel); box-shadow: inset 0 0 0 1px var(--borde-ctrl); font-weight: 600; }
 section { scroll-margin-top: 84px; }
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.marca { flex: none; text-decoration: none; color: var(--tinta); font-size: 0.82rem; letter-spacing: 0.02em; display: none; margin-right: 6px; }
+.marca { flex: none; text-decoration: none; color: var(--acento); font-size: 0.84rem; font-weight: 400; display: none; margin-right: 6px; white-space: nowrap; }
 .marca b { color: var(--acento); }
 #hero-vistas { margin: 10px 0 0; }
 #c-hero, #c-mapa { touch-action: pan-y; cursor: crosshair; }

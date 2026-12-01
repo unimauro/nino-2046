@@ -29,7 +29,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "41"
+VERSION = "42"
 
 PAGINAS = {
     "index.html": {
@@ -112,7 +112,7 @@ def nav(actual, secciones):
                "decadas": "Décadas", "reloj": "Esperas", "aumenta": "¿Aumenta?", "historia": "¿Se advirtió?", "ysi": "¿Y si…?", "costo": "Costos",
                "metodo": "Método", "impacto": "Impacto", "verano": "Verano 2027", "caminos": "2050 y 2070"}
     anclas = "".join(f'<a href="#{s}">{nombres.get(s, s)}</a>' for s in secciones)
-    return (f'<header class="barra"><div class="arriba"><a class="marca" href="index.html">Perú 2046 · <b>El Niño</b></a>'
+    return (f'<header class="barra"><div class="arriba"><a class="marca" href="index.html">El Niño y su impacto</a>'
             f'<nav class="paginas" aria-label="Páginas">{pags}</nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a>{boton_tema.strip()}</div>'
             f'<nav class="indice" aria-label="Secciones de esta página"><div class="indice-in">{anclas}</div></nav></header>')
 
