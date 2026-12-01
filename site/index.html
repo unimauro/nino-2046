@@ -6,7 +6,7 @@
 <title>¿Cada cuánto vuelve El Niño? · Perú 2046</title>
 <meta name="description" content="156 años de datos y 400 futuros simulados para responder cada cuánto vuelve El Niño y si alcanzará el tiempo para adaptarse.">
 <meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
-<meta property="og:description" content="2026 es el Niño más intenso en 156 años de registro. Datos de NOAA y 400 futuros simulados: cada cuánto vuelve, a quién golpea y qué pasa si la tendencia sigue.">
+<meta property="og:description" content="Octubre de 2026 fue el mes más caliente medido por NOAA en el Pacífico central. Datos de NOAA y 400 futuros simulados: cada cuánto vuelve, a quién golpea y qué pasa si la tendencia sigue.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://unimauro.github.io/nino-2046/">
 <meta property="og:image" content="https://unimauro.github.io/nino-2046/img/og.png">
@@ -19,15 +19,16 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=16">
+<link rel="stylesheet" href="css/estilo.css?v=18">
 </head>
 <body>
 <button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button>
 
 <header class="hero">
   <div class="hero-txt">
-    <p class="sobre">Perú · 1870 → 2100</p>
+    <p class="sobre">Alerta · El Niño 2026-27 · Perú</p>
     <h1>¿Cada cuánto vuelve El Niño?</h1>
+    <p class="titular" id="titular"></p>
     <p class="bajada">El Niño no es un reloj: es un pulso irregular del Pacífico. Aquí están 156 años de ese pulso, el récord de 2026 y, a la derecha de la línea blanca, el rango de 400 futuros simulados.</p>
   </div>
   <div class="lienzo-caja hero-lienzo">
@@ -56,7 +57,7 @@
 </header>
 
 <nav class="indice" aria-label="Secciones">
-  <a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#calor">Mapa del calor</a><a href="#decadas">Décadas</a><a href="#aumenta">¿Aumenta?</a><a href="#ysi">¿Y si…?</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
+  <a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#calor">Mapa del calor</a><a href="#decadas">Décadas</a><a href="#aumenta">¿Aumenta?</a><a href="#historia">¿Se advirtió?</a><a href="#ysi">¿Y si…?</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
 </nav>
 
 <main>
@@ -72,7 +73,7 @@
   <h2>La conclusión</h2>
   <p class="intro">¿Vendrán con más frecuencia Niños de alto impacto? Probablemente sí, pero más por la lluvia y por dónde vivimos que por el número de Niños.</p>
   <div class="tres">
-    <article style="--c:var(--n1)"><h3>La intensidad viene subiendo; el futuro no está resuelto</h3><p>El Pacífico es hoy más variable que a mediados del siglo XX y 2026 marca el récord del registro. Con el ritmo de las últimas décadas llega un Niño fuerte cada 8 años. La mayoría de modelos climáticos proyecta algo más, el IPCC no encuentra consenso y algunos estudios proyectan menos. Uno cada 2 años no sale en ningún escenario.</p></article>
+    <article style="--c:var(--n1)"><h3>La intensidad viene subiendo; el futuro no está resuelto</h3><p>El Pacífico es hoy más variable que a mediados del siglo XX y 2026 ya marca el mes más caliente medido por NOAA en el Pacífico central. Con el ritmo de las últimas décadas llega un Niño fuerte cada 8 años. La mayoría de modelos climáticos proyecta algo más, el IPCC no encuentra consenso y algunos estudios proyectan menos. Uno cada 2 años no sale en ningún escenario.</p></article>
     <article style="--c:var(--frio)"><h3>La lluvia de cada Niño: muy probable que aumente</h3><p>Es lo más firme que dice el IPCC: las lluvias asociadas a El Niño serán más variables en la segunda mitad del siglo. El mismo Niño puede traer más agua.</p></article>
     <article style="--c:var(--n3)"><h3>La exposición: es lo que se puede cambiar</h3><p>El daño depende de cuánta gente e infraestructura hay en quebradas y cauces, y de cuánto demora reconstruir. Esto es una lectura de los datos de 2017 y de los avisos actuales, no una proyección publicada.</p></article>
   </div>
@@ -154,9 +155,23 @@
   <p class="nota" id="nota-sd"></p>
 </section>
 
+<section id="historia">
+  <h2>¿Esto se advirtió hace décadas?</h2>
+  <p class="intro">En parte. La alarma temprana vino de las observaciones, no de los modelos.</p>
+  <ol class="linea">
+    <li><b>1990.</b> El IPCC reconoció que no podía responder: sus modelos aún no simulaban bien El Niño.</li>
+    <li><b>1996.</b> Trenberth y Hoar calcularon que el Niño largo de 1990-95 era de “una vez en 2 000 años” y plantearon la posibilidad de un vínculo con los gases de efecto invernadero.</li>
+    <li><b>1996-97.</b> Los modelos de la época no predijeron más Niños: uno no encontró cambio de frecuencia y otro, Niños algo más débiles.</li>
+    <li><b>1999.</b> Timmermann y otros publicaron el primer modelo con “condiciones tipo El Niño más frecuentes”. Otros modelos no lo confirmaron.</li>
+    <li><b>2001.</b> El IPCC advirtió lo que hoy se sostiene: aunque El Niño no cambie, sus lluvias y sequías serán más extremas.</li>
+    <li><b>2021.</b> El IPCC (AR6) considera con confianza media que El Niño varía más desde 1950, y con confianza baja que lo cause el ser humano. Los corales indican cerca de 25 % más variabilidad que antes de la industrialización.</li>
+  </ol>
+  <p class="nota">Fuentes leídas en el original o en su resumen oficial: IPCC FAR (1990), SAR (1995), TAR (2001) y AR6 (2021); Trenberth y Hoar (1996, 1997); Meehl y Washington (1996); Knutson, Manabe y Gu (1997); Timmermann et al. (1999); Grothe et al. (2020). Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/historia.md">docs/historia.md</a>.</p>
+</section>
+
 <section id="ysi">
-  <h2>¿Y si llega a +8 o +10 °C?</h2>
-  <p class="intro">Lo que hace daño no es la anomalía sino la temperatura real del mar, y esa depende del mes. Elige una zona, un mes y una anomalía: la página te dice a qué temperatura real equivale y si alguna vez se midió algo así.</p>
+  <h2>La cifra que hay que vigilar: el mar frente a Piura en marzo</h2>
+  <p class="intro">¿Puede llegar a +8 o +10 °C? Lo que hace daño no es la anomalía sino la temperatura real del mar, y esa depende del mes. Elige una zona, un mes y una anomalía: la página te dice a qué temperatura real equivale y si alguna vez se midió algo así.</p>
   <div class="chips" id="ysi-rap" aria-label="Casos rápidos">
     <button data-caso="n12,9,5.3">Costa hoy (oct, +5.3)</button>
     <button data-caso="n12,2,5.3">Si +5.3 llega a marzo</button>
@@ -171,7 +186,7 @@
   <div id="ysi-ver" aria-live="polite"></div>
   <div class="tabla-caja" id="ysi-mod"></div>
   <p class="nota"><b>Lo que dicen los Niños pasados:</b> la anomalía de la costa suele bajar al llegar el verano, pero la temperatura real sube. En 1997-98 pasó de +3.7 °C en diciembre a +1.9 °C en marzo, y aun así el mar llegó a 28.5 °C, el récord. Por eso la pregunta clave para 2027 no es si la anomalía sigue en +5, sino si el mar frente a Piura pasa de 28.5 °C en febrero o marzo. Eso lo pronostican el ENFEN y la NOAA, no esta página.</p>
-  <p class="nota">Temperaturas normales por mes y récords: NOAA CPC (OISST, 1982-2026), promedios de cada zona. Los umbrales de ~26 °C (costa) y ~28 °C (Pacífico central) son aproximados y referenciales. Ningún escenario publicado proyecta anomalías de +8 o +10 °C en el Pacífico central: en el modelo de esta página hace falta triplicar la energía del Pacífico para acercarse a +8.</p>
+  <p class="nota">Temperaturas normales por mes y récords: NOAA CPC (OISST, 1982-2026), promedios de cada zona. Los umbrales de ~27 °C (costa) y ~28 °C (Pacífico central) son aproximados y referenciales. Ningún escenario publicado proyecta anomalías de +8 o +10 °C en el Pacífico central: en el modelo de esta página hace falta triplicar la energía del Pacífico para acercarse a +8.</p>
 </section>
 
 <section id="futuros">
@@ -272,10 +287,10 @@
   b.onclick = () => { const o = document.documentElement.dataset.tema !== "oscuro"; poner(o); try { localStorage.setItem("nino-tema", o ? "oscuro" : "claro"); } catch (e) {} };
 })();
 </script>
-<script type="module" src="js/app.js?v=15"></script>
-<script type="module" src="js/oceano.js?v=15"></script>
-<script type="module" src="js/mapa.js?v=15"></script>
-<script type="module" src="js/calor.js?v=16"></script>
-<script type="module" src="js/ysi.js?v=15"></script>
+<script type="module" src="js/app.js?v=18"></script>
+<script type="module" src="js/oceano.js?v=18"></script>
+<script type="module" src="js/mapa.js?v=18"></script>
+<script type="module" src="js/calor.js?v=18"></script>
+<script type="module" src="js/ysi.js?v=18"></script>
 </body>
 </html>

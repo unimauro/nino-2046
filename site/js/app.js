@@ -34,13 +34,15 @@ const TEND = (() => {
   const mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
   const pend = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
   const sd0 = mod.modelo_100k_anios.sd, sdEn = (a) => my + pend * (a - mx);
-  const kEn = (a) => Math.max(0.5, 1 + (sdEn(a) / sd0 - 1) / 0.65);
+  const r0 = 1.09; // variabilidad actual respecto de la calibración, igual que "Como las últimas décadas"
+  const rEn = (a) => r0 + (pend * Math.max(0, a - 2027)) / sd0;
+  const kEn = (a) => Math.max(0.5, 1 + (rEn(a) - 1) / 0.65);
   const f = (m) => kEn(T0F + m / 12);
-  f.id = "tend"; f.kEn = kEn; f.sdEn = sdEn; f.pend = pend; f.sd0 = sd0;
+  f.id = "tend"; f.kEn = kEn; f.sdEn = sdEn; f.rEn = rEn; f.pend = pend; f.sd0 = sd0;
   return f;
 })();
 ESC.tend.k = TEND;
-ESC.tend.nota = `Supuesto, no proyección: la variabilidad sigue creciendo al ritmo observado desde 1945 (+${(TEND.pend * 1000).toFixed(1)} milésimas de °C por año). En 2030 sería ${Math.round((TEND.sdEn(2030) / TEND.sd0 - 1) * 100)} % mayor que el promedio 1950-2025; en 2060, ${Math.round((TEND.sdEn(2060) / TEND.sd0 - 1) * 100)} %; en 2100, ${Math.round((TEND.sdEn(2100) / TEND.sd0 - 1) * 100)} %. Ninguna proyección publicada respalda prolongar esta recta: es lo que pasaría si nada la frena.`;
+ESC.tend.nota = `Supuesto, no proyección: parte de la variabilidad actual (+9 % sobre el promedio 1950-2025) y sigue creciendo al ritmo observado desde 1945 (+${(TEND.pend * 1000).toFixed(1)} milésimas de °C por año): +${Math.round((TEND.rEn(2060) - 1) * 100)} % en 2060 y +${Math.round((TEND.rEn(2100) - 1) * 100)} % en 2100. Esa pendiente todavía no se distingue del azar con 156 años de datos y ninguna proyección publicada respalda prolongarla: es lo que pasaría si nada la frena.`;
 const idK = (k) => (typeof k === "function" ? k.id : k.toFixed(3));
 
 // ---------- simulación (con caché por nivel de energía) ----------
@@ -205,7 +207,7 @@ const heroe = lienzo("#c-hero", (ctx, w, h) => {
     const xr0 = Math.max(ml, X(2026.5));
     if (xr0 < w - mr) {
       ctx.setLineDash([6, 4]); ctx.strokeStyle = "#f0abfc"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(xr0, Y(B.rec)); ctx.lineTo(w - mr, Y(B.rec)); ctx.stroke(); ctx.setLineDash([]);
-      texto(ctx, `récord 2026: +${B.rec.toFixed(1)} °C`, w - mr - 6, Y(B.rec) - 6, { color: "#f0abfc", alin: "right", tam: 10.5, peso: 600 });
+      texto(ctx, `2026: +${B.rec.toFixed(1)} °C`, w - mr - 6, Y(B.rec) - 6, { color: "#f0abfc", alin: "right", tam: 10.5, peso: 600 });
     }
     ctx.restore();
   }
@@ -215,14 +217,14 @@ const heroe = lienzo("#c-hero", (ctx, w, h) => {
   const marca = (e, hueco) => {
     if (e.pico < (cerca ? 0.5 : 1) || e.pico_t < A0 || e.pico_t > A1) return;
     const n = NIVEL[e.cat]; punto(ctx, X(e.pico_t), Y(e.pico) - 5, n + 2 + (cerca ? 1 : 0), n, hueco);
-    if (n === 3 || (n === 2 && (ancho || span < 130)) || cerca) texto(ctx, e.en_curso ? "2026 ↑" : e.abierto ? "" : Math.floor(e.pico_t + 0.3), X(e.pico_t), Y(e.pico) - 14, { color: hueco ? TENUE : TINTA, tam: 10, alin: e.en_curso ? "right" : "center", peso: e.en_curso ? 700 : 400 });
+    if (!hueco && (n === 3 || (n === 2 && (ancho || span < 130)) || cerca)) texto(ctx, e.en_curso ? "2026 ↑" : Math.floor(e.pico_t + 0.3), X(e.pico_t), Y(e.pico) - 14, { color: TINTA, tam: e.en_curso ? 13 : 10, alin: e.en_curso ? "right" : "center", peso: e.en_curso ? 700 : 400 });
   };
   for (const e of obs.eventos34) marca(e, false);
   for (const e of d.ev) if (!e.abierto || e.pico > (obs.eventos34.find((x) => x.en_curso)?.pico ?? 9)) marca(e, true);
   if (HOY > A0 && HOY < A1) {
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xHoy, mt - 6); ctx.lineTo(xHoy, h - mb); ctx.stroke();
     texto(ctx, "hoy", xHoy - 5, mt + 2, { color: "#fff", alin: "right", peso: 600 });
-    texto(ctx, "simulado →", xHoy + 6, mt + 2, { color: TENUE });
+    texto(ctx, "simulación, no pronóstico →", xHoy + 6, mt + 2, { color: TENUE });
   }
   if (2046 > A0 && 2046 < A1) {
     ctx.setLineDash([2, 4]); ctx.strokeStyle = "#fbbf24"; ctx.beginPath(); ctx.moveTo(X(2046), mt + 10); ctx.lineTo(X(2046), h - mb); ctx.stroke(); ctx.setLineDash([]);
@@ -334,7 +336,7 @@ function tarjetasObservadas() {
   const juntos = f34.filter((a) => obs.eventos12.some((b) => b.pico >= 1.7 && b.inicio < a.fin && b.fin > a.inicio)).length;
   $("#nota-reg").innerHTML = costa
     ? `Índice Niño 1+2 recalculado aquí con HadISST. Umbrales usados en esta página: 0.4 / 1.0 / 1.7 / 3.0 °C, al estilo del ICEN de 2012; el ENFEN cambió en 2024 a categorías por percentiles, así que esto es una aproximación y no el ICEN oficial. Los tres extraordinarios son 1982-83, 1997-98 y 2026 (en curso). De los ${f34.length} Niños fuertes del Pacífico central desde 1950, <b>${juntos}</b> coincidieron con un evento fuerte o extraordinario en la costa.`
-    : `Umbrales del pico trimestral: 0.5 / 1.0 / 1.5 / 2.0 °C. Muy fuertes desde 1950: 1982-83, 1997-98, 2015-16 y 2026 (en curso, categoría provisional). El promedio engaña: entre dos Niños fuertes han pasado desde menos de 3 hasta 15 años.`;
+    : `Con solo 76 años de datos, “cada 9.6 años” tiene un rango de 5 a 22 años (95 %) y “cada 19”, de 8 a 70. Además, el conteo depende del índice: con el ONI oficial de NOAA salen un Niño fuerte cada 7 años y uno muy fuerte cada 15. Umbrales del pico trimestral: 0.5 / 1.0 / 1.5 / 2.0 °C. Muy fuertes desde 1950: 1982-83, 1997-98, 2015-16 y 2026 (en curso, categoría provisional). El promedio engaña: entre dos Niños fuertes han pasado desde menos de 3 hasta 15 años.`;
 }
 $$("#respuesta .conmutador button").forEach((b) => (b.onclick = () => {
   estado.reg = b.dataset.reg; $$("#respuesta .conmutador button").forEach((x) => x.classList.toggle("on", x === b)); tarjetasObservadas();
@@ -475,6 +477,12 @@ $("#r-k").oninput = (e) => {
 };
 const MESL = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
 const fechaL = (t) => `${MESL[Math.round((t % 1) * 12) % 12]} de ${Math.floor(t + 1e-6)}`;
+const CLIMA = obs.clima;
+const PARECIDOS = (() => { // cuándo terminaron los Niños muy fuertes anteriores desde 1980
+  const ev = obs.eventos34.filter((e) => !e.en_curso && e.pico >= 2 && e.pico_t > 1980), fin = ev.map((e) => e.fin).sort((a, b) => a - b);
+  const m = (t) => MESL[Math.round((t % 1) * 12) % 12];
+  return { rango: `${m(fin[0])}–${m(fin[fin.length - 1])}`, detalle: ev.map((e) => `${Math.floor(e.inicio)}-${String(Math.floor(e.inicio) + 1).slice(2)}: ${m(e.fin)}`).join(" · ") };
+})();
 function seccionHoy() {
   const r = enCurso(kActual()), o = r.o;
   if (!o) { $("#ahora").hidden = true; return; }
@@ -482,15 +490,15 @@ function seccionHoy() {
   const ext = obs.extension.meses, ult = ext[ext.length - 1], record = o.pico > previos[0].pico;
   const an = (e) => { const mi = Math.round(e.pico_t * 12), y = Math.floor(mi / 12) - (mi % 12 >= 6 ? 0 : 1); return `${y}-${String(y + 1).slice(2)}` + (y < 1950 ? " (con pocas mediciones)" : ""); };
   $("#ahora-txt").innerHTML = `El Pacífico central está <b>+${o.pico.toFixed(1)} °C</b> sobre lo normal (promedio de los dos últimos meses). ` +
-    (record ? `Es el valor más alto de los 156 años de este registro: supera a ${an(previos[0])} (+${previos[0].pico.toFixed(1)}) y a ${an(previos[1])} (+${previos[1].pico.toFixed(1)}).` : `El máximo del registro es ${an(previos[0])} (+${previos[0].pico.toFixed(1)}).`) +
+    (record ? `En el índice de esta página es el valor más alto de 156 años, sobre ${an(previos[0])} (+${previos[0].pico.toFixed(1)}) y ${an(previos[1])} (+${previos[1].pico.toFixed(1)}). En los datos de NOAA, octubre de 2026 (+${CLIMA.n34.record_anom[0].toFixed(2)} °C) es el mes más caliente medido en el Pacífico central desde 1982; el índice trimestral oficial (ONI) todavía no supera a 2015-16.` : `El máximo del registro es ${an(previos[0])} (+${previos[0].pico.toFixed(1)}).`) +
     (costa ? ` Frente a Piura y Tumbes el mar está <b>+${costa.pico.toFixed(1)} °C</b>; en ${an(costaPrev)} llegó a +${costaPrev.pico.toFixed(1)}.` : "");
   const t = (k, v, d, n) => `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
   $("#ahora-stats").innerHTML =
     t("Pacífico central, hoy", `+${o.pico.toFixed(1)} <small>°C</small>`, `2015-16: +${obs.eventos34.find((e) => Math.floor(e.pico_t) === 2015).pico.toFixed(1)} · 1997-98: +${obs.eventos34.find((e) => Math.floor(e.pico_t) === 1997).pico.toFixed(1)}`, 3) +
     (costa ? t("Costa norte del Perú, hoy", `+${costa.pico.toFixed(1)} <small>°C</small>`, `${an(costaPrev)}: +${costaPrev.pico.toFixed(1)}`, 2) : "") +
-    t("Pico según el modelo", `+${r.pico[1].toFixed(1)} <small>°C</small>`, `entre +${r.pico[0].toFixed(1)} y +${r.pico[2].toFixed(1)} en 8 de cada 10 futuros`, 1) +
+    t("Niños parecidos terminaron", PARECIDOS.rango, PARECIDOS.detalle, 1) +
     t("Terminaría hacia", fechaL(r.fin[1]).replace(" de ", " "), `entre ${fechaL(r.fin[0])} y ${fechaL(r.fin[2])}`, 0);
-  $("#ahora-nota").innerHTML = `Datos: HadISST hasta ${obs.extension.hadisst_hasta}, completados con NOAA CPC (${ext.map((m) => m.mes + ": " + m.tipo).join("; ")}). El último mes es provisional y el índice oficial de la NOAA puede diferir en décimas. El pico y la fecha de término salen del modelo estadístico de esta página, que rara vez produce un mar tan caliente en esta época del año (${(mod.condicion_inicial.frac_modelo_sobre_T * 100).toFixed(0)} % de sus Niños fuertes): es una extrapolación, no un pronóstico oficial. Para el pronóstico, ver ENFEN y NOAA.`;
+  $("#ahora-nota").innerHTML = `Datos: HadISST hasta ${obs.extension.hadisst_hasta}, completados con NOAA CPC (${ext.map((m) => m.mes + ": " + m.tipo).join("; ")}). El último mes es provisional y el índice oficial de la NOAA puede diferir en décimas. La fecha de término sale del modelo estadístico de esta página, que rara vez produce un mar tan caliente en esta época del año (${(mod.condicion_inicial.frac_modelo_sobre_T * 100).toFixed(0)} % de sus Niños fuertes): es una extrapolación, no un pronóstico oficial. El ENFEN prevé condiciones extraordinarias en la costa hasta febrero de 2027 (comunicado 21-2026, 30 de noviembre).`;
 }
 const lienzoSd = lienzo("#c-sd", (ctx, w, h) => {
   const d = obs.sd30, b = mod.sd30_modelo, ml = 34, mr = 12, mt = 16, mb = 26, A0 = d[0][0], A1 = d[d.length - 1][0] + 1;
@@ -511,8 +519,13 @@ function notaHeroe() {
   const B = bandaAnual(kActual()), f0 = B.filas[0], f1 = B.filas[B.filas.length - 1];
   $("#nota-hero").innerHTML = `A la derecha de “hoy”, con <b>${ESC[estado.esc].nombre.toLowerCase()}</b>: la línea amarilla es el Niño más fuerte de cada década en un futuro típico (+${f0.p50.toFixed(1)} °C hacia 2030, +${f1.p50.toFixed(1)} °C hacia 2095) y la banda, el rango de 8 de cada 10 futuros; la sombra tenue es uno de ellos al azar. Sin contar el Niño en curso, la probabilidad de que otro supere el récord de 2026 es <b>${pct(B.p1)}</b> hasta 2050 y <b>${pct(B.p2)}</b> entre 2051 y 2100. Cambia el escenario para comparar.`;
 }
+function titular() {
+  const o = obs.eventos34.find((e) => e.en_curso), costa = obs.eventos12.find((e) => e.en_curso);
+  if (!o) return;
+  $("#titular").innerHTML = `<b>2026-27: Niño muy fuerte en curso.</b> En octubre el Pacífico central llegó a <b>+${CLIMA.n34.record_anom[0].toFixed(2)} °C</b>, el mes más caliente medido por NOAA desde 1982, y el mar frente a Piura a <b>+${CLIMA.n12.record_anom[0].toFixed(1)} °C</b>. Un Niño fuerte vuelve en promedio cada 8 a 10 años, pero no es un reloj: entre uno y otro han pasado de 3 a 15 años.`;
+}
 function pintarTodo() {
-  seccionHoy(); notaHeroe();
+  seccionHoy(); notaHeroe(); titular();
   $$(".esc-chips button").forEach((b) => b.classList.toggle("on", b.dataset.esc === estado.esc));
   $("#estres").hidden = estado.esc !== "estres";
   lienzos.forEach((l) => l.pintar());

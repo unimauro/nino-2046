@@ -69,7 +69,7 @@ export function eventos(x, t0, minMeses = 5) {
     if (x[i] >= 0.5) {
       let j = i, k = i;
       while (j + 1 < n && x[j + 1] >= 0.5) { j++; if (x[j] > x[k]) k = j; }
-      if (j - i + 1 >= minMeses) {
+      if (j - i + 1 >= minMeses || i === 0) {
         ev.push({ inicio: t0 + i / 12, fin: t0 + (j + 1) / 12, pico_t: t0 + k / 12, pico: x[k], cat: categoria(x[k]), abierto: i === 0 });
       }
       i = j + 1;

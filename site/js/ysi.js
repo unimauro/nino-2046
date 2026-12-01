@@ -7,9 +7,9 @@ const MESC = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oc
 
 const [obs, mod] = await Promise.all(["data/observado.json", "data/modelo.json"].map((u) => fetch(u).then((r) => r.json())));
 const CL = obs.clima;
-const est = { reg: "n12", mes: 2, anom: 5.3 };
+const est = { reg: "n12", mes: 9, anom: 5.3 };
 const REG = {
-  n12: { nombre: "la costa norte del Perú (Niño 1+2)", umbral: [26, "umbral aproximado de lluvias intensas en la costa norte"], cerca: "frente a Piura y Tumbes" },
+  n12: { nombre: "la costa norte del Perú (Niño 1+2)", umbral: [27, "umbral aproximado de lluvias intensas en la costa norte"], cerca: "frente a Piura y Tumbes" },
   n34: { nombre: "el Pacífico central (Niño 3.4)", umbral: [28, "umbral aproximado de convección profunda"], cerca: "en el Pacífico central" },
 };
 const sg = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}`;

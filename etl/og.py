@@ -45,8 +45,9 @@ for a in (1880, 1920, 1960, 2000):
 
 fig.text(0.04, 0.89, "PERÚ · NOAA · 1870 → 2026", color="#fbbf24", fontsize=14, fontweight="bold")
 fig.text(0.04, 0.73, "¿Cada cuánto vuelve El Niño?", color=TINTA, fontsize=46, family=serif, fontweight="bold")
-fig.text(0.04, 0.615, "2026: el Niño más intenso en 156 años de registro.", color=TINTA, fontsize=19, fontweight="bold")
-fig.text(0.04, 0.555, f"Pacífico central +{en_curso['pico']:.1f} °C (2015-16: +{previo['pico']:.1f}) · frente a Piura +{costa['pico']:.1f} °C", color=TENUE, fontsize=17)
+fig.text(0.04, 0.615, "2026: el mes más caliente medido por NOAA en el Pacífico central.", color=TINTA, fontsize=19, fontweight="bold")
+cl = obs["clima"]
+fig.text(0.04, 0.555, f"Octubre: Pacífico central +{cl['n34']['record_anom'][0]:.2f} °C · frente a Piura +{cl['n12']['record_anom'][0]:.1f} °C (NOAA, desde 1982)", color=TENUE, fontsize=17)
 fig.text(0.96, 0.03, "unimauro.github.io/nino-2046", color=TENUE, fontsize=13, ha="right")
 IMG.mkdir(parents=True, exist_ok=True)
 fig.savefig(IMG / "og.png", facecolor=FONDO, dpi=100)

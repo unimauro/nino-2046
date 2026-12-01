@@ -311,9 +311,10 @@ async function cargar() {
   [anom, abso, mundo, obs] = await Promise.all(["sst_eventos", "sst_absoluta", "mundo", "observado"].map((n) => fetch(`data/${n}.json`).then((r) => r.json())));
   rejP = rej = anom.rejilla;
   seriesEv = anom.eventos.map((e) => seriesDe(e.cuadros.length, (i) => e.cuadros[i]));
-  $("#calor-ev").innerHTML = anom.eventos.map((e, i) => `<button data-i="${i}">${e.id === "2026" ? "2026 (en curso)" : e.id}</button>`).join("");
+  $("#calor-ev").innerHTML = anom.eventos.map((e, i) => [i, e]).reverse().map(([i, e]) => `<button data-i="${i}">${e.id === "2026" ? "2026 (en curso)" : e.id}</button>`).join("");
   const qs = new URLSearchParams(location.search), q = qs.get("calor"), iq = anom.eventos.findIndex((e) => e.id === q);
-  est.ev = iq >= 0 ? iq : 1;
+  const i26 = anom.eventos.findIndex((e) => e.id === "2026");
+  est.ev = iq >= 0 ? iq : i26;
   if (q === "todo") est.pest = "serie";
   if (qs.get("vista_calor") === "planeta") est.vista = "planeta";
   if (qs.get("zonas_calor") === "1") est.zonas = true;
@@ -324,7 +325,7 @@ async function cargar() {
     anom.eventos[iq].cuadros.forEach((qq, i) => { const m = Math.max(...qq.filter((v) => v !== null)); if (m > mx) { mx = m; est.t = i; } });
   }
   marcar(); leyenda(); medir(); pintar();
-  if (!quieto && iq < 0 && q !== "todo") reproducir();
+  if (iq < 0 && q !== "todo") est.t = nMeses() - 1, pintar();
 }
 async function cambiar(cambios, reiniciar) {
   const seguia = est.corriendo; pausar();
