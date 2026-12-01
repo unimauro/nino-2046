@@ -529,7 +529,7 @@ $("#imp-esc").onclick = (e) => { const id = e.target.dataset?.e; if (id) { estad
 // ---------- impacto en el Perú y Ecuador según el escenario ----------
 // Costos por Niño de impacto alto tomados de Niños pasados (CAF 2000; INDECI). Probabilidad de impacto alto en la
 // costa del Perú: 2 de los 3 Niños muy fuertes desde 1980 (1982-83 y 1997-98 sí; 2015-16 casi normal, Cai et al. 2020).
-const IMP = { pAlto: 2 / 3, peruPib: [4.5, 7], peruUsd: [3283, 3500], peruDamn: 531104, ecuUsd: 2882 };
+const IMP = { pAlto: 2 / 3, peruPib: [4.5, 7], peruUsd: [3283, 3500], peruDamn: 531104, ecuUsd: [1051, 2882], ecuPib: 14.6 };
 const ESC_IMP = ["hist", "tend", "tend2", "cat", "cat2"];
 const cacheImp = new Map();
 function impacto(id) {
@@ -559,8 +559,9 @@ function seccionImpacto() {
     <tr><th></th><th>Por golpe</th><th>Total 2027-2100</th></tr>
     <tr><td>Perú: daños (US$ millones)</td><td>${fmt(IMP.peruUsd[0])}–${fmt(IMP.peruUsd[1])}</td><td>${fmt(r.alto * IMP.peruUsd[0])}–${fmt(r.alto * IMP.peruUsd[1])}</td></tr>
     <tr><td>Perú: damnificados</td><td>${fmt(IMP.peruDamn)}</td><td>${fmt(r.alto * IMP.peruDamn)}</td></tr>
-    <tr><td>Ecuador: daños (US$ millones)</td><td>${fmt(IMP.ecuUsd)}</td><td>${fmt(r.alto * IMP.ecuUsd)}</td></tr>`;
-  $("#imp-nota").innerHTML = `${ESC[id].nota} La cuenta suma golpes como si cada uno fuera independiente; con golpes cada 3-4 años, la reconstrucción no termina antes del siguiente y el daño real sería mayor (casas y puentes reconstruidos a medias vuelven a caer). Damnificados de 1997-98: INDECI; daños: CAF (2000); Perú 1982-83: US$ 3,283 millones y ~7 % del PBI; 1997-98: US$ 3,500 millones y más de 4.5 %.`;
+    <tr><td>Ecuador: daños (US$ millones)</td><td>${fmt(IMP.ecuUsd[0])}–${fmt(IMP.ecuUsd[1])}</td><td>${fmt(r.alto * IMP.ecuUsd[0])}–${fmt(r.alto * IMP.ecuUsd[1])}</td></tr>
+    <tr><td>Ecuador: % del PIB (solo 1997-98)</td><td>${f1(IMP.ecuPib)} %</td><td>—</td></tr>`;
+  $("#imp-nota").innerHTML = `${ESC[id].nota} Otros países del Pacífico no entran en la cuenta: Colombia sufre sobre todo sequía andina (1997-98: US$ 564 millones, menos de 1 % de su PIB), y en Chile y Centroamérica no hay costos comparables. Ecuador: CAF (2000), US$ 1,051 millones en 1982-83 y 2,882 millones en 1997-98 (14.6 % del PIB), dólares de 1998. La cuenta suma golpes como si cada uno fuera independiente; con golpes cada 3-4 años, la reconstrucción no termina antes del siguiente y el daño real sería mayor (casas y puentes reconstruidos a medias vuelven a caer). Damnificados de 1997-98: INDECI; daños: CAF (2000); Perú 1982-83: US$ 3,283 millones y ~7 % del PBI; 1997-98: US$ 3,500 millones y más de 4.5 %.`;
   impDec.pintar();
 }
 const impDec = lienzo("#c-imp", (ctx, w, h) => {

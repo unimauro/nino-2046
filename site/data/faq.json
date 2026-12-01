@@ -1,0 +1,1654 @@
+{
+ "meta": {
+  "generado": "2026-11-30",
+  "nota": "Base de preguntas y respuestas del asistente de la página, sin servidor. Cada respuesta sale de la página y de sus notas (docs/ciencia.md, historia.md, validacion.md, zonas.md, sst_mapa.md) y de los datos publicados (observado.json, modelo.json, zonas_mundo.json, zonas_peru.json). Las cifras de escenarios provienen de la simulación de la página (400 futuros, semilla fija) y pueden variar en algunos puntos si se recalcula; son supuestos, no pronósticos. Datos de hoy al 30-nov-2026, provisionales.",
+  "total": 76
+ },
+ "entradas": [
+  {
+   "id": "que-es-el-nino",
+   "pregunta": "¿Qué es El Niño?",
+   "variantes": [
+    "que es el fenomeno del nino",
+    "explicame el nino",
+    "en que consiste el nino",
+    "que significa el nino"
+   ],
+   "palabras": [
+    "que es",
+    "nino",
+    "fenomeno",
+    "definicion",
+    "explicacion",
+    "pacifico",
+    "alisios",
+    "agua caliente"
+   ],
+   "respuesta": "Es un calentamiento irregular del Pacífico ecuatorial. En un año normal los vientos alisios empujan el agua caliente hacia Asia y frente al Perú aflora agua fría; en un Niño esos vientos se debilitan y el agua caliente regresa hacia Sudamérica. No es un reloj: es un pulso irregular que vuelve cada pocos años con intensidad distinta.",
+   "fuente": "Sección «Cómo ocurre» de la página",
+   "enlace": "mapa.html#como"
+  },
+  {
+   "id": "nino-costero",
+   "pregunta": "¿Qué es el Niño costero?",
+   "variantes": [
+    "que es el nino costero",
+    "diferencia entre nino costero y nino global",
+    "nino costero vs nino del pacifico central",
+    "que paso en 2017"
+   ],
+   "palabras": [
+    "nino costero",
+    "costero",
+    "costa",
+    "piura",
+    "tumbes",
+    "2017",
+    "nino 1+2",
+    "diferencia"
+   ],
+   "respuesta": "Es el calentamiento del mar frente a Piura y Tumbes, medido con el índice Niño 1+2. No siempre coincide con el del Pacífico central (Niño 3.4): en 2017 la costa se calentó sola mientras el Pacífico central estaba neutro, y aun así fue un desastre. Eventos costeros extremos documentados: 1891, 1925, 2017 y 2023; con tan pocos casos no se puede estimar una tendencia.",
+   "fuente": "Página («Cómo ocurre»); docs/ciencia.md (Echevin et al. 2018; Martínez-Villalobos et al. 2024)",
+   "enlace": "mapa.html#como"
+  },
+  {
+   "id": "indices",
+   "pregunta": "¿Qué son el Niño 3.4 y el Niño 1+2?",
+   "variantes": [
+    "que es el indice nino 3.4",
+    "que mide el nino 1+2",
+    "que indice usa la pagina",
+    "region nino 3.4"
+   ],
+   "palabras": [
+    "nino 3.4",
+    "nino 1+2",
+    "indice",
+    "region",
+    "pacifico central",
+    "costa",
+    "anomalia"
+   ],
+   "respuesta": "Son dos zonas del Pacífico donde se mide la anomalía de temperatura del mar (cuánto está sobre o bajo lo normal). El Niño 3.4 mide el Pacífico central (5°S-5°N, 170°O-120°O) y es la base de la clasificación internacional; el Niño 1+2 mide el mar frente a Piura y Tumbes, que es el que más se relaciona con las lluvias de la costa norte. No siempre suben juntos.",
+   "fuente": "Página («Cómo ocurre»); docs/sst_mapa.md",
+   "enlace": "mapa.html#como"
+  },
+  {
+   "id": "la-nina",
+   "pregunta": "¿Y La Niña?",
+   "variantes": [
+    "que es la nina",
+    "la pagina habla de la nina",
+    "fase fria"
+   ],
+   "palabras": [
+    "la nina",
+    "nina",
+    "fase fria",
+    "frio",
+    "enfriamiento"
+   ],
+   "respuesta": "La Niña es la fase fría del mismo ciclo: el Pacífico central se enfría por debajo de lo normal. En el gráfico principal los meses bajo −0.5 °C aparecen como «fase fría», pero esta página se centra en El Niño y no analiza La Niña por separado.",
+   "fuente": "Página (gráfico principal)",
+   "enlace": "index.html"
+  },
+  {
+   "id": "intensidades",
+   "pregunta": "¿Qué es un Niño débil, moderado, fuerte o muy fuerte?",
+   "variantes": [
+    "categorias del nino",
+    "como se clasifica el nino",
+    "que es un nino extraordinario",
+    "umbrales"
+   ],
+   "palabras": [
+    "categoria",
+    "clasificacion",
+    "debil",
+    "moderado",
+    "fuerte",
+    "muy fuerte",
+    "extraordinario",
+    "umbral"
+   ],
+   "respuesta": "En el Pacífico central la página usa el pico de la anomalía trimestral: débil desde +0.5 °C, moderado desde +1.0, fuerte desde +1.5 y muy fuerte desde +2.0 °C; un evento cuenta si pasa +0.5 °C durante 5 meses. Para la costa (Niño 1+2) usa 0.4 / 1.0 / 1.7 / 3.0 °C, al estilo del ICEN de 2012, y llama extraordinario al de +3.0 °C o más; es una aproximación, porque el ENFEN cambió en 2024 a categorías por percentiles.",
+   "fuente": "Página («La respuesta corta» y «Método»)",
+   "enlace": "datos.html#respuesta"
+  },
+  {
+   "id": "hoy",
+   "pregunta": "¿Cómo está El Niño hoy?",
+   "variantes": [
+    "como esta el nino ahora",
+    "situacion actual del nino",
+    "el nino 2026",
+    "hay nino ahora",
+    "nino 2026-27"
+   ],
+   "palabras": [
+    "hoy",
+    "ahora",
+    "actual",
+    "2026",
+    "2027",
+    "situacion",
+    "en curso",
+    "temperatura",
+    "cifras"
+   ],
+   "respuesta": "Hay un Niño muy fuerte en curso. En el índice de la página el Pacífico central está +3.1 °C sobre lo normal (promedio provisional de octubre y noviembre de 2026) y el mar frente a Piura y Tumbes, +5.0 °C. En los datos mensuales de NOAA, octubre de 2026 marcó +3.25 °C en el Pacífico central, el mes más caliente medido desde 1982, y +5.25 °C en la costa. El ENFEN mantiene la «Alerta de El Niño Costero» (comunicado 21-2026, 30 de noviembre).",
+   "fuente": "NOAA CPC (OISST); HadISST; ENFEN, comunicado oficial 21-2026",
+   "enlace": "index.html#ahora"
+  },
+  {
+   "id": "cifras-distintas",
+   "pregunta": "¿Por qué veo cifras distintas: +3.1, +3.25 o +2.5 °C?",
+   "variantes": [
+    "por que no coinciden las cifras",
+    "oni vs indice de la pagina",
+    "que es el roni",
+    "por que noaa dice 2.5",
+    "indice relativo"
+   ],
+   "palabras": [
+    "oni",
+    "roni",
+    "relativo",
+    "noaa",
+    "diferencia",
+    "cifras",
+    "3.1",
+    "3.25",
+    "2.5",
+    "indice propio",
+    "mensual"
+   ],
+   "respuesta": "Todas son correctas pero miden cosas distintas. +3.1 °C es el índice de esta página (promedio de 3 meses, HadISST completado con NOAA CPC, anomalía contra una climatología móvil de 31 años). +3.25 °C es el dato mensual tradicional de NOAA para octubre de 2026. El ONI oficial (trimestral, ERSSTv5) iba en +2.46 °C en agosto-octubre. Y desde febrero de 2026 la NOAA usa un índice relativo (RONI) que descuenta el calentamiento del trópico y da unos 0.8 °C menos: por eso sus boletines hablan de +2.4 o +2.5 °C.",
+   "fuente": "docs/historia.md §4; docs/validacion.md §6.4; NOAA CPC",
+   "enlace": "index.html#ahora"
+  },
+  {
+   "id": "es-record",
+   "pregunta": "¿Es el Niño más fuerte de la historia?",
+   "variantes": [
+    "es record",
+    "el mas fuerte de la historia",
+    "supera a 1997",
+    "supera a 1982",
+    "es mas fuerte que 2015"
+   ],
+   "palabras": [
+    "record",
+    "historia",
+    "mas fuerte",
+    "1997",
+    "1998",
+    "1982",
+    "1983",
+    "2015",
+    "2016",
+    "comparacion"
+   ],
+   "respuesta": "En el índice de esta página sí: +3.1 °C es el valor más alto de 156 años, sobre 1877-78 (+2.7, con pocas mediciones) y 2015-16 (+2.6); 1997-98 llegó a +2.4. Octubre de 2026 es además el mes más caliente medido por NOAA en el Pacífico central desde 1982. Pero el índice trimestral oficial (ONI) todavía no supera a 2015-16 y ninguna agencia lo llama aún «el más fuerte de la historia»; el BoM de Australia dijo el 24 de noviembre que aún no supera el máximo mensual de 1982-83. Un solo evento no prueba una tendencia.",
+   "fuente": "Página («Hoy»); docs/historia.md §4 (NOAA CPC, BoM); docs/validacion.md §6.4",
+   "enlace": "index.html#ahora"
+  },
+  {
+   "id": "costa-hoy",
+   "pregunta": "¿Cómo está el mar frente a Piura?",
+   "variantes": [
+    "temperatura del mar en piura",
+    "como esta la costa norte",
+    "anomalia en la costa",
+    "nino 1+2 hoy"
+   ],
+   "palabras": [
+    "piura",
+    "tumbes",
+    "costa",
+    "mar",
+    "costa norte",
+    "nino 1+2",
+    "hoy",
+    "5"
+   ],
+   "respuesta": "En el índice de la página el mar frente a Piura y Tumbes está +5.0 °C sobre lo normal, por encima de 1997-98 (+4.2). En octubre de 2026 la anomalía mensual de NOAA fue +5.25 °C, la más alta desde 1982; aun así la temperatura real fue de unos 26.1 °C, porque octubre es el mes en que ese mar está más frío. Lo que decide las lluvias es la temperatura real de febrero-marzo.",
+   "fuente": "NOAA CPC (OISST); página («Hoy» y «La cifra que hay que vigilar»)",
+   "enlace": "datos.html#ysi"
+  },
+  {
+   "id": "cuando-termina",
+   "pregunta": "¿Cuándo terminaría El Niño 2026-27?",
+   "variantes": [
+    "hasta cuando dura",
+    "cuando acaba el nino",
+    "cuanto va a durar",
+    "fin del nino"
+   ],
+   "palabras": [
+    "termina",
+    "terminar",
+    "durar",
+    "duracion",
+    "hasta cuando",
+    "fin",
+    "acaba",
+    "2027"
+   ],
+   "respuesta": "Los Niños muy fuertes parecidos terminaron entre mayo y julio (1982-83 en julio; 1997-98 y 2015-16 en mayo). El modelo de la página lo da hacia junio de 2027, entre marzo y noviembre, pero eso es una extrapolación, no un pronóstico oficial. El ENFEN prevé que el Niño costero siga hasta julio de 2027, con magnitud extraordinaria hasta febrero y fuerte hasta mayo, y el del Pacífico central muy fuerte hasta febrero.",
+   "fuente": "Página («Hoy»); ENFEN, comunicado oficial 21-2026 (30-nov-2026)",
+   "enlace": "index.html#ahora"
+  },
+  {
+   "id": "pronostico-oficial",
+   "pregunta": "¿Esta página es un pronóstico oficial?",
+   "variantes": [
+    "es un pronostico",
+    "puedo confiar en las simulaciones",
+    "es oficial",
+    "predice el futuro"
+   ],
+   "palabras": [
+    "pronostico",
+    "oficial",
+    "prediccion",
+    "confiar",
+    "simulacion",
+    "escenario",
+    "garantia"
+   ],
+   "respuesta": "No. Los datos del pasado son observaciones de NOAA, pero los futuros son simulaciones de un modelo estadístico con supuestos, no pronósticos. Nadie puede decir en qué año caerá el próximo Niño fuerte. Los pronósticos y alertas oficiales para el Perú son del ENFEN, el SENAMHI y el INDECI.",
+   "fuente": "Página («400 futuros» y «Método»)",
+   "enlace": "datos.html#metodo"
+  },
+  {
+   "id": "cada-cuanto",
+   "pregunta": "¿Cada cuánto vuelve El Niño?",
+   "variantes": [
+    "cada cuantos anos hay un nino",
+    "frecuencia del nino",
+    "cada cuanto viene un nino fuerte",
+    "periodo de retorno"
+   ],
+   "palabras": [
+    "cada cuanto",
+    "frecuencia",
+    "cada cuantos anos",
+    "vuelve",
+    "periodo",
+    "retorno",
+    "fuerte",
+    "muy fuerte"
+   ],
+   "respuesta": "Depende de la intensidad. En el Pacífico central, desde 1950 (76.9 años): un Niño cualquiera cada 3.3 años (23 episodios), moderado o mayor cada 5.1 (15), fuerte o mayor cada 9.6 (8) y muy fuerte cada 19 años (4: 1982-83, 1997-98, 2015-16 y 2026, este en curso y con categoría provisional). Son promedios: entre dos Niños fuertes han pasado desde menos de 3 hasta 15 años.",
+   "fuente": "Página («La respuesta corta»), catálogo propio con HadISST y NOAA CPC",
+   "enlace": "datos.html#respuesta"
+  },
+  {
+   "id": "intervalo-95",
+   "pregunta": "¿Qué tan seguro es «uno fuerte cada 9.6 años»?",
+   "variantes": [
+    "incertidumbre de la frecuencia",
+    "intervalo de confianza",
+    "margen de error cada cuanto",
+    "es exacto cada 10 anos"
+   ],
+   "palabras": [
+    "incertidumbre",
+    "intervalo",
+    "95",
+    "confianza",
+    "margen",
+    "error",
+    "9.6",
+    "19",
+    "seguro"
+   ],
+   "respuesta": "Poco: con solo 76 años de datos y 8 Niños fuertes, «cada 9.6 años» tiene un rango de 5 a 22 años (intervalo de 95 %), y «muy fuerte cada 19 años», de 8 a 70 años. La cifra también cambia con el periodo que se use para medir: según la validación, muy fuerte cada 15 años si se calibra con 1980-2025 y cada 29 con 1870-2025.",
+   "fuente": "Página («La respuesta corta»); docs/validacion.md §1 y §3.4",
+   "enlace": "datos.html#respuesta"
+  },
+  {
+   "id": "convencion-oni",
+   "pregunta": "¿Por qué otras fuentes dicen «un Niño fuerte cada 7 años»?",
+   "variantes": [
+    "cada 7 anos",
+    "con el oni cuantos ninos fuertes",
+    "por que no coincide con noaa",
+    "convencion de redondeo"
+   ],
+   "palabras": [
+    "oni",
+    "7 anos",
+    "15 anos",
+    "convencion",
+    "redondeo",
+    "noaa",
+    "conteo",
+    "diferente"
+   ],
+   "respuesta": "Porque el conteo depende del índice. Con el ONI oficial de NOAA (redondeado a 0.1 °C) salen un Niño fuerte cada 7 años y uno muy fuerte cada 15 desde 1950; con el índice de esta página, cada 9.6 y cada 19. La diferencia viene de eventos que quedan justo en el borde: 1957-58, 1987-88 y 1991-92 tienen picos de 1.48-1.49 °C aquí y cuentan como fuertes en el ONI. La página usa la cifra más conservadora.",
+   "fuente": "Página («La respuesta corta»); docs/validacion.md §1 y §6.3",
+   "enlace": "datos.html#respuesta"
+  },
+  {
+   "id": "costa-frecuencia",
+   "pregunta": "¿Cada cuánto hay un Niño en la costa peruana?",
+   "variantes": [
+    "frecuencia del nino costero",
+    "cada cuanto se calienta el mar de piura",
+    "cada cuanto hay un nino extraordinario"
+   ],
+   "palabras": [
+    "costa",
+    "costero",
+    "extraordinario",
+    "frecuencia",
+    "cada cuanto",
+    "nino 1+2",
+    "piura"
+   ],
+   "respuesta": "Con el índice Niño 1+2 recalculado aquí, desde 1950: un evento cálido cada 2.8 años, moderado o mayor cada 4.8, fuerte o mayor cada 7.7 y extraordinario cada 26 años (solo 3: 1982-83, 1997-98 y 2026, en curso). Es una aproximación al estilo del ICEN de 2012, no el ICEN oficial del ENFEN. No hay proyección confiable de cuántos Niños costeros habrá en el futuro: un estudio proyecta más y un preprint de 2025 proyecta menos, pero con más lluvia por evento.",
+   "fuente": "Página («La respuesta corta», vista Costa peruana); docs/ciencia.md §3.3",
+   "enlace": "datos.html#respuesta"
+  },
+  {
+   "id": "no-es-reloj",
+   "pregunta": "¿El Niño tiene un ciclo fijo?",
+   "variantes": [
+    "el nino es ciclico",
+    "viene cada 10 anos exactos",
+    "se puede predecir el ano",
+    "pueden venir dos seguidos"
+   ],
+   "palabras": [
+    "ciclo",
+    "reloj",
+    "regular",
+    "fijo",
+    "seguidos",
+    "espera",
+    "predecir",
+    "ano exacto"
+   ],
+   "respuesta": "No, no es un reloj. Entre dos Niños fuertes del Pacífico central han pasado desde menos de 3 hasta 15 años desde 1950. Con el clima promedio de 1950-2025, el modelo da que la mitad de las veces el siguiente fuerte llega antes de unos 8 años y una de cada diez veces antes de unos 3.5. Dos golpes seguidos son raros pero ya ocurrieron: 1896 y 1899-1902; 2023 y 2026.",
+   "fuente": "Página («No es un reloj»)",
+   "enlace": "datos.html#reloj"
+  },
+  {
+   "id": "decadas",
+   "pregunta": "¿Cuántos Niños hubo por década?",
+   "variantes": [
+    "ninos por decada",
+    "lista de ninos fuertes",
+    "que ninos fuertes hubo",
+    "historial de ninos"
+   ],
+   "palabras": [
+    "decada",
+    "lista",
+    "historial",
+    "episodios",
+    "1982",
+    "1997",
+    "2015",
+    "2023",
+    "anteriores"
+   ],
+   "respuesta": "La sección «Sucesos por década» muestra cada episodio desde 1870 en la década de su pico. Desde 1950, los fuertes o mayores en el Pacífico central fueron 1965-66, 1972-73, 1982-83, 1997-98, 2009-10, 2015-16, 2023-24 y 2026 (en curso); los muy fuertes, 1982-83, 1997-98, 2015-16 y 2026. Los círculos huecos de ese gráfico son un futuro simulado, no hechos.",
+   "fuente": "Página («Sucesos por década»), catálogo propio",
+   "enlace": "datos.html#decadas"
+  },
+  {
+   "id": "aumenta",
+   "pregunta": "¿El Niño está aumentando?",
+   "variantes": [
+    "los ninos son cada vez mas fuertes",
+    "esta empeorando el nino",
+    "hay mas ninos que antes",
+    "tendencia del nino"
+   ],
+   "palabras": [
+    "aumenta",
+    "aumentando",
+    "mas fuerte",
+    "cada vez",
+    "tendencia",
+    "variabilidad",
+    "empeora",
+    "intensidad"
+   ],
+   "respuesta": "Sí en los datos; la causa todavía no se puede probar con ellos. La variabilidad del Pacífico central en ventanas de 30 años bajó a 0.56 °C hacia 1935 y hoy está en 0.90 °C, el valor más alto del registro. Pero un Pacífico sin cambio climático también produce por azar ventanas entre 0.61 y 0.93 °C, y lo observado cabe en ese rango. Además, medir desde el valle de 1935 exagera el aumento.",
+   "fuente": "Página («¿Está aumentando la intensidad?»); docs/historia.md §3",
+   "enlace": "datos.html#aumenta"
+  },
+  {
+   "id": "cambio-climatico",
+   "pregunta": "¿El cambio climático hace más fuerte a El Niño?",
+   "variantes": [
+    "el calentamiento global causa el nino",
+    "culpa del cambio climatico",
+    "efecto invernadero y el nino"
+   ],
+   "palabras": [
+    "cambio climatico",
+    "calentamiento global",
+    "efecto invernadero",
+    "causa",
+    "culpa",
+    "humano",
+    "ipcc"
+   ],
+   "respuesta": "No está resuelto. El IPCC (AR6, 2021) considera con confianza media que El Niño varía más desde 1950, pero con confianza baja que lo cause el ser humano; Cai et al. (2023) lo consideran probable. Los corales indican cerca de 25 % más variabilidad que antes de la industrialización. Lo más firme es otra cosa: es muy probable que las lluvias asociadas a El Niño sean más variables en la segunda mitad del siglo.",
+   "fuente": "IPCC AR6 (2021); Cai et al. (2023); Grothe et al. (2020); docs/historia.md",
+   "enlace": "datos.html#historia"
+  },
+  {
+   "id": "futuro-modelos",
+   "pregunta": "¿Qué proyectan los modelos climáticos para El Niño?",
+   "variantes": [
+    "que dice el ipcc del futuro",
+    "habra mas ninos en el futuro",
+    "proyecciones de el nino",
+    "que dicen los cientificos"
+   ],
+   "palabras": [
+    "proyeccion",
+    "modelos climaticos",
+    "ipcc",
+    "futuro",
+    "cientificos",
+    "consenso",
+    "siglo"
+   ],
+   "respuesta": "La mayoría de modelos climáticos proyecta un Pacífico entre 10 y 15 % más variable este siglo (Cai et al. 2021, 2022), pero el IPCC concluye que no hay consenso y algunos estudios proyectan menos variabilidad (Wengel et al. 2021; Callahan et al. 2021). Lo que el IPCC sí considera muy probable es que las lluvias de El Niño sean más variables. No hay un estudio que proyecte cuántos Niños con pico de +1.5 o +2 °C habrá.",
+   "fuente": "IPCC AR6; Cai et al. 2021 y 2022; Wengel et al. 2021; Callahan et al. 2021 (docs/ciencia.md)",
+   "enlace": "datos.html#metodo"
+  },
+  {
+   "id": "doble-extremos",
+   "pregunta": "¿Es cierto que los Niños extremos se van a duplicar?",
+   "variantes": [
+    "se duplicaran los ninos extremos",
+    "el doble de ninos",
+    "cai 2014",
+    "ninos extremos cada 10 anos"
+   ],
+   "palabras": [
+    "duplicar",
+    "doble",
+    "extremos",
+    "cai",
+    "2014",
+    "lluvia",
+    "comparable"
+   ],
+   "respuesta": "Ese «doble» viene de Cai et al. (2014) y cuenta otra cosa: Niños con lluvias extremas en el Pacífico oriental (de uno cada 20 años a uno cada 10). Esta página cuenta Niños por temperatura en el Pacífico central. No son comparables, y la lluvia puede aumentar aunque la temperatura de El Niño no cambie.",
+   "fuente": "Página («Método»); docs/ciencia.md §3.2",
+   "enlace": "datos.html#metodo"
+  },
+  {
+   "id": "se-advirtio",
+   "pregunta": "¿Esto se advirtió hace décadas?",
+   "variantes": [
+    "ya se sabia",
+    "alguien lo predijo",
+    "advertencias de los 90",
+    "que dijo el ipcc en 1990"
+   ],
+   "palabras": [
+    "advirtio",
+    "advertencia",
+    "decadas",
+    "1990",
+    "1996",
+    "1999",
+    "2001",
+    "ipcc",
+    "predijo",
+    "historia"
+   ],
+   "respuesta": "En parte, y la alarma temprana vino de las observaciones, no de los modelos. En 1990 el IPCC reconoció que no podía responder; en 1996 Trenberth y Hoar calcularon que el Niño largo de 1990-95 era de «una vez en 2 000 años» y plantearon un posible vínculo con los gases de efecto invernadero; los modelos de 1996-97 no predijeron más Niños. El primer modelo con «condiciones tipo El Niño más frecuentes» es de 1999 (Timmermann et al.) y otros no lo confirmaron.",
+   "fuente": "IPCC 1990 y 1995; Trenberth y Hoar 1996; Meehl y Washington 1996; Knutson et al. 1997; Timmermann et al. 1999 (docs/historia.md)",
+   "enlace": "datos.html#historia"
+  },
+  {
+   "id": "se-cumplio",
+   "pregunta": "¿Se cumplió lo que se advirtió?",
+   "variantes": [
+    "acertaron las advertencias",
+    "que se sostiene hoy",
+    "que dijo el ipcc en 2001"
+   ],
+   "palabras": [
+    "se cumplio",
+    "acertaron",
+    "2001",
+    "2021",
+    "lluvias",
+    "sequias",
+    "sostiene"
+   ],
+   "respuesta": "Lo que se advirtió en 2001 sí se sostiene: aunque El Niño no cambie, sus lluvias y sequías serán más extremas (hoy «muy probable» para el IPCC). Y El Niño varía más desde 1960 que en la primera mitad del siglo XX (IPCC AR6, confianza media). Lo que no se ha podido probar es que el ser humano sea la causa de ese aumento.",
+   "fuente": "IPCC TAR (2001) y AR6 (2021); docs/historia.md",
+   "enlace": "datos.html#historia"
+  },
+  {
+   "id": "escenarios",
+   "pregunta": "¿Qué son los escenarios de la página?",
+   "variantes": [
+    "que escenarios hay",
+    "que significa cada escenario",
+    "para que sirven los futuros simulados",
+    "400 futuros"
+   ],
+   "palabras": [
+    "escenario",
+    "escenarios",
+    "futuros",
+    "400",
+    "simulacion",
+    "supuesto",
+    "2100",
+    "2046"
+   ],
+   "respuesta": "Son supuestos, no proyecciones: cada uno cambia cuánta energía (variabilidad) tiene el Pacífico en el modelo y se simulan 400 futuros de 2027 a 2100. Hay nueve: menos variable (−9 %), promedio 1950-2025, como las últimas décadas (+9 %), si sigue subiendo (+17 %), si la tendencia sigue (por defecto), tendencia acelerada ×2, catastrófico, catastrófico hasta 2060 y prueba de estrés. El cambio se aplica de golpe desde 2027, así que para 2046 los escenarios exageran.",
+   "fuente": "Página («400 futuros» y «Método»)",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "esc-hist",
+   "pregunta": "¿Qué supone el escenario «Promedio 1950-2025»?",
+   "variantes": [
+    "escenario base",
+    "escenario historico",
+    "clima historico",
+    "si nada cambia"
+   ],
+   "palabras": [
+    "promedio 1950-2025",
+    "hist",
+    "base",
+    "historico",
+    "sin cambio",
+    "calibracion"
+   ],
+   "respuesta": "Supone que el Pacífico se comporta como el promedio de 1950 a 2025, que es la calibración del modelo, aunque queda por debajo de lo observado en las últimas décadas. Da un Niño fuerte cada unos 10 años y uno muy fuerte cada unos 25; la mediana es 2 Niños fuertes de aquí a 2046 (1 a 3 en 8 de cada 10 futuros). Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Simulación de la página",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "esc-inter",
+   "pregunta": "¿Qué supone el escenario «Como las últimas décadas (+9 %)»?",
+   "variantes": [
+    "escenario intermedio",
+    "ultimas decadas",
+    "mas 9 por ciento"
+   ],
+   "palabras": [
+    "ultimas decadas",
+    "inter",
+    "9",
+    "intermedio",
+    "1990"
+   ],
+   "respuesta": "Supone que el Pacífico sigue tan variable como desde 1990: entre 5 y 15 % más que el promedio 1950-2025, y del orden de lo que promedian los modelos climáticos para este siglo. Da un Niño fuerte cada unos 8 años y uno muy fuerte cada unos 16.5. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Simulación de la página; Cai et al. 2021, 2022",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "esc-altas",
+   "pregunta": "¿Qué supone el escenario «Si sigue subiendo (+17 %)»?",
+   "variantes": [
+    "escenario 17 por ciento",
+    "si sigue subiendo",
+    "cota alta"
+   ],
+   "palabras": [
+    "sigue subiendo",
+    "altas",
+    "17",
+    "cota alta"
+   ],
+   "respuesta": "Supone que la variabilidad sube hasta 17 % sobre el promedio 1950-2025, algo más que los últimos 30 años con 2026 incluido. Es una cota alta, no la proyección central. Da un Niño fuerte cada unos 7 años y uno muy fuerte cada unos 12.5, el doble que con el promedio. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Simulación de la página; docs/ciencia.md §1",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "esc-tend",
+   "pregunta": "¿Qué supone el escenario «Si la tendencia sigue»?",
+   "variantes": [
+    "escenario por defecto",
+    "si la tendencia continua",
+    "escenario tendencia"
+   ],
+   "palabras": [
+    "tendencia sigue",
+    "tend",
+    "por defecto",
+    "tendencia",
+    "2060",
+    "2100",
+    "pendiente"
+   ],
+   "respuesta": "Es el escenario por defecto y es un supuesto, no una proyección: parte de la variabilidad actual (+9 % sobre el promedio 1950-2025) y la hace crecer al ritmo observado desde 1945, hasta +26 % en 2060 y +47 % en 2100. Esa pendiente todavía no se distingue del azar con 156 años de datos y ninguna proyección publicada respalda prolongarla. Da un Niño fuerte cada unos 6 años y uno muy fuerte cada unos 10. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Página (nota del escenario); docs/validacion.md §4.2",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "esc-tend2",
+   "pregunta": "¿Qué supone «Tendencia acelerada ×2»?",
+   "variantes": [
+    "tendencia acelerada",
+    "escenario alarmista",
+    "tendencia por dos"
+   ],
+   "palabras": [
+    "acelerada",
+    "tend2",
+    "x2",
+    "por dos",
+    "alarmista"
+   ],
+   "respuesta": "Es un supuesto más alarmista: la variabilidad crece al doble del ritmo observado desde 1945, hasta +44 % en 2060 y +86 % en 2100. Sirve para ver qué pasaría si el calentamiento acelera el cambio; ningún estudio publicado lo proyecta. Da un Niño fuerte cada unos 5 años y uno muy fuerte cada unos 7. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Página (nota del escenario)",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "esc-cat",
+   "pregunta": "¿Qué supone el escenario «Catastrófico»?",
+   "variantes": [
+    "escenario catastrofico",
+    "un nino fuerte cada 3 anos",
+    "peor escenario"
+   ],
+   "palabras": [
+    "catastrofico",
+    "cat",
+    "crisis",
+    "peor",
+    "3-4 anos",
+    "2.5"
+   ],
+   "respuesta": "Es un escenario de crisis, no una proyección: la energía del Pacífico sube 2.5 veces sobre la calibración y se mantiene hasta 2100. En el modelo da un Niño fuerte cada 3.7 años y uno muy fuerte cada 4.7. Ningún estudio publicado lo proyecta; sirve para medir qué pasaría si El Niño fuerte se volviera casi permanente.",
+   "fuente": "Página (nota del escenario)",
+   "enlace": "index.html#catastrofe"
+  },
+  {
+   "id": "esc-cat2",
+   "pregunta": "¿Qué supone «Catastrófico hasta 2060, luego baja»?",
+   "variantes": [
+    "catastrofico hasta 2060",
+    "y si se frena el calentamiento",
+    "cat2"
+   ],
+   "palabras": [
+    "catastrofico",
+    "2060",
+    "cat2",
+    "baja",
+    "se frena"
+   ],
+   "respuesta": "Es un escenario de crisis, no una proyección: un Niño fuerte cada 3 o 4 años hasta 2060 y después la energía del Pacífico baja poco a poco hasta la variabilidad actual en 2100, como si el calentamiento se frenara. En todo el periodo 2027-2100 da un Niño fuerte cada unos 4.3 años. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Página (nota del escenario)",
+   "enlace": "index.html#catastrofe"
+  },
+  {
+   "id": "esc-estres",
+   "pregunta": "¿Qué es la «Prueba de estrés»?",
+   "variantes": [
+    "prueba de estres",
+    "control de energia extra",
+    "deslizador de energia"
+   ],
+   "palabras": [
+    "prueba de estres",
+    "estres",
+    "energia extra",
+    "40",
+    "deslizador"
+   ],
+   "respuesta": "No es una proyección. Sube la energía del Pacífico más allá de lo que plantea la literatura (por defecto +40 %, ajustable con el control) para ver cuánto haría falta para tener un Niño fuerte cada pocos años. Con +40 % da un Niño fuerte cada unos 6 años y uno muy fuerte cada unos 10. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Página (nota del escenario)",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "esc-menos",
+   "pregunta": "¿Qué supone «Menos variable (−9 %)»?",
+   "variantes": [
+    "y si el nino se debilita",
+    "escenario menos variable",
+    "menos ninos"
+   ],
+   "palabras": [
+    "menos variable",
+    "menos",
+    "9",
+    "debilita",
+    "disminuye"
+   ],
+   "respuesta": "Supone que el Pacífico se vuelve 9 % menos variable, como proyectan algunos estudios para un calentamiento fuerte o ya estabilizado (Wengel et al. 2021; Callahan et al. 2021). Está para mostrar que el signo del cambio no está resuelto. Da un Niño fuerte cada unos 13.5 años y uno muy fuerte cada unos 42. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Página (nota del escenario)",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "supera-2026",
+   "pregunta": "¿Habrá otro Niño más fuerte que el de 2026?",
+   "variantes": [
+    "se repetira un nino como 2026",
+    "volvera a pasar algo asi",
+    "otro record",
+    "cuando vuelve uno como este"
+   ],
+   "palabras": [
+    "superar",
+    "mas fuerte que 2026",
+    "otro record",
+    "repetir",
+    "como este",
+    "+3"
+   ],
+   "respuesta": "Depende del escenario. Sin contar el Niño en curso, con el promedio 1950-2025 la probabilidad de que otro supere a 2026 es de un 5 % hasta 2050; con «Si la tendencia sigue», de un 19 % hasta 2050 y un 71 % entre 2051 y 2100. Un pico de +3 °C sale en el modelo una vez cada cientos de años con el clima promedio, y la validación advierte que el modelo probablemente subestima esos extremos. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Simulación de la página; docs/validacion.md §5.5",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "por-que-no-superan",
+   "pregunta": "¿Por qué los Niños simulados casi no superan al de 2026?",
+   "variantes": [
+    "por que el futuro no es peor",
+    "los futuros son mas debiles"
+   ],
+   "palabras": [
+    "por que",
+    "no superan",
+    "record",
+    "raro",
+    "futuros",
+    "simulados"
+   ],
+   "respuesta": "Porque 2026 es un récord, y un récord es por definición raro. Si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes se parezcan a los de 1982, 1997 o 2015, no que sean más fuertes. Para que cada Niño supere al anterior hace falta que el Pacífico siga volviéndose más variable; eso es lo que muestra el escenario «Si la tendencia sigue».",
+   "fuente": "Página («400 futuros»)",
+   "enlace": "index.html#futuros"
+  },
+  {
+   "id": "conclusion",
+   "pregunta": "¿Vendrán Niños de alto impacto con más frecuencia?",
+   "variantes": [
+    "cual es la conclusion",
+    "resumen de la pagina",
+    "que debo saber",
+    "en resumen"
+   ],
+   "palabras": [
+    "conclusion",
+    "resumen",
+    "alto impacto",
+    "mas frecuente",
+    "en pocas palabras"
+   ],
+   "respuesta": "Probablemente sí, pero más por la lluvia y por dónde vivimos que por el número de Niños. La intensidad viene subiendo pero el futuro no está resuelto: con el ritmo de las últimas décadas llega un Niño fuerte cada 8 años y uno cada 2 años no sale en ningún escenario. Lo más firme es que la lluvia de cada Niño puede aumentar, y lo que se puede cambiar es la exposición: cuánta gente e infraestructura hay en quebradas y cauces.",
+   "fuente": "Página («La conclusión»); IPCC AR6",
+   "enlace": "index.html#conclusion"
+  },
+  {
+   "id": "catastrofe-impacto",
+   "pregunta": "¿Qué pasaría en el Perú y Ecuador con el escenario catastrófico?",
+   "variantes": [
+    "impacto del escenario catastrofico",
+    "cuanto costaria",
+    "danos en peru y ecuador",
+    "perdida del pbi"
+   ],
+   "palabras": [
+    "impacto",
+    "catastrofico",
+    "peru",
+    "ecuador",
+    "pbi",
+    "danos",
+    "damnificados",
+    "costo",
+    "perdida"
+   ],
+   "respuesta": "En ese escenario de crisis habría unos 15 Niños muy fuertes entre 2027 y 2100, y unos 10 de impacto alto en el Perú si 2 de cada 3 golpean la costa como en 1983 y 1998. Si cada uno costara lo mismo que aquellos, el Perú sumaría pérdidas de 47 a 72 % de un PBI anual repartidas en 74 años, unos US$ 34 000 a 36 000 millones y 5.5 millones de damnificados acumulados; Ecuador, unos US$ 30 000 millones. Con el promedio 1950-2025 serían unos 2 golpes y 9 a 14 % de un PBI. Es una cuenta ilustrativa, no una proyección, y el daño real sería mayor porque se reconstruiría a medias.",
+   "fuente": "Simulación de la página; CAF (2000); INDECI",
+   "enlace": "index.html#catastrofe"
+  },
+  {
+   "id": "catastrofe-probable",
+   "pregunta": "¿Es probable un Niño fuerte cada 2 o 3 años?",
+   "variantes": [
+    "puede volverse permanente",
+    "vendra un nino cada ano",
+    "es realista el catastrofico"
+   ],
+   "palabras": [
+    "probable",
+    "permanente",
+    "cada ano",
+    "cada 2 anos",
+    "realista",
+    "catastrofico"
+   ],
+   "respuesta": "No hay base para esperarlo: ningún estudio publicado proyecta un Niño fuerte cada 3 o 4 años, y uno cada 2 años no sale en ningún escenario de la página. El escenario catastrófico existe solo para medir qué significaría en daños y en tiempo de reconstrucción.",
+   "fuente": "Página («La conclusión» y «¿Catastrófico?»)",
+   "enlace": "index.html#catastrofe"
+  },
+  {
+   "id": "recuperacion",
+   "pregunta": "¿Alcanza el tiempo para recuperarse entre un Niño y otro?",
+   "variantes": [
+    "golpe sobre golpe",
+    "da tiempo a reconstruir",
+    "cuanto tiempo reconstruyendo",
+    "reconstruccion"
+   ],
+   "palabras": [
+    "recuperar",
+    "reconstruir",
+    "reconstruccion",
+    "golpe sobre golpe",
+    "tiempo",
+    "piura",
+    "2017"
+   ],
+   "respuesta": "Depende sobre todo de cuánto demora reconstruir. Si cada Niño fuerte toma 5 años, con el clima promedio 1950-2025 hay un 60 % de que otro llegue durante la reconstrucción antes de 2050 y el norte pasaría la mitad del tiempo reconstruyendo; con «Si la tendencia sigue», 79 % y 73 % del tiempo. Si reconstruir tomara 2 años, esas cifras bajan mucho (con el promedio, 2 % y 22 %). Referencia: la reconstrucción de 2017 seguía abierta nueve años después. Son cifras de la simulación de la página (400 futuros, 2027-2100) y pueden variar en algunos puntos al recalcular.",
+   "fuente": "Simulación de la página («Recuperación»)",
+   "enlace": "index.html#recuperar"
+  },
+  {
+   "id": "golpe-definicion",
+   "pregunta": "¿Qué significa «golpe sobre golpe»?",
+   "variantes": [
+    "que es golpe sobre golpe",
+    "que mide la recuperacion"
+   ],
+   "palabras": [
+    "golpe sobre golpe",
+    "significa",
+    "definicion",
+    "doble golpe"
+   ],
+   "respuesta": "Que un nuevo Niño fuerte llegue antes de terminar de reconstruir lo que dañó el anterior. La página lo calcula para el plazo de reconstrucción que elijas (de 1 a 12 años) y cuenta en cuántos de los 400 futuros pasa antes de 2050 y antes de 2100. La validación advierte que el modelo puede sobrestimar estos dobles golpes y que la cifra depende del mecanismo supuesto.",
+   "fuente": "Página («Recuperación»); docs/validacion.md §2.2 y §4.1",
+   "enlace": "index.html#recuperar"
+  },
+  {
+   "id": "zonas-peru",
+   "pregunta": "¿Qué zonas del Perú afecta El Niño?",
+   "variantes": [
+    "donde golpea el nino en peru",
+    "regiones afectadas",
+    "departamentos afectados",
+    "afecta a la sierra"
+   ],
+   "palabras": [
+    "zonas",
+    "peru",
+    "departamentos",
+    "regiones",
+    "costa norte",
+    "sierra",
+    "selva",
+    "afectados"
+   ],
+   "respuesta": "Depende del tipo de Niño. La costa norte (Tumbes, Piura, Lambayeque, La Libertad) sufre lluvias torrenciales, desbordes e inundaciones; la vertiente occidental (Áncash, Lima, Ica, Cajamarca) huaicos y quebradas activadas; la sierra sur suele tener déficit de lluvias y heladas con un Niño del Pacífico central, aunque en 2017 también tuvo huaicos; en la selva la señal es débil o variable. Esta tipología por departamento es una síntesis referencial.",
+   "fuente": "zonas_peru.json (Lavado y Espinoza 2014; INDECI-CEPIG 2015; INDECI 2017)",
+   "enlace": "mapa.html#zonas"
+  },
+  {
+   "id": "danos-2017",
+   "pregunta": "¿Cuánto daño hizo el Niño costero de 2017?",
+   "variantes": [
+    "danos 2017",
+    "damnificados 2017",
+    "que paso en piura en 2017",
+    "cuantos muertos en 2017"
+   ],
+   "palabras": [
+    "2017",
+    "danos",
+    "damnificados",
+    "afectados",
+    "fallecidos",
+    "puentes",
+    "piura",
+    "la libertad"
+   ],
+   "respuesta": "Según el informe preliminar del INDECI: 285 453 damnificados, 1 454 051 afectados y 138 fallecidos, 879 distritos en emergencia, 493 puentes colapsados y 6 428 km de vías destruidas. Piura tuvo 89 709 damnificados y 375 265 afectados (25 % de su población) y La Libertad 79 623 y 386 521 (26 %). El plan de reconstrucción se presupuestó en S/ 25 655 millones.",
+   "fuente": "INDECI, Compendio Estadístico 2017 (corte 4-jul-2017)",
+   "enlace": "datos.html#costo"
+  },
+  {
+   "id": "quebradas-hoy",
+   "pregunta": "¿Cuánta gente está expuesta hoy a huaicos y quebradas?",
+   "variantes": [
+    "aviso de quebradas",
+    "cuantas personas en riesgo",
+    "exposicion a huaicos",
+    "aviso senamhi"
+   ],
+   "palabras": [
+    "quebradas",
+    "huaicos",
+    "exposicion",
+    "riesgo",
+    "aviso",
+    "senamhi",
+    "cajamarca",
+    "personas"
+   ],
+   "respuesta": "El aviso del SENAMHI del 21 de noviembre de 2026 sobre activación de quebradas abarca 685 837 personas y 239 632 viviendas en 3 212 centros poblados de 7 departamentos; el 67 % de esa población está en Cajamarca y en Piura hay 124 880 personas expuestas, con centros poblados en el nivel más alto. Es un aviso de corto plazo, no daño ni pronóstico de daño, y no estar en el aviso no significa ausencia de riesgo.",
+   "fuente": "SENAMHI, aviso de activación de quebradas (21-nov-2026), vía Observatorio Ambiental Peruano",
+   "enlace": "mapa.html#zonas"
+  },
+  {
+   "id": "sierra-sur",
+   "pregunta": "¿Qué le pasa a la sierra sur y al altiplano?",
+   "variantes": [
+    "puno y el nino",
+    "sequia en la sierra",
+    "heladas",
+    "altiplano",
+    "bolivia"
+   ],
+   "palabras": [
+    "sierra sur",
+    "altiplano",
+    "puno",
+    "cusco",
+    "sequia",
+    "heladas",
+    "bolivia",
+    "poopo"
+   ],
+   "respuesta": "Con un Niño del Pacífico central suele llover menos en plena campaña agrícola: sequía, heladas y pérdida de cultivos y ganado en la sierra sur y el altiplano. Ejemplo: en 2015-16 el lago Poopó, en Bolivia, se secó y la sequía afectó a más de 177 000 familias rurales (dato referencial: el Poopó también sufrió desvío de agua). En un Niño costero como 2017, en cambio, Arequipa, Ayacucho y Huancavelica sufrieron huaicos.",
+   "fuente": "zonas_mundo.json y zonas_peru.json (NASA Earth Observatory; Defensa Civil de Bolivia; INDECI)",
+   "enlace": "mapa.html#zonas"
+  },
+  {
+   "id": "ecuador",
+   "pregunta": "¿Cómo afecta El Niño a Ecuador?",
+   "variantes": [
+    "ecuador y el nino",
+    "costa de ecuador",
+    "danos en ecuador"
+   ],
+   "palabras": [
+    "ecuador",
+    "guayaquil",
+    "costa ecuatoriana",
+    "danos"
+   ],
+   "respuesta": "La costa de Ecuador comparte con el norte del Perú la zona de lluvias extremas, sobre todo de diciembre a abril: el mar caliente dispara lluvias torrenciales, desbordes y huaicos. En la cuenta de la página, cada Niño de impacto alto se valora con lo que costó a Ecuador en el pasado, unos US$ 2 882 millones (dólares de 1998).",
+   "fuente": "zonas_mundo.json (NOAA CPC, IRI); CAF (2000)",
+   "enlace": "index.html#catastrofe"
+  },
+  {
+   "id": "latinoamerica",
+   "pregunta": "¿Qué zonas de Latinoamérica afecta El Niño?",
+   "variantes": [
+    "el nino en sudamerica",
+    "afecta a brasil",
+    "afecta a colombia",
+    "afecta a argentina",
+    "centroamerica"
+   ],
+   "palabras": [
+    "latinoamerica",
+    "sudamerica",
+    "brasil",
+    "colombia",
+    "argentina",
+    "chile",
+    "mexico",
+    "centroamerica",
+    "amazonia",
+    "caribe"
+   ],
+   "respuesta": "Donde a unos les llueve de más, a otros los deja sin agua. Más lluvia: costa de Ecuador y norte del Perú; sur de Brasil, Uruguay, Paraguay y noreste argentino (más de 150 000 evacuados en 2015-16); Chile central en invierno. Sequía: Amazonía norte (en octubre de 2023 el río Negro en Manaos bajó al nivel más bajo desde 1902), Nordeste de Brasil, Colombia y Venezuela, Corredor Seco centroamericano y el Caribe; en México, temporadas de incendios. Algunas de estas zonas tienen cifras solo referenciales.",
+   "fuente": "zonas_mundo.json (NOAA CPC, IRI, Cai et al. 2020 y fuentes de cada zona)",
+   "enlace": "mapa.html#zonas"
+  },
+  {
+   "id": "mundo",
+   "pregunta": "¿Qué partes del mundo afecta El Niño?",
+   "variantes": [
+    "el nino en el mundo",
+    "afecta a asia",
+    "afecta a africa",
+    "afecta a australia",
+    "estados unidos"
+   ],
+   "palabras": [
+    "mundo",
+    "asia",
+    "africa",
+    "australia",
+    "indonesia",
+    "india",
+    "estados unidos",
+    "global"
+   ],
+   "respuesta": "La página muestra 22 zonas con impacto documentado. Sequía e incendios en Indonesia (2.6 millones de hectáreas quemadas en 2015), Australia oriental, India (monzón 14 % bajo lo normal en 2015), el sudeste asiático, Filipinas, Papúa Nueva Guinea, Etiopía y África austral (unos 40 millones de personas en inseguridad alimentaria en 2016). Lluvias extremas en África oriental y el sur de Estados Unidos; blanqueamiento de corales en la Gran Barrera (29 % de cobertura perdida en 2016).",
+   "fuente": "zonas_mundo.json (Banco Mundial, IMD, SADC, GBRMPA y otras)",
+   "enlace": "mapa.html#zonas"
+  },
+  {
+   "id": "atlantico-europa",
+   "pregunta": "¿Afecta El Niño al Atlántico o a Europa?",
+   "variantes": [
+    "el nino en europa",
+    "afecta a espana",
+    "atlantico",
+    "europa"
+   ],
+   "palabras": [
+    "atlantico",
+    "europa",
+    "espana",
+    "mediterraneo",
+    "norte"
+   ],
+   "respuesta": "La página no lo verifica. Entre sus 22 zonas con impacto documentado no hay ninguna en Europa. Lo único que dice es que, en la vista del planeta del mapa del calor, el Índico y el Atlántico tropical suelen calentarse unos meses después de El Niño, y que otros mares también varían por causas propias.",
+   "fuente": "Página («Mapa del calor», vista Planeta); zonas_mundo.json",
+   "enlace": "mapa.html#calor"
+  },
+  {
+   "id": "pesca",
+   "pregunta": "¿Qué le pasa a la pesca y la anchoveta?",
+   "variantes": [
+    "anchoveta",
+    "pesca en el nino",
+    "mar de humboldt"
+   ],
+   "palabras": [
+    "pesca",
+    "anchoveta",
+    "humboldt",
+    "peces",
+    "mar"
+   ],
+   "respuesta": "El agua caliente hunde la termoclina: la anchoveta se profundiza, migra al sur o colapsa, y con ella la pesca y las aves guaneras. En 1997-98 la biomasa de anchoveta peruana cayó de unos 5.8 millones de toneladas (mayo de 1997) a 1.2 millones (septiembre de 1998).",
+   "fuente": "Ñiquen y Bouchon (2004), Deep-Sea Research II (zonas_mundo.json)",
+   "enlace": "mapa.html#zonas"
+  },
+  {
+   "id": "nino-2015",
+   "pregunta": "¿Por qué el Niño de 2015-16 casi no afectó a la costa peruana?",
+   "variantes": [
+    "2015 no hubo desastre",
+    "por que 2015 fue distinto",
+    "nino fuerte sin lluvias"
+   ],
+   "palabras": [
+    "2015",
+    "2016",
+    "distinto",
+    "lluvias",
+    "costa",
+    "por que no"
+   ],
+   "respuesta": "Porque fue muy fuerte en el Pacífico central (+2.6 °C) pero casi normal en la costa. El daño en el Perú depende del calentamiento frente a Piura en febrero-marzo, no solo del Pacífico central. Por eso la página supone que 2 de cada 3 Niños muy fuertes golpean la costa, como 1983 y 1998 (2015-16 no).",
+   "fuente": "Página («¿Catastrófico?»); docs/ciencia.md (Cai et al. 2020; Sanabria et al. 2018)",
+   "enlace": "index.html#catastrofe"
+  },
+  {
+   "id": "nino-2023",
+   "pregunta": "¿Qué pasó en 2023?",
+   "variantes": [
+    "ciclon yaku",
+    "nino costero 2023",
+    "lluvias de 2023"
+   ],
+   "palabras": [
+    "2023",
+    "yaku",
+    "costero",
+    "lluvias"
+   ],
+   "respuesta": "En marzo de 2023 el mar frente a Piura llegó a 28.1 °C y hubo desastre. Un estudio (Peng et al. 2024) señala que los dos Niños costeros más extremos desde 1925 ocurrieron después de 2017. Con el mar a unos 28 °C en marzo frente a Piura hubo desastre cuatro veces: 1983, 1998, 2017 y 2023.",
+   "fuente": "NOAA CPC (OISST); Peng et al. 2024 (docs/ciencia.md); página («La cifra que hay que vigilar»)",
+   "enlace": "datos.html#ysi"
+  },
+  {
+   "id": "cifra-marzo",
+   "pregunta": "¿Qué cifra hay que vigilar?",
+   "variantes": [
+    "que mirar en marzo",
+    "cuando sabremos si habra lluvias",
+    "temperatura del mar en marzo",
+    "28.5 grados"
+   ],
+   "palabras": [
+    "vigilar",
+    "marzo",
+    "febrero",
+    "28.5",
+    "temperatura real",
+    "piura",
+    "clave"
+   ],
+   "respuesta": "Si el mar frente a Piura pasa de 28.5 °C en febrero o marzo de 2027, el récord medido (marzo de 1998). Lo que hace daño no es la anomalía sino la temperatura real, y esa depende del mes: en 1997-98 la anomalía bajó de +3.7 °C en diciembre a +1.9 °C en marzo y aun así el mar llegó a 28.5 °C. Eso lo pronostican el ENFEN y la NOAA, no esta página.",
+   "fuente": "NOAA CPC (OISST, 1982-2026); página («La cifra que hay que vigilar»)",
+   "enlace": "datos.html#ysi"
+  },
+  {
+   "id": "anomalia-vs-real",
+   "pregunta": "¿Cuál es la diferencia entre anomalía y temperatura real?",
+   "variantes": [
+    "que es la anomalia",
+    "por que hoy +5 no llueve",
+    "temperatura absoluta"
+   ],
+   "palabras": [
+    "anomalia",
+    "temperatura real",
+    "absoluta",
+    "normal",
+    "diferencia",
+    "umbral"
+   ],
+   "respuesta": "La anomalía es cuánto se aparta el mar de lo normal para ese mes; la temperatura real es esa normal más la anomalía. Frente a Piura lo normal va de unos 20.6 °C en setiembre a 26.6 °C en marzo. Por eso +5.25 °C en octubre de 2026 equivale a unos 26.1 °C, por debajo del umbral aproximado de 27 °C para lluvias intensas, mientras que +1.9 °C en marzo de 1998 dio 28.5 °C.",
+   "fuente": "NOAA CPC (OISST, climatología por mes); página («La cifra que hay que vigilar»)",
+   "enlace": "datos.html#ysi"
+  },
+  {
+   "id": "si-5-en-marzo",
+   "pregunta": "¿Qué pasa si la anomalía de +5 °C llega a marzo?",
+   "variantes": [
+    "y si sigue en +5 en verano",
+    "+5.3 en marzo",
+    "que pasaria en febrero con +5"
+   ],
+   "palabras": [
+    "marzo",
+    "+5",
+    "5.3",
+    "verano",
+    "febrero",
+    "nunca medido"
+   ],
+   "respuesta": "Sería algo nunca medido: +5.3 °C sobre lo normal de marzo daría unos 31.9 °C frente a Piura, más de 3 °C sobre el récord de 28.5 °C de 1998. No hay antecedente para estimar cuánta lluvia traería; sobre el umbral, un mar más caliente alimenta más lluvia. Pero en los Niños pasados la anomalía de la costa suele bajar al llegar el verano, y la página no pronostica cuánto será en marzo.",
+   "fuente": "NOAA CPC (OISST); página («La cifra que hay que vigilar»)",
+   "enlace": "datos.html#ysi"
+  },
+  {
+   "id": "mas-8-10",
+   "pregunta": "¿Puede llegar a +8 o +10 °C?",
+   "variantes": [
+    "puede subir a 8 grados",
+    "+10 grados",
+    "llegara a 10 grados sobre lo normal",
+    "puede ser peor"
+   ],
+   "palabras": [
+    "+8",
+    "+10",
+    "8 grados",
+    "10 grados",
+    "extremo",
+    "posible",
+    "maximo"
+   ],
+   "respuesta": "Ningún escenario publicado proyecta anomalías de +8 o +10 °C en el Pacífico central, y en el modelo de la página hace falta triplicar la energía del Pacífico para acercarse a +8. Como referencia: +8 °C en marzo frente a Piura serían unos 34.6 °C y +10 °C en el Pacífico central en noviembre, unos 36.8 °C, muy por encima de los récords medidos (28.5 °C y 30.0 °C). Sería territorio desconocido.",
+   "fuente": "Página («La cifra que hay que vigilar»); NOAA CPC (OISST)",
+   "enlace": "datos.html#ysi"
+  },
+  {
+   "id": "umbrales-27-28",
+   "pregunta": "¿Desde qué temperatura del mar empiezan las grandes lluvias?",
+   "variantes": [
+    "umbral de lluvias",
+    "27 grados",
+    "28 grados",
+    "conveccion"
+   ],
+   "palabras": [
+    "umbral",
+    "27",
+    "28",
+    "lluvias",
+    "conveccion",
+    "temperatura"
+   ],
+   "respuesta": "La página usa umbrales aproximados y referenciales: unos 27 °C frente a la costa norte para lluvias intensas y unos 28 °C en el Pacífico central para convección profunda. Con el Pacífico central sobre 28 °C la zona de lluvias se muda al centro del océano. Las grandes lluvias de la costa norte se concentran de febrero a abril, cuando el mar ya está caliente por la estación.",
+   "fuente": "Página («La cifra que hay que vigilar»); docs/sst_mapa.md",
+   "enlace": "datos.html#ysi"
+  },
+  {
+   "id": "record-temperatura",
+   "pregunta": "¿Cuál es la temperatura más alta medida en el mar?",
+   "variantes": [
+    "record de temperatura del mar",
+    "maximo medido",
+    "temperatura record piura"
+   ],
+   "palabras": [
+    "record",
+    "maximo",
+    "temperatura",
+    "medido",
+    "28.5",
+    "30"
+   ],
+   "respuesta": "Desde 1982, con promedios de cada zona de NOAA: frente a Piura (Niño 1+2) 28.5 °C en marzo de 1998; en el Pacífico central (Niño 3.4) 30.0 °C en octubre de 2026. La anomalía más alta en la costa es +5.25 °C, también de octubre de 2026. Estaciones junto a la orilla registran localmente valores mayores que esos promedios regionales.",
+   "fuente": "NOAA CPC (OISST v2.1, sstoi.indices)",
+   "enlace": "datos.html#ysi"
+  },
+  {
+   "id": "modelo",
+   "pregunta": "¿Cómo funciona el modelo de la página?",
+   "variantes": [
+    "como se hicieron las simulaciones",
+    "que modelo usan",
+    "como calculan los futuros",
+    "oscilador de recarga"
+   ],
+   "palabras": [
+    "modelo",
+    "simulacion",
+    "oscilador",
+    "recarga",
+    "calibrado",
+    "como funciona",
+    "metodo"
+   ],
+   "respuesta": "Es un oscilador de recarga con ruido (Jin 1997): una ecuación simple para la temperatura del Pacífico central y el calor acumulado en el océano. Se calibró para reproducir 1950-2025 (variabilidad, asimetría y frecuencia de Niños) y se simulan 400 futuros desde el último mes observado. Comparado con 100 000 años simulados, da 4.0 Niños muy fuertes por siglo frente a 3.9 observados.",
+   "fuente": "Página («Método»); modelo.json",
+   "enlace": "datos.html#metodo"
+  },
+  {
+   "id": "limites",
+   "pregunta": "¿Qué no puede decir el modelo?",
+   "variantes": [
+    "limites del modelo",
+    "que tan confiable es el modelo",
+    "debilidades",
+    "que no dice la pagina"
+   ],
+   "palabras": [
+    "limites",
+    "limitaciones",
+    "confiable",
+    "debilidades",
+    "no dice",
+    "error"
+   ],
+   "respuesta": "Es estadístico, no climático: no simula la atmósfera ni el océano. No simula la costa peruana aparte, así que el riesgo para Piura es algo mayor que el que cuenta. No reproduce que los Niños suelan alcanzar su pico entre noviembre y enero, y por eso sus fechas de término son demasiado dispersas y probablemente subestima extremos como 2026. Sus resultados cambian bastante según el periodo de calibración, y la intensidad no es daño: 2017 fue débil en el índice y devastador en tierra.",
+   "fuente": "Página («Método»); docs/validacion.md",
+   "enlace": "datos.html#metodo"
+  },
+  {
+   "id": "datos-fuente",
+   "pregunta": "¿De dónde salen los datos?",
+   "variantes": [
+    "fuente de los datos",
+    "que datos usan",
+    "hadisst",
+    "de donde sacan las temperaturas"
+   ],
+   "palabras": [
+    "datos",
+    "fuente",
+    "hadisst",
+    "noaa",
+    "ersst",
+    "oisst",
+    "de donde"
+   ],
+   "respuesta": "Temperatura del mar HadISST de 1870 a setiembre de 2026 (vía NOAA PSL), completada con NOAA CPC para octubre y noviembre de 2026; las temperaturas reales por mes y los récords, de NOAA CPC (OISST, 1982-2026); el mapa del calor, de NOAA ERSST v5. Las zonas usan INDECI, SENAMHI, INEI y fuentes científicas y oficiales citadas en cada ficha. Los daños vienen de CAF, INDECI y BCRP.",
+   "fuente": "Página («Método»); docs/sst_mapa.md; docs/zonas.md",
+   "enlace": "datos.html#metodo"
+  },
+  {
+   "id": "sin-calentamiento",
+   "pregunta": "¿Cómo separa la página El Niño del calentamiento global?",
+   "variantes": [
+    "climatologia movil",
+    "descuenta el calentamiento",
+    "anomalia re-anclada"
+   ],
+   "palabras": [
+    "climatologia movil",
+    "31 anos",
+    "calentamiento",
+    "descontar",
+    "anomalia",
+    "base"
+   ],
+   "respuesta": "Calcula la anomalía contra una climatología móvil de 31 años, para no confundir el calentamiento de fondo con más Niños. No es lo mismo que el índice relativo (RONI) que la NOAA usa desde febrero de 2026, que resta el calentamiento medio del trópico; por eso los valores pueden diferir en décimas del ICEN del ENFEN y del índice de la NOAA. En los últimos 15 años la ventana no queda centrada, y 2015, 2023 y 2026 podrían reclasificarse.",
+   "fuente": "Página («Método»); docs/validacion.md §6.2",
+   "enlace": "datos.html#metodo"
+  },
+  {
+   "id": "mapa-calor",
+   "pregunta": "¿Qué muestra el mapa del calor?",
+   "variantes": [
+    "como leer el mapa",
+    "colores del mapa",
+    "mapa animado"
+   ],
+   "palabras": [
+    "mapa",
+    "calor",
+    "colores",
+    "animacion",
+    "anomalia",
+    "ersst"
+   ],
+   "respuesta": "Cómo se movió la masa de agua caliente mes a mes en los grandes Niños (1982-83, 1997-98, 2015-16, 2023-24 y 2026) o desde 1970, en el Pacífico o en todo el planeta. Celeste es mar normal; amarillo, naranja y rojo, más caliente; violeta, +4 °C o más; azul profundo, más frío. Usa NOAA ERSST v5 a 2° contra el promedio 1991-2020: muestra el patrón de gran escala, no el detalle de la costa.",
+   "fuente": "Página («Mapa del calor»); docs/sst_mapa.md",
+   "enlace": "mapa.html#calor"
+  },
+  {
+   "id": "costos-historicos",
+   "pregunta": "¿Cuánto le costaron al Perú los grandes Niños?",
+   "variantes": [
+    "costo del nino 1998",
+    "cuanto perdio el peru",
+    "pbi y el nino",
+    "costo de 1983"
+   ],
+   "palabras": [
+    "costo",
+    "costaron",
+    "pbi",
+    "1983",
+    "1998",
+    "perdidas",
+    "economia",
+    "dolares"
+   ],
+   "respuesta": "El PBI peruano cayó 10.4 % en 1983 (BCRP); los daños de 1982-83 se estiman en US$ 3 283 millones, cerca del 7 % del PBI. En 1997-98 el Perú perdió US$ 3 500 millones, más del 4.5 % de su PBI, con 531 104 damnificados, y la Comunidad Andina US$ 7 543 millones. Para 2017, el plan de reconstrucción se presupuestó en S/ 25 655 millones.",
+   "fuente": "BCRP; CAF (2000); INDECI",
+   "enlace": "datos.html#costo"
+  },
+  {
+   "id": "costo-global",
+   "pregunta": "¿Cuánto cuesta El Niño a la economía mundial?",
+   "variantes": [
+    "costo mundial",
+    "billones de dolares",
+    "callahan y mankin"
+   ],
+   "palabras": [
+    "mundial",
+    "global",
+    "billones",
+    "economia",
+    "ingreso"
+   ],
+   "respuesta": "Callahan y Mankin (2023) estiman un ingreso global perdido de US$ 4.1 billones en los cinco años posteriores a 1982-83 y US$ 5.7 billones tras 1997-98 (billón = millón de millones). Es una estimación discutida: Liu et al. (2023) calculan US$ 2.1 billones para 1997-98.",
+   "fuente": "Callahan y Mankin (2023), Science 380; Liu et al. (2023), Nature Communications 14",
+   "enlace": "datos.html#costo"
+  },
+  {
+   "id": "impacto-social",
+   "pregunta": "¿Qué le hace El Niño a la educación, el empleo y el ingreso?",
+   "variantes": [
+    "impacto en la educacion",
+    "impacto en el empleo",
+    "impacto productivo",
+    "pobreza"
+   ],
+   "palabras": [
+    "educacion",
+    "empleo",
+    "ingreso",
+    "produccion",
+    "productivo",
+    "pobreza",
+    "escuelas",
+    "trabajo"
+   ],
+   "respuesta": "Esa parte está en la página «Impacto en el Perú», que reúne lo que pasó en 1982-83, 1997-98, 2017 y 2023 en producción, educación, empleo e ingreso, cada cifra con su fuente y su estado (verificado, referencial o sin dato). Todavía está en construcción; consúltala directamente.",
+   "fuente": "Página «Impacto en el Perú»",
+   "enlace": "impacto.html"
+  },
+  {
+   "id": "alertas-oficiales",
+   "pregunta": "¿Dónde veo las alertas oficiales?",
+   "variantes": [
+    "donde ver avisos",
+    "fuentes oficiales",
+    "enfen",
+    "senamhi",
+    "indeci",
+    "alerta oficial"
+   ],
+   "palabras": [
+    "alerta",
+    "aviso",
+    "oficial",
+    "enfen",
+    "senamhi",
+    "indeci",
+    "comunicado",
+    "donde"
+   ],
+   "respuesta": "En el Perú, el ENFEN emite los comunicados oficiales sobre El Niño (hoy rige la «Alerta de El Niño Costero», comunicado 21-2026); el SENAMHI publica los avisos de lluvias y de activación de quebradas; el INDECI registra emergencias y damnificados. Para seguir el evento 2026-27 casi en tiempo real (avisos, quebradas, caudales), la página enlaza al Observatorio Ambiental Peruano: unimauro.github.io/observatorio-ambiental-peruano.",
+   "fuente": "ENFEN; SENAMHI; INDECI; página («Lo que ya costó»)",
+   "enlace": "datos.html#costo"
+  },
+  {
+   "id": "que-hacer",
+   "pregunta": "¿Qué debo hacer para protegerme?",
+   "variantes": [
+    "como prepararme",
+    "que hago si vivo en una quebrada",
+    "recomendaciones",
+    "medidas de prevencion"
+   ],
+   "palabras": [
+    "que hacer",
+    "protegerme",
+    "prepararme",
+    "prevencion",
+    "recomendaciones",
+    "evacuar",
+    "quebrada"
+   ],
+   "respuesta": "Esta página no da instrucciones de protección: explica datos y escenarios. Para saber qué hacer, sigue los avisos del SENAMHI y las indicaciones del INDECI y de tu municipalidad, sobre todo si vives cerca de una quebrada o un cauce. Lo que sí muestra la página es que el daño depende mucho de dónde vive la gente y de cómo está construida la infraestructura.",
+   "fuente": "Página («La conclusión»); SENAMHI; INDECI",
+   "enlace": "index.html#conclusion"
+  },
+  {
+   "id": "descargar-pdf",
+   "pregunta": "¿Cómo descargo un informe en PDF?",
+   "variantes": [
+    "descargar pdf",
+    "informe pdf",
+    "bajar el reporte",
+    "descargas"
+   ],
+   "palabras": [
+    "pdf",
+    "descargar",
+    "informe",
+    "reporte",
+    "bajar",
+    "descargas"
+   ],
+   "respuesta": "En la sección «Descargas» hay un PDF por escenario: «El Niño 2026-27, hoy», «Promedio 1950-2025», «Si la tendencia sigue», «Tendencia acelerada ×2», «Catastrófico» y «Catastrófico hasta 2060». Cada PDF dice en la portada que los escenarios son supuestos, no pronósticos. Si un archivo todavía no está disponible el enlace no descarga nada: se publican por partes.",
+   "fuente": "Página («Descargas»)",
+   "enlace": "index.html#descargas"
+  },
+  {
+   "id": "descargar-video",
+   "pregunta": "¿Cómo descargo o grabo un video?",
+   "variantes": [
+    "descargar video",
+    "grabar video",
+    "video para whatsapp",
+    "mp4"
+   ],
+   "palabras": [
+    "video",
+    "mp4",
+    "grabar",
+    "descargar",
+    "whatsapp",
+    "compartir"
+   ],
+   "respuesta": "En «Descargas» hay cuatro videos MP4: el Pacífico 1970-2026, El Niño 2026-27 en vertical para WhatsApp, 1997-98 frente a 2026 y el planeta 1970-2026. Además, el botón «● Grabar video» del gráfico principal y del mapa del calor graba la animación en tu navegador y la descarga; si tu navegador no lo permite, el botón lo avisa.",
+   "fuente": "Página («Descargas», gráfico principal y «Mapa del calor»)",
+   "enlace": "index.html#descargas"
+  },
+  {
+   "id": "autor",
+   "pregunta": "¿Quién hizo esta página?",
+   "variantes": [
+    "quien es el autor",
+    "quien la hizo",
+    "contacto",
+    "quien esta detras"
+   ],
+   "palabras": [
+    "autor",
+    "quien",
+    "hizo",
+    "creador",
+    "contacto",
+    "carlos cardenas"
+   ],
+   "respuesta": "La hizo Carlos Cárdenas Fernández (unimauro.github.io), con apoyo de IA. El código y los datos son abiertos en github.com/unimauro/nino-2046. No es una página oficial: para pronósticos y alertas, el ENFEN, el SENAMHI y el INDECI.",
+   "fuente": "Pie de la página",
+   "enlace": "index.html"
+  },
+  {
+   "id": "codigo-abierto",
+   "pregunta": "¿Puedo ver el código y reproducir los cálculos?",
+   "variantes": [
+    "codigo fuente",
+    "github",
+    "reproducir",
+    "descargar los datos"
+   ],
+   "palabras": [
+    "codigo",
+    "github",
+    "reproducir",
+    "abierto",
+    "datos",
+    "descargar datos"
+   ],
+   "respuesta": "Sí. El código, los datos y las notas de método (ciencia, historia, validación y zonas) están en github.com/unimauro/nino-2046. Los datos de base son de dominio público (NOAA) o tienen su fuente citada.",
+   "fuente": "Página («Método»)",
+   "enlace": "datos.html#metodo"
+  },
+  {
+   "id": "asistente",
+   "pregunta": "¿Qué puedes responder?",
+   "variantes": [
+    "que sabes",
+    "ayuda",
+    "como funcionas",
+    "que preguntas puedo hacer",
+    "hola"
+   ],
+   "palabras": [
+    "hola",
+    "ayuda",
+    "que sabes",
+    "asistente",
+    "preguntas",
+    "buenas"
+   ],
+   "respuesta": "Respondo preguntas sobre El Niño y sobre esta página con frases tomadas de ella y su fuente: cómo está el Niño 2026-27, cada cuánto vuelve, si está aumentando, qué supone cada escenario, qué zonas afecta, qué cifra vigilar en marzo, cómo funciona el modelo, de dónde salen los datos y cómo descargar los PDF y videos.",
+   "fuente": "Esta página",
+   "enlace": "index.html"
+  },
+  {
+   "id": "fuera-tema-clima-diario",
+   "pregunta": "¿Va a llover mañana en mi ciudad?",
+   "variantes": [
+    "pronostico del tiempo",
+    "clima de manana",
+    "temperatura de hoy en lima",
+    "va a llover"
+   ],
+   "palabras": [
+    "manana",
+    "pronostico del tiempo",
+    "clima de hoy",
+    "lloviendo",
+    "lima",
+    "tiempo"
+   ],
+   "respuesta": "Solo sé de El Niño y de esta página, que no da pronósticos del tiempo diario. Para la lluvia o la temperatura de mañana consulta al SENAMHI.",
+   "fuente": "Alcance del asistente",
+   "enlace": "index.html"
+  },
+  {
+   "id": "fuera-tema-general",
+   "pregunta": "¿Me ayudas con algo que no es El Niño?",
+   "variantes": [
+    "otra pregunta",
+    "tema distinto",
+    "receta",
+    "tarea",
+    "futbol",
+    "programacion"
+   ],
+   "palabras": [
+    "receta",
+    "futbol",
+    "tarea",
+    "programacion",
+    "chiste",
+    "musica",
+    "otro tema"
+   ],
+   "respuesta": "Solo sé de El Niño y de esta página. Prueba preguntando, por ejemplo, «¿cómo está El Niño hoy?», «¿cada cuánto vuelve?» o «¿qué zonas del Perú afecta?».",
+   "fuente": "Alcance del asistente",
+   "enlace": "index.html"
+  },
+  {
+   "id": "fuera-tema-politica",
+   "pregunta": "¿Qué opinas del gobierno o de un político?",
+   "variantes": [
+    "politica",
+    "elecciones",
+    "presidente",
+    "opinion politica",
+    "culpa del gobierno"
+   ],
+   "palabras": [
+    "gobierno",
+    "presidente",
+    "politica",
+    "elecciones",
+    "congreso",
+    "alcalde",
+    "opinion"
+   ],
+   "respuesta": "Solo sé de El Niño y de esta página, y no doy opiniones políticas. Lo que la página sí muestra es que el daño depende de la exposición y de cuánto demora reconstruir: la reconstrucción de 2017 seguía abierta nueve años después.",
+   "fuente": "Alcance del asistente; página («Recuperación»)",
+   "enlace": "index.html#recuperar"
+  },
+  {
+   "id": "fuera-tema-otros-fenomenos",
+   "pregunta": "¿Y los sismos, tsunamis o volcanes?",
+   "variantes": [
+    "terremoto",
+    "tsunami",
+    "sismo",
+    "volcan",
+    "friaje"
+   ],
+   "palabras": [
+    "sismo",
+    "terremoto",
+    "tsunami",
+    "volcan",
+    "friaje",
+    "temblor"
+   ],
+   "respuesta": "Solo sé de El Niño y de esta página. Para sismos y tsunamis consulta las fuentes oficiales del Perú, como el IGP y el INDECI.",
+   "fuente": "Alcance del asistente",
+   "enlace": "index.html"
+  }
+ ]
+}
