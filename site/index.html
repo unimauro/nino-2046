@@ -25,7 +25,7 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=53">
+<link rel="stylesheet" href="css/estilo.css?v=54">
 </head>
 
 
@@ -38,11 +38,12 @@
     <p class="sobre">Alerta · El Niño 2026-27 · Perú</p>
     <h1>¿Cada cuánto vuelve El Niño?</h1>
     <p class="titular" id="titular"></p>
-    <p class="bajada">El Niño no es un reloj: es un pulso irregular del Pacífico. Aquí están 156 años de ese pulso, el récord de 2026 y, a la derecha de la línea blanca, el rango de 400 futuros simulados.</p>
+    <p class="bajada">El Niño no es un reloj: es un pulso irregular del Pacífico. Aquí está la temperatura real del mar en 156 años de ese pulso, el récord de 2026 y, a la derecha de la línea blanca, el rango de 400 futuros simulados sobre un mar cada vez más caliente.</p>
   </div>
   <div class="lienzo-caja hero-lienzo">
-    <canvas id="c-hero" aria-label="Serie del índice Niño 3.4 desde 1870, seguida de un futuro simulado hasta 2100"></canvas>
+    <canvas id="c-hero" aria-label="Temperatura real del Pacífico central (Niño 3.4) desde 1870, seguida de un futuro simulado hasta 2100"></canvas>
   </div>
+  <div class="chips" id="hero-unidad" aria-label="Qué medir"><button data-u="real" class="on">Temperatura real (°C)</button><button data-u="anom">Anomalía (la vara oficial)</button></div>
   <p class="nota" id="nota-hero"></p>
   <div class="chips esc-chips" aria-label="Escenario del futuro"></div>
   <div class="chips" id="hero-vistas" aria-label="Acercar el gráfico">
@@ -89,7 +90,7 @@
   <div class="lienzo-caja alto-l"><canvas id="c-lluvia" aria-label="Sesenta futuros simulados con sus episodios de El Niño entre 2027 y 2100"></canvas></div>
   <div class="tarjetas" id="stats"></div>
   <div class="tabla-caja"><table id="t-picos"></table></div>
-  <p class="nota"><b>¿Por qué los Niños futuros no superan al de 2026?</b> Porque 2026 es un récord, y un récord es por definición raro: si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes sean parecidos a los de 1982, 1997 o 2015, no más fuertes. Para que cada Niño sea más fuerte que el anterior hace falta que el Pacífico siga volviéndose más variable con los años. Eso es lo que muestra el escenario <b>“Si no se hace nada”</b>: compara la tabla con el resto. <a href="datos.html#escala">¿Qué es un Niño «fuerte» y en qué se mide? →</a></p>
+  <p class="nota"><b>¿Los Niños futuros superan al de 2026?</b> En temperatura real, sí: cada Niño ocurre sobre un mar de fondo más caliente (últimas columnas de la tabla y la sección <a href="#real">En temperatura real</a>). En anomalía, rara vez, porque esa vara se mueve con el calentamiento y porque 2026 es un récord, y un récord es por definición raro: si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes sean parecidos a los de 1982, 1997 o 2015, no más fuertes. Para que cada Niño sea más fuerte que el anterior hace falta que el Pacífico siga volviéndose más variable con los años. Eso es lo que muestra el escenario <b>“Si no se hace nada”</b>: compara la tabla con el resto. <a href="datos.html#escala">¿Qué es un Niño «fuerte» y en qué se mide? →</a></p>
 </section>
 
 <section id="verano">
@@ -228,13 +229,13 @@
 })();
 </script>
 
-<script type="module" src="js/app.js?v=53"></script>
+<script type="module" src="js/app.js?v=54"></script>
 
-<script type="module" src="js/verano.js?v=53"></script>
+<script type="module" src="js/verano.js?v=54"></script>
 
-<script type="module" src="js/asistente.js?v=53"></script>
+<script type="module" src="js/asistente.js?v=54"></script>
 
-<script type="module" src="js/audio.js?v=53"></script>
+<script type="module" src="js/audio.js?v=54"></script>
 
 </body>
 </html>
