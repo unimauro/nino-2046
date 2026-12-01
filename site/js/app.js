@@ -112,6 +112,17 @@ function recuperacion(k, R) {
   }
   return { p50: g50 / N, p100: g100 / N, enRec: enRec / N };
 }
+const cacheB = new Map();
+function bandaAnual(k) { // por año: percentiles 10/50/90 del pico anual de los 400 futuros, y prob. de superar el récord
+  const id = idK(k);
+  if (cacheB.has(id)) return cacheB.get(id);
+  const c = futuros(k), rec = obs.eventos34.find((e) => e.en_curso)?.pico ?? Math.max(...obs.eventos34.map((e) => e.pico)), filas = [];
+  for (let a = 2027; a <= 2100; a++) {
+    const i0 = Math.round((a - T0F) * 12), i1 = i0 + 12, mx = c.map((f) => { let m = -9; for (let i = Math.max(0, i0); i < Math.min(i1, f.x.length); i++) if (f.x[i] > m) m = f.x[i]; return m; }).sort((x, y) => x - y);
+    filas.push({ a, p10: mx[Math.floor(N * 0.1)], p50: mx[N >> 1], p90: mx[Math.floor(N * 0.9)], max: mx[N - 1], sup: mx.filter((v) => v > rec).length / N });
+  }
+  const r = { filas, rec }; cacheB.set(id, r); return r;
+}
 const kActual = () => ESC[estado.esc].k;
 const destacada = () => futuros(kActual())[estado.destacado % N];
 
@@ -176,7 +187,22 @@ const heroe = lienzo("#c-hero", (ctx, w, h) => {
   const visibles = (serie, t0) => { const p = []; for (let i = 0; i < serie.length; i++) { const t = t0 + i / 12; if (t >= A0 - 0.2 && t <= A1 + 0.2) p.push([X(t), Y(serie[i])]); } return p; };
   const d = destacada();
   area(visibles(serieObs, obs.inicio), 0.85);
-  area(visibles([serieObs[serieObs.length - 1], ...d.x], T0F - 1 / 12), 0.45);
+  area(visibles([serieObs[serieObs.length - 1], ...d.x], T0F - 1 / 12), 0.22);
+  { // rango de los 400 futuros (pico de cada año) y récord de 2026
+    const B = bandaAnual(kActual()), vis = B.filas.filter((f) => f.a + 0.5 >= A0 && f.a - 0.5 <= A1);
+    ctx.save(); ctx.beginPath(); ctx.rect(ml, 0, Math.max(0, xLim - ml), h); ctx.clip();
+    if (vis.length > 1) {
+      ctx.beginPath(); vis.forEach((f, i) => (i ? ctx.lineTo(X(f.a + 0.5), Y(f.p90)) : ctx.moveTo(X(f.a + 0.5), Y(f.p90))));
+      [...vis].reverse().forEach((f) => ctx.lineTo(X(f.a + 0.5), Y(f.p10))); ctx.closePath(); ctx.fillStyle = "#fbbf2433"; ctx.fill();
+      ctx.beginPath(); vis.forEach((f, i) => (i ? ctx.lineTo(X(f.a + 0.5), Y(f.p90)) : ctx.moveTo(X(f.a + 0.5), Y(f.p90)))); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.6; ctx.stroke();
+    }
+    const xr0 = Math.max(ml, X(2026.5));
+    if (xr0 < w - mr) {
+      ctx.setLineDash([6, 4]); ctx.strokeStyle = "#f0abfc"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(xr0, Y(B.rec)); ctx.lineTo(w - mr, Y(B.rec)); ctx.stroke(); ctx.setLineDash([]);
+      texto(ctx, `récord 2026: +${B.rec.toFixed(1)} °C`, w - mr - 6, Y(B.rec) - 6, { color: "#f0abfc", alin: "right", tam: 10.5, peso: 600 });
+    }
+    ctx.restore();
+  }
 
   ctx.save(); ctx.beginPath(); ctx.rect(ml, 0, Math.max(0, xLim - ml), h); ctx.clip();
   const ancho = w > 560, cerca = span < 70;
@@ -197,7 +223,7 @@ const heroe = lienzo("#c-hero", (ctx, w, h) => {
     texto(ctx, "2046", X(2046), mt + 16, { color: "#fbbf24", alin: "center", tam: 10 });
   }
   ctx.restore();
-  texto(ctx, "Niño 3.4 (°C) · caliente arriba, frío abajo", w - mr - 6, h - mb - 8, { alin: "right", tam: 10 });
+  texto(ctx, "Niño 3.4 (°C) · caliente arriba, frío abajo · banda amarilla: 8 de cada 10 futuros (pico de cada año)", w - mr - 6, h - mb - 8, { alin: "right", tam: 10 });
 
   const t = vista.cursor;
   if (t !== null && t >= A0 && t <= A1 && X(t) <= xLim) {
@@ -475,8 +501,12 @@ const lienzoSd = lienzo("#c-sd", (ctx, w, h) => {
   texto(ctx, `${min[1].toFixed(2)}`, X(min[0]), Y(min[1]) + 16, { alin: "center", color: TINTA, tam: 11 });
   $("#nota-sd").innerHTML = `Cada punto es la variabilidad del Pacífico central en los 30 años alrededor de esa fecha. Bajó hasta <b>${min[1].toFixed(2)} °C</b> hacia ${min[0]} y hoy está en <b>${vu.toFixed(2)} °C</b>, el valor más alto del registro: <b>${Math.round((vu / min[1] - 1) * 100)} % más</b>. La intensidad sí viene subiendo desde mediados del siglo XX. Lo que estos datos no permiten afirmar es la causa: el modelo calibrado, sin ningún cambio climático, produce por azar ventanas de 30 años entre ${b.p05.toFixed(2)} y ${b.p95.toFixed(2)} °C, y lo observado todavía cabe en ese rango. Un siglo y medio de datos no alcanza para separar la tendencia del azar.`;
 });
+function notaHeroe() {
+  const B = bandaAnual(kActual()), dec = (a, b) => { const s = B.filas.filter((f) => f.a >= a && f.a <= b); return 1 - s.reduce((p, f) => p * (1 - f.sup), 1); };
+  $("#nota-hero").innerHTML = `Lo que ves a la derecha de “hoy” con <b>${ESC[estado.esc].nombre.toLowerCase()}</b>: la banda amarilla es el rango del Niño más fuerte de cada año en 8 de cada 10 futuros; la línea tenue, uno de ellos al azar. Que algún Niño supere el récord de 2026 tiene una probabilidad de <b>${pct(dec(2027, 2050))}</b> hasta 2050 y de <b>${pct(dec(2051, 2100))}</b> entre 2051 y 2100. Cambia el escenario para comparar.`;
+}
 function pintarTodo() {
-  seccionHoy();
+  seccionHoy(); notaHeroe();
   $$(".esc-chips button").forEach((b) => b.classList.toggle("on", b.dataset.esc === estado.esc));
   $("#estres").hidden = estado.esc !== "estres";
   lienzos.forEach((l) => l.pintar());

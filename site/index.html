@@ -8,7 +8,7 @@
 <meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
 <meta property="og:description" content="156 años de datos y 400 futuros simulados: la frecuencia de El Niño hoy y hacia 2046.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/estilo.css?v=11">
+<link rel="stylesheet" href="css/estilo.css?v=13">
 </head>
 <body>
 
@@ -16,11 +16,13 @@
   <div class="hero-txt">
     <p class="sobre">Perú · 1870 → 2100</p>
     <h1>¿Cada cuánto vuelve El Niño?</h1>
-    <p class="bajada">El Niño no es un reloj: es un pulso irregular del Pacífico. Aquí están 156 años de ese pulso y, a la derecha de la línea blanca, uno de los futuros posibles.</p>
+    <p class="bajada">El Niño no es un reloj: es un pulso irregular del Pacífico. Aquí están 156 años de ese pulso, el récord de 2026 y, a la derecha de la línea blanca, el rango de 400 futuros simulados.</p>
   </div>
   <div class="lienzo-caja hero-lienzo">
     <canvas id="c-hero" aria-label="Serie del índice Niño 3.4 desde 1870, seguida de un futuro simulado hasta 2100"></canvas>
   </div>
+  <p class="nota" id="nota-hero"></p>
+  <div class="chips esc-chips" aria-label="Escenario del futuro"></div>
   <div class="chips" id="hero-vistas" aria-label="Acercar el gráfico">
     <button data-tramo="1870,2101" class="on">Todo</button>
     <button data-tramo="1950,2027">Desde 1950</button>
@@ -244,10 +246,10 @@
   <p>Carlos Cárdenas Fernández · <a href="https://unimauro.github.io">unimauro.github.io</a> · Elaborado con apoyo de IA. Datos al <span id="f-fecha"></span>.</p>
 </footer>
 
-<script type="module" src="js/app.js?v=10"></script>
-<script type="module" src="js/oceano.js?v=10"></script>
-<script type="module" src="js/mapa.js?v=10"></script>
-<script type="module" src="js/calor.js?v=11"></script>
-<script type="module" src="js/ysi.js?v=12"></script>
+<script type="module" src="js/app.js?v=13"></script>
+<script type="module" src="js/oceano.js?v=13"></script>
+<script type="module" src="js/mapa.js?v=13"></script>
+<script type="module" src="js/calor.js?v=13"></script>
+<script type="module" src="js/ysi.js?v=13"></script>
 </body>
 </html>
