@@ -659,7 +659,7 @@ const cacheReal = new Map();
 function realDecadas(k, tipo) { // pico más caliente (temperatura real) de cada década en los 400 futuros
   const clave = idK(k) + tipo; if (cacheReal.has(clave)) return cacheReal.get(clave);
   const c = futuros(k), mes0 = mod.inicio_futuro.mes, dec = [], cl = BASE.n34.clim;
-  for (let d0 = 2027; d0 < 2100; d0 += 10) dec.push({ a0: d0, a1: Math.min(d0 + 10, 2101), v: [] });
+  for (let d0 = 2027; d0 + 10 <= 2101; d0 += 10) dec.push({ a0: d0, a1: Math.min(d0 + 10, 2101), v: [] });
   const sup = { 2050: 0, 2070: 0, 2100: 0 };
   for (const f of c) {
     const mx = dec.map(() => -99); let primero = null;
@@ -709,8 +709,8 @@ function seccionReal() {
   const tj = (k, v, dd, n) => `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${dd}</div></div>`;
   const b50 = baseEn(2050, t), b70 = baseEn(2070, t), bHoy = baseEn(2026, t);
   $("#real-stats").innerHTML =
-    tj("Pico más caliente hacia 2050", `${f1(d(r, 2045).p50)} <small>°C</small>`, `mediana de la década 2047-2056 en los 400 futuros · récord 2026: ${f1(rec)}`, 2) +
-    tj("Pico más caliente hacia 2070", `${f1(d(r, 2067).p50)} <small>°C</small>`, `década 2067-2076 · sin el calentamiento de fondo: ${f1(d(rObs, 2067).p50)}`, 3) +
+    tj("Pico más caliente hacia 2050", `${f1(d(r, 2050).p50)} <small>°C</small>`, `mediana de la década 2047-2056 en los 400 futuros · récord 2026: ${f1(rec)}`, 2) +
+    tj("Pico más caliente hacia 2070", `${f1(d(r, 2070).p50)} <small>°C</small>`, `década 2067-2076 · sin el calentamiento de fondo: ${f1(d(rObs, 2070).p50)}`, 3) +
     tj("Supera el récord de 2026", `${pct(r.sup[2050])}`, `de los futuros antes de 2050 · ${pct(r.sup[2070])} antes de 2070`, 3) +
     tj("Mar de fondo más caliente", `+${f1(b70 - bHoy)} <small>°C</small>`, `en 2070 respecto de hoy (+${f1(b50 - bHoy)} en 2050) · ${t === "obs" ? "tendencia medida" : "0.8 × calentamiento global del IPCC"}`, 1);
   $("#nota-real").innerHTML = `Escenario: <b>${ESC[id].nombre}</b>. Temperatura real = normal del mes (1991-2020) + base de calentamiento + anomalía simulada, con un ajuste de ${f1(BASE.meta.ajuste_modelo)} °C para que, con el clima de siempre, el modelo reproduzca los picos medidos. ${t === "nada" ? "Base: emisiones altas (IPCC SSP5-8.5)." : t === "cambia" ? "Base: el mundo baja sus emisiones (IPCC SSP1-2.6)." : `Base: la tendencia medida en esta zona, +${BASE.n34.tendencia_decada.toFixed(2)} °C por década.`}`;
