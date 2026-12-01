@@ -8,6 +8,7 @@ Lee site/fuente.html (si no existe, lo crea copiando el index.html actual) y esc
   impacto.html Impacto productivo, educación, empleo e ingreso (sección propia) + descargas
 Cada página carga solo el JavaScript que usa.
 """
+import json
 import re
 from pathlib import Path
 
@@ -22,9 +23,13 @@ cuerpo = src[src.index("<body>") + len("<body>"): src.index("<main>")]
 hero = cuerpo[cuerpo.index('<header class="hero">'): cuerpo.index("</header>") + len("</header>")]
 boton_tema = cuerpo[: cuerpo.index('<header class="hero">')]
 pie = src[src.index("<footer>"): src.index("</footer>") + len("</footer>")]
+_obs = json.loads((SITE / "data" / "observado.json").read_text())
+_n = _obs["inicio"] * 12 + len(_obs["n34"]) - 1
+_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"]
+pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "25"
+VERSION = "26"
 
 PAGINAS = {
     "index.html": {

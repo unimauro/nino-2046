@@ -142,6 +142,7 @@ section { scroll-margin-top: 54px; }
 .ver.bajo { border-color: #38bdf8; } .ver.conocido { border-color: #ef4444; } .ver.nunca { border-color: #f0abfc; } .ver.fuera { border-color: #a855f7; background: var(--fuera); }
 #ysi-mod table { margin-top: 12px; max-width: 560px; }
 [hidden] { display: none !important; }
+.conmutador:empty { display: none; }
 .alto-calor.planeta { height: clamp(220px, 34vw, 430px); }
 #calor-zonas.on { background: var(--boton); color: #1a1200; border-color: var(--boton); }
 #calor-caja canvas { background: #9ccfe2; }
