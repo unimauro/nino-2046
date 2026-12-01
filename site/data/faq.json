@@ -1720,6 +1720,30 @@
    "respuesta": "No. «Fuerte» describe el calor del mar, no el daño. 2015-16 fue muy fuerte en el Pacífico central y casi no golpeó al Perú; en 2017, el Niño costero causó enormes daños sin que hubiera Niño en el Pacífico central. Para la costa importa la temperatura real del mar frente al norte, sobre todo si pasa de unos 27 °C en el verano.",
    "fuente": "NOAA OISST; esta página",
    "enlace": "datos.html#escala"
+  },
+  {
+   "id": "picos-reales",
+   "pregunta": "¿Cada Niño alcanza picos más altos de temperatura?",
+   "variantes": [
+    "la anomalía diluye el calentamiento",
+    "base móvil de 30 años",
+    "temperatura real de cada niño",
+    "cada niño es más caliente"
+   ],
+   "palabras": [
+    "picos",
+    "pico",
+    "base",
+    "movil",
+    "diluye",
+    "real",
+    "calentamiento",
+    "mas",
+    "altos"
+   ],
+   "respuesta": "En el Pacífico central sí: el mes más caliente de cada gran Niño fue 28.85 °C en 1982, 28.93 en 1997, 29.54 en 2015 y 30.01 en octubre de 2026 (NOAA OISST). La anomalía se mide contra una base de 30 años que se va moviendo, y eso absorbe parte del calentamiento de fondo: sirve para contar Niños, pero esconde que cada uno ocurre sobre un mar más caliente. Frente a la costa, los picos de 1983, 1998, 2017 y 2023 rondan 28.2-28.5 °C; el de 2026-27 llegará en febrero-marzo.",
+   "fuente": "NOAA CPC, sstoi.indices (OISST v2.1)",
+   "enlace": "datos.html#escala"
   }
  ]
 }
