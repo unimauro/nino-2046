@@ -25,7 +25,7 @@ const ESC = {
   altas: { nombre: "Si sigue subiendo (+17 %)", k: mod.escala_ruido["2.0"], nota: "Supuesto: la variabilidad sigue subiendo hasta 17 % sobre el promedio 1950-2025, algo más que los últimos 30 años con 2026 incluido. Es una cota alta, no la proyección central." },
   tend: { nombre: "Si la tendencia sigue (por defecto)", k: null, nota: "" },
   tend2: { nombre: "Tendencia acelerada (×2)", k: null, nota: "" },
-  cat: { nombre: "Catastrófico: un Niño fuerte cada 3-4 años", k: 2.5, nota: "Escenario de crisis, no proyección: la energía del Pacífico sube 2.5 veces sobre la calibración y se mantiene hasta 2100. En el modelo da un Niño fuerte cada 3.7 años y uno muy fuerte cada 4.7. Ningún estudio publicado lo proyecta; sirve para medir qué pasaría si El Niño fuerte se volviera casi permanente." },
+  cat: { nombre: "Catastrófico: un Niño fuerte cada 3-4 años", k: 2.5, nota: "Escenario de crisis, no proyección: la energía del Pacífico sube 2.5 veces sobre la calibración y se mantiene hasta 2100. En los 400 futuros de la página da un Niño fuerte cada 3.8 años y uno muy fuerte cada 4.8. Ningún estudio publicado lo proyecta; sirve para medir qué pasaría si El Niño fuerte se volviera casi permanente." },
   cat2: { nombre: "Catastrófico hasta 2060, luego baja", k: null, nota: "Escenario de crisis, no proyección: un Niño fuerte cada 3-4 años hasta 2060 y después la energía del Pacífico baja poco a poco hasta la variabilidad actual en 2100, como si el calentamiento se frenara." },
   estres: { nombre: "Prueba de estrés", k: 1.4, nota: "No es una proyección. Sube la energía del Pacífico más allá de lo que plantea la literatura para ver cuánto haría falta para tener un Niño fuerte cada pocos años." },
 };
