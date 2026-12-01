@@ -1,0 +1,1563 @@
+{
+ "meta": {
+  "titulo": "¿Quedarse y proteger o reubicar? Costo-beneficio por tipo de caso",
+  "fecha": "2026-12-01",
+  "script": "etl/costo_beneficio.py",
+  "unidad": "soles por hogar expuesto, valor presente a 30 años (precios corrientes de cada fuente, sin ajustar inflación)",
+  "horizonte_anios": 30,
+  "descuento": {
+   "tasa_anios_1_20": 0.08,
+   "tasa_anios_21_30": 0.055,
+   "factor_anualidad_30": 11.435,
+   "fuente": "mef_tsd"
+  },
+  "frecuencias": {
+   "historica": {
+    "cada": 9.6,
+    "rango_cada": [
+     5,
+     22
+    ],
+    "nota": "Niño fuerte (≥ +1,5 °C en el índice del sitio), 1950-2025; IC 95 % de 5 a 22 años",
+    "fuente": "sitio_frec"
+   },
+   "si_no_se_hace_nada": {
+    "cada": 5.9,
+    "rango_cada": [
+     5.5,
+     6.5
+    ],
+    "nota": "Escenario «Si no se hace nada», 400 futuros del simulador del sitio",
+    "fuente": "sitio_frec"
+   }
+  },
+  "tipo_cambio": {
+   "valor": 3.75,
+   "estado": "supuesto propio"
+  },
+  "estados": {
+   "verificado": "Leído en la fuente original.",
+   "referencial": "Prensa, nota oficial o división propia de cifras publicadas.",
+   "supuesto propio": "Valor elegido para este análisis; se muestra su rango.",
+   "sin_dato": "No se encontró cifra."
+  },
+  "omitido": [
+   "Vidas: no se valorizan (2017: 162 muertos en todo el país). Incluirlas hace más atractivas la protección y la reubicación.",
+   "Daño a carreteras, colegios, salud y empresas: se cuenta solo lo del hogar.",
+   "Niños seguidos: si el siguiente llega antes de terminar de reconstruir, el daño crece; aquí cada evento es independiente.",
+   "El índice del sitio es el Pacífico central; el Niño costero de 2017 golpeó sin ser «fuerte» en ese índice. La frecuencia es una aproximación.",
+   "Costo de impedir que se vuelva a ocupar la zona que se deja (Ley 29869, arts. 19 y 21): sin dato."
+  ],
+  "comparacion_literatura": "Proteger rinde ≈ 4 a 6 por 1 en estudios internacionales (Lifelines 2019; NIBS 2019). Sirve de control: si el modelo diera mucho más o mucho menos, algo estaría mal."
+ },
+ "fuentes": {
+  "mef_tsd": {
+   "nombre": "MEF, Anexo 11 de la Directiva 001-2019-EF/63.01 (parámetros de evaluación social): TSD 8 % (Seminario, 2017) para los años 1-20; 5,5 % para los años 21-49",
+   "url": "https://www.mef.gob.pe/contenidos/inv_publica/anexos/anexo11_directiva001_2019EF6301.pdf",
+   "estado": "verificado"
+  },
+  "sitio_frec": {
+   "nombre": "Este sitio: Niño fuerte (pico ≥ +1,5 °C) cada 9,6 años en 1950-2025 (8 en 76,9 años; IC 95 % de 5 a 22 años); «Si no se hace nada»: cada 5,9 años (FAQ: 5,5 a 6,5) en los 400 futuros",
+   "url": "docs/validacion.md y site/data/faq.json (id «dos caminos»)",
+   "estado": "supuesto propio (modelo del sitio)"
+  },
+  "indeci_2017": {
+   "nombre": "INDECI, Compendio Estadístico 2017: 63 802 viviendas destruidas o inhabitables y 350 181 afectadas",
+   "url": "https://cdn.www.gob.pe/uploads/document/file/1048401/20180227171454120200726-15599-1ptpifw.pdf",
+   "estado": "verificado"
+  },
+  "cenepred_2025": {
+   "nombre": "CENEPRED, escenario lluvias verano 2025 (vía Correo): 1 390 557 personas en riesgo muy alto de inundación; 2 382 479 por huaicos; 1 114 862 viviendas",
+   "url": "https://diariocorreo.pe/peru/mas-de-40000-centros-poblados-en-riesgo-por-lluvias-segun-cenepred-noticia/",
+   "estado": "referencial"
+  },
+  "arcc_viv": {
+   "nombre": "Andina: la ARCC asiste a 45 854 familias que perdieron su vivienda con S/ 1174 M (≈ S/ 25 600 por familia, división propia); PIRCC S/ 25 655 M",
+   "url": "https://andina.pe/agencia/noticia-reconstruyendo-vidas-tras-nino-costero-726636.aspx",
+   "estado": "referencial"
+  },
+  "techo_propio": {
+   "nombre": "Bono Techo Propio, construcción en sitio propio 2026: hasta ≈ S/ 33 000 (prensa; el valor cambia por convocatoria y región)",
+   "url": "https://libero.pe/bonos-y-subsidios/peru/2026/03/28/techo-propio-aprueban-bono-de-33-mi-soles-construir-tu-vivienda-propia-bonos-peruanos-2644684",
+   "estado": "referencial"
+  },
+  "una_sola_fuerza": {
+   "nombre": "«Una Sola Fuerza», Piura: S/ 16,1 M para 259 familias (≈ S/ 62 200 por familia, división propia); abandonada y con módulos inundados",
+   "url": "https://elbuho.pe/2023/12/piura-ministerio-de-vivienda-abandona-proyecto-una-sola-fuerza-para-damnificados-del-nino-costero/",
+   "estado": "referencial"
+  },
+  "bm_bogota": {
+   "nombre": "Banco Mundial/GFDRR (Correa, ed., 2011), Preventive Resettlement..., cap. 5 (Nueva Esperanza, Bogotá): costo medio por hogar reasentado US$ 15 121 (casa + asistencia social, técnica y legal); programa total US$ 17 M (2004-2009)",
+   "url": "https://documents1.worldbank.org/curated/en/674571468047054696/text/702830ESW0P1100ventive0resettlement.txt",
+   "estado": "verificado"
+  },
+  "bae": {
+   "nombre": "Bono de Arrendamiento para Emergencias: S/ 500 al mes hasta 24 meses (RM 202-2026-VIVIENDA, vía El Peruano)",
+   "url": "https://elperuano.pe/noticia/296153-familias-damnificadas-por-lluvias-recibiran-bono-de-s500-al-mes-para-acceder-a-un-hogar-seguro",
+   "estado": "referencial"
+  },
+  "chosica_150": {
+   "nombre": "Canal N: partida de S/ 150 M para diques y descolmatación en 10 quebradas de Lurigancho-Chosica (fecha de la nota no visible)",
+   "url": "https://canaln.pe/actualidad/chosica-geomalla-quebrada-carosio-requiere-reparacion-n494811",
+   "estado": "referencial"
+  },
+  "rimac_2000": {
+   "nombre": "El Peruano: proyecto integral del río Rímac (23 quebradas, 63,5 km) valorizado en más de S/ 2000 M, aún sin financiamiento asegurado",
+   "url": "https://www.elperuano.pe/noticia/300468-presentan-proyectos-de-prevencion-de-desastres",
+   "estado": "referencial"
+  },
+  "huaycoloro": {
+   "nombre": "Gestión: solución de la quebrada Huaycoloro supera S/ 305 M; Contraloría alerta incertidumbre",
+   "url": "https://gestion.pe/peru/contraloria-alerta-incertidumbre-en-culminacion-de-obra-para-evitar-inundaciones-en-quebrada-huaycoloro-noticia/",
+   "estado": "referencial"
+  },
+  "piura_drenaje": {
+   "nombre": "El Tiempo (4-jul-2026): ANIN estima el drenaje pluvial de Piura, Castilla, Veintiséis de Octubre y Catacaos en S/ 7700 M (730 cuencas ciegas)",
+   "url": "https://eltiempo.pe/local/mas-de-700-cuencas-ciegas-amenazan-a-piuranos/",
+   "estado": "referencial"
+  },
+  "piura_drenaje_pob": {
+   "nombre": "Correo (22-feb-2026): el drenaje pluvial de Piura beneficiará a 682 839 habitantes; perfil con 33 % de avance",
+   "url": "https://diariocorreo.pe/edicion/piura/avanzan-estudios-del-proyecto-de-drenaje-pluvial-en-piura-castilla-veintiseis-de-octubre-y-catacaos-noticia/",
+   "estado": "referencial"
+  },
+  "piura_defensas": {
+   "nombre": "Correo: la ARCC financió cerca de S/ 400 M en obras de prevención en el río Piura y drenaje (más de 21 km de defensas y diques)",
+   "url": "https://diariocorreo.pe/edicion/piura/piura-la-arcc-financio-obras-de-prevencion-por-cerca-de-s-400-millones-en-rio-y-drenaje-pluvial-noticia/",
+   "estado": "referencial"
+  },
+  "piura_integral": {
+   "nombre": "Andina: la solución integral del río Piura superaría los S/ 4000 M (presentaciones al Congreso hablan de ≈ S/ 4986 M)",
+   "url": "https://andina.pe/ingles/noticia-reconstruccion-primera-actividad-solucion-integral-del-rio-piura-sera-salida-al-mar-886315.aspx",
+   "estado": "referencial"
+  },
+  "piura_reconst": {
+   "nombre": "Correo: en la región Piura se transfirieron S/ 7219 M para la reconstrucción y se gastaron S/ 4187 M en cinco años",
+   "url": "https://diariocorreo.pe/edicion/piura/retraso-reconstruccion-1092-obras-pendientes-piura-noticia/",
+   "estado": "referencial"
+  },
+  "piura_2017_viv": {
+   "nombre": "Mongabay (2023): en 2017 la región Piura tuvo más de 20 400 damnificados, 2300 viviendas inhabitables y 2400 colapsadas",
+   "url": "https://es.mongabay.com/2023/03/desbordes-inundaciones-por-lluvias-en-piura-peru/",
+   "estado": "referencial"
+  },
+  "trujillo_quebradas": {
+   "nombre": "Correo (8-jul-2025): obra de las quebradas San Idelfonso y San Carlos por más de S/ 1300 M; cerca de 70 000 personas en la zona de intervención directa y más de 800 000 en Trujillo metropolitano",
+   "url": "https://diariocorreo.pe/edicion/la-libertad/proyecto-quebradas-san-idelfonso-y-san-carlos-protegera-a-mas-de-800-mil-trujillanos-frente-a-lluvias-peru-noticia/",
+   "estado": "referencial"
+  },
+  "trujillo_drenaje": {
+   "nombre": "ARCC (ene-2022, presentación al Congreso): drenaje pluvial de Trujillo S/ 260,6 M + S/ 9,7 M",
+   "url": "https://www.congreso.gob.pe/Docs/comisiones2021/pro-inversion/files/presentaciones/drenaje_pluvial.pdf",
+   "estado": "referencial"
+  },
+  "san_ildefonso_parcial": {
+   "nombre": "Andina: obras en quebradas de Trujillo con riesgos por falta de seguro y presupuesto; ANIN reconoce que mitigarán solo en parte",
+   "url": "https://andina.pe/agencia/noticia-trujillo-obras-quebradas-presentan-riesgos-falta-seguro-y-presupuesto-1052908.aspx",
+   "estado": "referencial"
+  },
+  "dano_publico": {
+   "nombre": "Cálculo propio: daño fuera de la vivienda (pistas, puentes, colegios, agua, salud) repartido entre las 1 114 862 viviendas en riesgo de CENEPRED. Bajo ≈ mitad del central; central = US$ 3124 M (Macroconsult, a mar-2017) × 3,25 / 1 114 862 ≈ S/ 9100; alto = PIRCC S/ 25 655 M / 1 114 862 ≈ S/ 23 000 (incluye prevención y sobrecostos)",
+   "url": "https://rpp.pe/economia/economia/el-nino-costero-danos-ya-suman-s--noticia-1039319",
+   "estado": "referencial"
+  },
+  "macroconsult_2017": {
+   "nombre": "RPP (24-mar-2017): Macroconsult estima daños del Niño costero en US$ 3124 M a esa fecha; Lima US$ 574 M",
+   "url": "https://rpp.pe/economia/economia/el-nino-costero-danos-ya-suman-s--noticia-1039319",
+   "estado": "referencial"
+  },
+  "mi_abrigo": {
+   "nombre": "Andina: Mi Abrigo en Puno, ≈ S/ 11 M para 755 viviendas (≈ S/ 14 600 por vivienda, división propia)",
+   "url": "https://andina.pe/agencia/noticia-puno-acondicionara-755-viviendas-termicas-para-enfrentar-las-heladas-746698.aspx",
+   "estado": "referencial"
+  },
+  "wasiymi": {
+   "nombre": "Andina (dic-2025): 38 viviendas rurales Wasiymi en Cabanillas y Mañazo por más de S/ 2 M (≈ S/ 53 000 por vivienda, división propia)",
+   "url": "https://andina.pe/agencia/noticia-puno-mvcs-entrega-38-viviendas-rurales-wasiymi-cabanillas-y-manazo-1056635.aspx",
+   "estado": "referencial"
+  },
+  "sac": {
+   "nombre": "Seguro Agrícola Catastrófico: hasta S/ 1000 por ha (MIDAGRI; ver docs/plan_ayuda.md)",
+   "url": "docs/plan_ayuda.md",
+   "estado": "referencial"
+  },
+  "ingreso_inei": {
+   "nombre": "Prensa citando al INEI: ingreso real per cápita S/ 1196 al mes en 2024; línea de pobreza S/ 454 por persona (S/ 1816 para un hogar de 4)",
+   "url": "https://canaln.pe/actualidad/pobreza-monetaria-bajo-276-2024-segun-inei-n483303",
+   "estado": "referencial"
+  },
+  "nibs": {
+   "nombre": "NIBS (2019), Natural Hazard Mitigation Saves: subvenciones federales de mitigación ahorran ≈ US$ 6 por cada US$ 1",
+   "url": "https://nibs.org/projects/natural-hazard-mitigation-saves-2019-report",
+   "estado": "verificado"
+  },
+  "lifelines": {
+   "nombre": "Banco Mundial (2019), Lifelines: en países de ingreso bajo y medio, infraestructura más resistente rinde ≈ US$ 4 por cada US$ 1 con cambio climático (≈ 2 sin él)",
+   "url": "https://www.worldbank.org/en/news/press-release/2019/06/19/42-trillion-can-be-saved-by-investing-in-more-resilient-infrastructure-new-world-bank-report-finds",
+   "estado": "referencial"
+  },
+  "sedapal": {
+   "nombre": "Gestión (14-ago-2023): Sedapal estima S/ 51 222 M para agua al 100 % al 2040",
+   "url": "https://gestion.pe/economia/sedapal-gobiernos-previos-prometieron-100-de-cobertura-pero-eso-es-imposible-noticia/",
+   "estado": "referencial"
+  },
+  "cabecera": {
+   "nombre": "Gestión (30-ago-2026): Obras de Cabecera, fase 1 US$ 779,5 M; adjudicación prevista 1.er trimestre 2027",
+   "url": "https://gestion.pe/economia/megaproyecto-para-traer-mas-agua-para-lima-recien-se-adjudicaria-en-el-verano-2027-sus-fases-y-presupuesto-noticia/",
+   "estado": "referencial"
+  },
+  "desaladora": {
+   "nombre": "Andina (25-ago-2025): desaladora Lima Norte, US$ 204,77 M para más de 570 000 vecinos",
+   "url": "https://andina.pe/agencia/noticia-lima-norte-tendra-primera-planta-convierte-agua-del-mar-potable-1042275.aspx",
+   "estado": "referencial"
+  },
+  "riesgo_distritos": {
+   "nombre": "Este sitio: site/data/riesgo_distritos.json (CENEPRED 2026 + INEI 2020)",
+   "url": "site/data/riesgo_distritos.json",
+   "estado": "verificado"
+  },
+  "migracion": {
+   "nombre": "Este sitio: casos de reubicación (Una Sola Fuerza, Bajo Piura, Catacaos, Mirave) y Ley 29869",
+   "url": "docs/migracion.md",
+   "estado": "referencial"
+  }
+ },
+ "casos": [
+  {
+   "id": "quebradas",
+   "nombre": "Asentamientos en quebradas activas y cauces",
+   "ejemplos": "Piura, Lambayeque, La Libertad (El Porvenir, La Esperanza, Alto Trujillo) y Lima (Chosica, Carapongo, Huachipa)",
+   "reubicar_viable_en_la_practica": true,
+   "poblacion": {
+    "habitantes_distritos": 1518329,
+    "n_distritos": 6,
+    "niveles_lluvias": {
+     "El Porvenir": "alto",
+     "La Esperanza": "alto",
+     "Alto Trujillo": "alto",
+     "Ate": "alto",
+     "Chaclacayo": "alto",
+     "Lurigancho": "alto"
+    },
+    "nota": "Población total de los distritos (INEI 2020). La parte que vive en el cauce o la quebrada: sin dato.",
+    "fuente": "riesgo_distritos"
+   },
+   "resultados": {
+    "historica": {
+     "vp": {
+      "nada": {
+       "central": 34100,
+       "rango": [
+        12200,
+        94600
+       ]
+      },
+      "proteger": {
+       "central": 40200,
+       "rango": [
+        17200,
+        118000
+       ]
+      },
+      "reubicar": {
+       "central": 105500,
+       "rango": [
+        62100,
+        226200
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "nada",
+      "central": "nada",
+      "alto": "nada"
+     },
+     "danio_por_evento": {
+      "bajo": 10200,
+      "central": 28600,
+      "alto": 79400
+     }
+    },
+    "si_no_se_hace_nada": {
+     "vp": {
+      "nada": {
+       "central": 55400,
+       "rango": [
+        19800,
+        154000
+       ]
+      },
+      "proteger": {
+       "central": 49900,
+       "rango": [
+        21100,
+        149800
+       ]
+      },
+      "reubicar": {
+       "central": 111600,
+       "rango": [
+        63100,
+        262400
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "nada",
+      "central": "proteger",
+      "alto": "proteger"
+     },
+     "danio_por_evento": {
+      "bajo": 10200,
+      "central": 28600,
+      "alto": 79400
+     }
+    }
+   },
+   "umbral": {
+    "bajo": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 103000,
+      "si_no_se_hace_nada": 65300
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 5.3
+    },
+    "central": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 294000,
+      "si_no_se_hace_nada": 191100
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 7.2
+    },
+    "alto": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": null,
+      "si_no_se_hace_nada": null
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 6.3
+    }
+   },
+   "beneficio_costo_proteger_central": {
+    "historica": 0.75,
+    "si_no_se_hace_nada": 1.22
+   },
+   "parametros": {
+    "danio_publico": {
+     "bajo": 4500,
+     "central": 9100,
+     "alto": 23000,
+     "estado": "referencial",
+     "fuente": "dano_publico",
+     "nota": "Daño a infraestructura pública por hogar expuesto y por evento grande (2017 como referencia; cifras de 2017 y viviendas en riesgo de 2025)"
+    },
+    "p_destruida": {
+     "bajo": 0.1,
+     "central": 0.25,
+     "alto": 0.5,
+     "estado": "supuesto propio",
+     "fuente": "indeci_2017",
+     "nota": "Probabilidad de que la casa se destruya o quede inhabitable en un Niño fuerte. Promedio nacional 2017: 63 802 / 1 114 862 viviendas en riesgo ≈ 5,7 % (cálculo propio con INDECI y CENEPRED); en el cauce mismo es mucho mayor"
+    },
+    "p_afectada": {
+     "bajo": 0.4,
+     "central": 0.5,
+     "alto": 0.5,
+     "estado": "supuesto propio",
+     "fuente": "indeci_2017",
+     "nota": "Promedio nacional 2017: 350 181 / 1 114 862 ≈ 31 %"
+    },
+    "casa": {
+     "bajo": 25600,
+     "central": 40000,
+     "alto": 62200,
+     "estado": "referencial",
+     "fuente": "arcc_viv",
+     "nota": "Reponer la casa: S/ 25 600 (ARCC 2018, por familia), S/ 33 000 (Techo Propio 2026), S/ 62 200 (Una Sola Fuerza)"
+    },
+    "bienes": {
+     "bajo": 5000,
+     "central": 10000,
+     "alto": 20000,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Muebles, enseres, herramientas"
+    },
+    "alquiler": {
+     "bajo": 12000,
+     "central": 12000,
+     "alto": 12000,
+     "estado": "referencial",
+     "fuente": "bae",
+     "nota": "Bono de arrendamiento: S/ 500 × 24 meses"
+    },
+    "meses_sin_ingreso": {
+     "bajo": 0.5,
+     "central": 1,
+     "alto": 2,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Meses de ingreso perdidos por evento (hogar destruido)"
+    },
+    "reparacion": {
+     "bajo": 0.1,
+     "central": 0.15,
+     "alto": 0.2,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Reparación de una casa afectada, como fracción del valor de la casa"
+    },
+    "c_proteccion": {
+     "bajo": 10000,
+     "central": 20000,
+     "alto": 50000,
+     "estado": "supuesto propio",
+     "fuente": "chosica_150",
+     "nota": "S/ 150 M para 10 quebradas = S/ 15 M por quebrada; dividido entre 1500, 750 o 300 viviendas expuestas por quebrada (número de viviendas: sin dato). Rímac integral > S/ 2000 M y Huaycoloro > S/ 305 M confirman el orden de magnitud"
+    },
+    "mantenimiento": {
+     "bajo": 0.01,
+     "central": 0.02,
+     "alto": 0.03,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Mantenimiento anual (descolmatar diques) como fracción de la inversión"
+    },
+    "eficacia": {
+     "bajo": 0.5,
+     "central": 0.7,
+     "alto": 0.85,
+     "estado": "supuesto propio",
+     "fuente": "san_ildefonso_parcial",
+     "nota": "Fracción del daño que evita la obra; ANIN admite que San Idelfonso mitiga solo en parte"
+    },
+    "anio_proteccion": {
+     "bajo": 1,
+     "central": 4,
+     "alto": 8,
+     "estado": "supuesto propio",
+     "fuente": "huaycoloro",
+     "nota": "Año desde el que la obra protege; las obras de 2017 llevan años de atraso"
+    },
+    "c_reubicacion": {
+     "bajo": 56700,
+     "central": 80000,
+     "alto": 120000,
+     "estado": "supuesto propio",
+     "fuente": "bm_bogota",
+     "nota": "Casa + suelo seguro con agua, desagüe y vías + acompañamiento. Bajo = Bogotá US$ 15 121 × 3,75; Una Sola Fuerza (S/ 62 200) no incluía servicios completos ni suelo seguro"
+    },
+    "perdida_ingreso": {
+     "bajo": 0.1,
+     "central": 0.2,
+     "alto": 0.35,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": "Fracción del ingreso que se pierde tras mudarse (empleo lejos, redes rotas)"
+    },
+    "anios_perdida": {
+     "bajo": 2,
+     "central": 4,
+     "alto": 6,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": "Años que dura esa pérdida"
+    },
+    "anio_reubicacion": {
+     "bajo": 2,
+     "central": 3,
+     "alto": 6,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": "Año desde el que la familia ya vive en el sitio nuevo (Mirave: más de 3 años solo para aprobar)"
+    },
+    "residual": {
+     "bajo": 0.05,
+     "central": 0.15,
+     "alto": 0.4,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": "Daño que queda: familias que vuelven al lote (Mirave) o sitio nuevo mal elegido (Una Sola Fuerza se inundó)"
+    }
+   }
+  },
+  {
+   "id": "bajo_piura",
+   "nombre": "Bajo Piura y Catacaos (inundación del río Piura)",
+   "ejemplos": "Catacaos, Cura Mori, El Tallán, La Arena, La Unión, Bernal, Vice, Cristo Nos Valga",
+   "reubicar_viable_en_la_practica": true,
+   "poblacion": {
+    "habitantes_distritos": 230989,
+    "n_distritos": 10,
+    "niveles_lluvias": {
+     "Catacaos": "muy alto",
+     "Cura Mori": "muy alto",
+     "El Tallan": "muy alto",
+     "La Arena": "muy alto",
+     "La Union": "muy alto",
+     "Bellavista De La Union": "alto",
+     "Bernal": "muy alto",
+     "Cristo Nos Valga": "muy alto",
+     "Vice": "muy alto",
+     "Rinconada Llicuar": "alto"
+    },
+    "nota": "Población total de los distritos (INEI 2020). La parte que vive en el cauce o la quebrada: sin dato.",
+    "fuente": "riesgo_distritos"
+   },
+   "resultados": {
+    "historica": {
+     "vp": {
+      "nada": {
+       "central": 25600,
+       "rango": [
+        9400,
+        82700
+       ]
+      },
+      "proteger": {
+       "central": 30400,
+       "rango": [
+        10400,
+        81200
+       ]
+      },
+      "reubicar": {
+       "central": 119500,
+       "rango": [
+        69500,
+        264300
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "nada",
+      "central": "nada",
+      "alto": "proteger"
+     },
+     "danio_por_evento": {
+      "bajo": 7900,
+      "central": 21500,
+      "alto": 69400
+     }
+    },
+    "si_no_se_hace_nada": {
+     "vp": {
+      "nada": {
+       "central": 41700,
+       "rango": [
+        15200,
+        134600
+       ]
+      },
+      "proteger": {
+       "central": 37900,
+       "rango": [
+        13100,
+        111900
+       ]
+      },
+      "reubicar": {
+       "central": 126200,
+       "rango": [
+        70600,
+        300700
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "proteger",
+      "central": "proteger",
+      "alto": "proteger"
+     },
+     "danio_por_evento": {
+      "bajo": 7900,
+      "central": 21500,
+      "alto": 69400
+     }
+    }
+   },
+   "umbral": {
+    "bajo": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 136300,
+      "si_no_se_hace_nada": 92400
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 7.9
+    },
+    "central": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 618000,
+      "si_no_se_hace_nada": 455200
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 7.1
+    },
+    "alto": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": null,
+      "si_no_se_hace_nada": null
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 10.1
+    }
+   },
+   "beneficio_costo_proteger_central": {
+    "historica": 0.74,
+    "si_no_se_hace_nada": 1.21
+   },
+   "parametros": {
+    "danio_publico": {
+     "bajo": 4500,
+     "central": 9100,
+     "alto": 23000,
+     "estado": "referencial",
+     "fuente": "dano_publico",
+     "nota": "Daño a infraestructura pública por hogar expuesto y por evento grande (2017 como referencia; cifras de 2017 y viviendas en riesgo de 2025)"
+    },
+    "p_destruida": {
+     "bajo": 0.05,
+     "central": 0.15,
+     "alto": 0.35,
+     "estado": "supuesto propio",
+     "fuente": "piura_2017_viv",
+     "nota": "Región Piura 2017: 2300 inhabitables + 2400 colapsadas; en Catacaos se rehicieron 1737 casas en el mismo lote"
+    },
+    "p_afectada": {
+     "bajo": 0.3,
+     "central": 0.5,
+     "alto": 0.6,
+     "estado": "supuesto propio",
+     "fuente": "indeci_2017",
+     "nota": ""
+    },
+    "casa": {
+     "bajo": 25600,
+     "central": 33000,
+     "alto": 62200,
+     "estado": "referencial",
+     "fuente": "techo_propio",
+     "nota": "Casa en sitio propio (Techo Propio) a módulo de Una Sola Fuerza"
+    },
+    "bienes": {
+     "bajo": 5000,
+     "central": 10000,
+     "alto": 20000,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Enseres + animales menores + semillas"
+    },
+    "alquiler": {
+     "bajo": 12000,
+     "central": 12000,
+     "alto": 12000,
+     "estado": "referencial",
+     "fuente": "bae",
+     "nota": ""
+    },
+    "meses_sin_ingreso": {
+     "bajo": 2,
+     "central": 4,
+     "alto": 6,
+     "estado": "supuesto propio",
+     "fuente": "sac",
+     "nota": "Campaña agrícola perdida; el SAC paga hasta S/ 1000 por ha y no cubre todo"
+    },
+    "reparacion": {
+     "bajo": 0.1,
+     "central": 0.15,
+     "alto": 0.2,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "c_proteccion": {
+     "bajo": 5600,
+     "central": 15000,
+     "alto": 24000,
+     "estado": "supuesto propio",
+     "fuente": "piura_integral",
+     "nota": "Bajo: S/ 400 M de defensas (ARCC) / ≈ 71 000 hogares del Bajo Piura. Alto: S/ 4986 M (río integral) / ≈ 208 000 hogares de Piura metropolitana + Bajo Piura"
+    },
+    "mantenimiento": {
+     "bajo": 0.01,
+     "central": 0.02,
+     "alto": 0.03,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "eficacia": {
+     "bajo": 0.6,
+     "central": 0.75,
+     "alto": 0.9,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Diques + cauce + salida al mar; un caudal mayor al de diseño los supera"
+    },
+    "anio_proteccion": {
+     "bajo": 2,
+     "central": 5,
+     "alto": 10,
+     "estado": "supuesto propio",
+     "fuente": "piura_integral",
+     "nota": "La solución integral sigue en estudios desde 2018"
+    },
+    "c_reubicacion": {
+     "bajo": 56700,
+     "central": 80000,
+     "alto": 120000,
+     "estado": "supuesto propio",
+     "fuente": "bm_bogota",
+     "nota": ""
+    },
+    "perdida_ingreso": {
+     "bajo": 0.2,
+     "central": 0.3,
+     "alto": 0.5,
+     "estado": "supuesto propio",
+     "fuente": "una_sola_fuerza",
+     "nota": "Lejos de chacras y animales: la razón por la que las familias no se mudaron"
+    },
+    "anios_perdida": {
+     "bajo": 3,
+     "central": 5,
+     "alto": 8,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": ""
+    },
+    "anio_reubicacion": {
+     "bajo": 2,
+     "central": 4,
+     "alto": 7,
+     "estado": "supuesto propio",
+     "fuente": "una_sola_fuerza",
+     "nota": "Una Sola Fuerza: prometida en 60 días, abandonada a los 6 años"
+    },
+    "residual": {
+     "bajo": 0.1,
+     "central": 0.25,
+     "alto": 0.5,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": "Familias que vuelven a la chacra y al lote"
+    }
+   }
+  },
+  {
+   "id": "ciudades",
+   "nombre": "Ciudades costeras grandes (defensa + drenaje)",
+   "ejemplos": "Piura-Castilla-Veintiséis de Octubre, Trujillo, Chiclayo",
+   "reubicar_viable_en_la_practica": false,
+   "poblacion": {
+    "habitantes_distritos": 1524870,
+    "n_distritos": 8,
+    "niveles_lluvias": {
+     "Trujillo": "muy alto",
+     "Victor Larco Herrera": "alto",
+     "Chiclayo": "alto",
+     "Jose Leonardo Ortiz": "alto",
+     "La Victoria": "alto",
+     "Piura": "muy alto",
+     "Castilla": "muy alto",
+     "Veintiseis De Octubre": "muy alto"
+    },
+    "nota": "Población total de los distritos (INEI 2020). La parte que vive en el cauce o la quebrada: sin dato.",
+    "fuente": "riesgo_distritos"
+   },
+   "resultados": {
+    "historica": {
+     "vp": {
+      "nada": {
+       "central": 16800,
+       "rango": [
+        6700,
+        45300
+       ]
+      },
+      "proteger": {
+       "central": 39300,
+       "rango": [
+        12100,
+        87200
+       ]
+      },
+      "reubicar": {
+       "central": 109100,
+       "rango": [
+        64500,
+        229900
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "nada",
+      "central": "nada",
+      "alto": "nada"
+     },
+     "danio_por_evento": {
+      "bajo": 5700,
+      "central": 14100,
+      "alto": 38000
+     }
+    },
+    "si_no_se_hace_nada": {
+     "vp": {
+      "nada": {
+       "central": 27300,
+       "rango": [
+        11000,
+        73600
+       ]
+      },
+      "proteger": {
+       "central": 44700,
+       "rango": [
+        14200,
+        104000
+       ]
+      },
+      "reubicar": {
+       "central": 115300,
+       "rango": [
+        65900,
+        254700
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "nada",
+      "central": "nada",
+      "alto": "nada"
+     },
+     "danio_por_evento": {
+      "bajo": 5700,
+      "central": 14100,
+      "alto": 38000
+     }
+    }
+   },
+   "umbral": {
+    "bajo": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 249500,
+      "si_no_se_hace_nada": 157200
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 3.7
+    },
+    "central": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": null,
+      "si_no_se_hace_nada": null
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 2.6
+    },
+    "alto": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": null,
+      "si_no_se_hace_nada": null
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 2.9
+    }
+   },
+   "beneficio_costo_proteger_central": {
+    "historica": 0.27,
+    "si_no_se_hace_nada": 0.43
+   },
+   "parametros": {
+    "danio_publico": {
+     "bajo": 4500,
+     "central": 9100,
+     "alto": 23000,
+     "estado": "referencial",
+     "fuente": "dano_publico",
+     "nota": "Daño a infraestructura pública por hogar expuesto y por evento grande (2017 como referencia; cifras de 2017 y viviendas en riesgo de 2025)"
+    },
+    "p_destruida": {
+     "bajo": 0.01,
+     "central": 0.03,
+     "alto": 0.06,
+     "estado": "supuesto propio",
+     "fuente": "indeci_2017",
+     "nota": "En la ciudad la mayoría de casas se inunda pero no colapsa; promedio nacional 2017 ≈ 5,7 % de las viviendas en riesgo"
+    },
+    "p_afectada": {
+     "bajo": 0.2,
+     "central": 0.35,
+     "alto": 0.5,
+     "estado": "supuesto propio",
+     "fuente": "indeci_2017",
+     "nota": ""
+    },
+    "casa": {
+     "bajo": 40000,
+     "central": 60000,
+     "alto": 90000,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Vivienda urbana de material noble"
+    },
+    "bienes": {
+     "bajo": 5000,
+     "central": 10000,
+     "alto": 20000,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "alquiler": {
+     "bajo": 12000,
+     "central": 12000,
+     "alto": 12000,
+     "estado": "referencial",
+     "fuente": "bae",
+     "nota": ""
+    },
+    "meses_sin_ingreso": {
+     "bajo": 0.5,
+     "central": 1,
+     "alto": 2,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Ciudad paralizada, colegios y negocios cerrados"
+    },
+    "reparacion": {
+     "bajo": 0.05,
+     "central": 0.1,
+     "alto": 0.15,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "c_proteccion": {
+     "bajo": 7900,
+     "central": 25000,
+     "alto": 45000,
+     "estado": "referencial",
+     "fuente": "piura_drenaje",
+     "nota": "Bajo: Trujillo (S/ 1300 M quebradas + S/ 270 M drenaje) / 800 000 habitantes × 4 (si se divide solo entre los 70 000 de intervención directa sale ≈ S/ 74 000 por hogar). Alto: drenaje de Piura S/ 7700 M / 682 839 habitantes × 4 (sin contar el río). Central: supuesto intermedio"
+    },
+    "mantenimiento": {
+     "bajo": 0.01,
+     "central": 0.02,
+     "alto": 0.03,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "eficacia": {
+     "bajo": 0.6,
+     "central": 0.75,
+     "alto": 0.9,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "anio_proteccion": {
+     "bajo": 3,
+     "central": 6,
+     "alto": 10,
+     "estado": "supuesto propio",
+     "fuente": "piura_drenaje_pob",
+     "nota": "El drenaje de Piura sigue en perfil (33 %)"
+    },
+    "c_reubicacion": {
+     "bajo": 56700,
+     "central": 80000,
+     "alto": 120000,
+     "estado": "supuesto propio",
+     "fuente": "bm_bogota",
+     "nota": "Solo vivienda y suelo: no cuenta rehacer hospitales, universidades, puerto ni empresas"
+    },
+    "perdida_ingreso": {
+     "bajo": 0.1,
+     "central": 0.2,
+     "alto": 0.35,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Pérdida de la economía urbana (empleo y clientes)"
+    },
+    "anios_perdida": {
+     "bajo": 3,
+     "central": 5,
+     "alto": 10,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "anio_reubicacion": {
+     "bajo": 5,
+     "central": 10,
+     "alto": 20,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Mudar cientos de miles de personas tomaría décadas"
+    },
+    "residual": {
+     "bajo": 0.05,
+     "central": 0.1,
+     "alto": 0.2,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    }
+   }
+  },
+  {
+   "id": "altoandino",
+   "nombre": "Comunidades altoandinas con sequía y heladas",
+   "ejemplos": "Puno (Collao, Chucuito, Lampa, Carabaya)",
+   "reubicar_viable_en_la_practica": false,
+   "poblacion": {
+    "habitantes_distritos": 1233997,
+    "n_distritos": 110,
+    "habitantes_heladas_muy_alto": 1023322,
+    "habitantes_sequia_muy_alto": 853585,
+    "nota": "Población total de los distritos (INEI 2020), no solo la expuesta.",
+    "fuente": "riesgo_distritos"
+   },
+   "resultados": {
+    "historica": {
+     "vp": {
+      "nada": {
+       "central": 4800,
+       "rango": [
+        2200,
+        11900
+       ]
+      },
+      "proteger": {
+       "central": 13300,
+       "rango": [
+        5200,
+        28500
+       ]
+      },
+      "reubicar": {
+       "central": 150000,
+       "rango": [
+        83000,
+        282400
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "nada",
+      "central": "nada",
+      "alto": "nada"
+     },
+     "danio_por_evento": {
+      "bajo": 1800,
+      "central": 4000,
+      "alto": 10000
+     }
+    },
+    "si_no_se_hace_nada": {
+     "vp": {
+      "nada": {
+       "central": 7800,
+       "rango": [
+        3500,
+        19400
+       ]
+      },
+      "proteger": {
+       "central": 14900,
+       "rango": [
+        6100,
+        31500
+       ]
+      },
+      "reubicar": {
+       "central": 150700,
+       "rango": [
+        83100,
+        285000
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "nada",
+      "central": "nada",
+      "alto": "nada"
+     },
+     "danio_por_evento": {
+      "bajo": 1800,
+      "central": 4000,
+      "alto": 10000
+     }
+    }
+   },
+   "umbral": {
+    "bajo": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 107300,
+      "si_no_se_hace_nada": 65900
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 1.7
+    },
+    "central": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 368200,
+      "si_no_se_hace_nada": 226300
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 2.0
+    },
+    "alto": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": null,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 3563100,
+      "si_no_se_hace_nada": 2189800
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 2.9
+    }
+   },
+   "beneficio_costo_proteger_central": {
+    "historica": 0.2,
+    "si_no_se_hace_nada": 0.33
+   },
+   "parametros": {
+    "danio_publico": {
+     "bajo": 0,
+     "central": 0,
+     "alto": 0,
+     "estado": "sin_dato",
+     "fuente": null,
+     "nota": "Daño público por sequía en Puno: sin dato"
+    },
+    "p_destruida": {
+     "bajo": 0.0,
+     "central": 0.0,
+     "alto": 0.0,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "La sequía no tumba casas: el daño es cosecha, ganado y salud"
+    },
+    "p_afectada": {
+     "bajo": 0.0,
+     "central": 0.0,
+     "alto": 0.0,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "casa": {
+     "bajo": 0,
+     "central": 0,
+     "alto": 0,
+     "estado": "sin_dato",
+     "fuente": null,
+     "nota": ""
+    },
+    "bienes": {
+     "bajo": 0,
+     "central": 0,
+     "alto": 0,
+     "estado": "sin_dato",
+     "fuente": null,
+     "nota": ""
+    },
+    "alquiler": {
+     "bajo": 0,
+     "central": 0,
+     "alto": 0,
+     "estado": "sin_dato",
+     "fuente": null,
+     "nota": ""
+    },
+    "meses_sin_ingreso": {
+     "bajo": 1,
+     "central": 2,
+     "alto": 4,
+     "estado": "supuesto propio",
+     "fuente": "sac",
+     "nota": "Pérdida de cosecha y animales en un año seco ligado a El Niño, en meses de ingreso. Pérdida oficial por familia: sin dato"
+    },
+    "reparacion": {
+     "bajo": 0,
+     "central": 0,
+     "alto": 0,
+     "estado": "sin_dato",
+     "fuente": null,
+     "nota": ""
+    },
+    "c_proteccion": {
+     "bajo": 3000,
+     "central": 8000,
+     "alto": 15000,
+     "estado": "supuesto propio",
+     "fuente": "mi_abrigo",
+     "nota": "Cosecha de agua, cobertizo y forraje por familia (costo unitario: sin dato). Vivienda térmica Mi Abrigo ≈ S/ 14 600 y Wasiymi ≈ S/ 53 000 protegen de heladas, que llegan todos los años, no solo con El Niño"
+    },
+    "mantenimiento": {
+     "bajo": 0.02,
+     "central": 0.03,
+     "alto": 0.05,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "eficacia": {
+     "bajo": 0.3,
+     "central": 0.5,
+     "alto": 0.7,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "anio_proteccion": {
+     "bajo": 1,
+     "central": 2,
+     "alto": 3,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Obras chicas, se hacen en una temporada"
+    },
+    "c_reubicacion": {
+     "bajo": 56700,
+     "central": 80000,
+     "alto": 120000,
+     "estado": "supuesto propio",
+     "fuente": "bm_bogota",
+     "nota": ""
+    },
+    "perdida_ingreso": {
+     "bajo": 0.3,
+     "central": 0.5,
+     "alto": 0.7,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Dejar tierra y ganado: se pierde casi todo el sustento"
+    },
+    "anios_perdida": {
+     "bajo": 5,
+     "central": 8,
+     "alto": 12,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "anio_reubicacion": {
+     "bajo": 2,
+     "central": 4,
+     "alto": 6,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": ""
+    },
+    "residual": {
+     "bajo": 0.0,
+     "central": 0.0,
+     "alto": 0.0,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "En el sitio nuevo no hay sequía agrícola porque ya no hay chacra"
+    }
+   }
+  },
+  {
+   "id": "no_mitigable",
+   "nombre": "Quebrada activa «no mitigable» (pocas casas en el mismo cauce)",
+   "ejemplos": "Viviendas en el cauce de una quebrada que se activa (p. ej. partes de Chosica, Mirave)",
+   "reubicar_viable_en_la_practica": true,
+   "poblacion": {
+    "habitantes_distritos": 1518329,
+    "n_distritos": 6,
+    "niveles_lluvias": {
+     "El Porvenir": "alto",
+     "La Esperanza": "alto",
+     "Alto Trujillo": "alto",
+     "Ate": "alto",
+     "Chaclacayo": "alto",
+     "Lurigancho": "alto"
+    },
+    "nota": "Población total de los distritos (INEI 2020). La parte que vive en el cauce o la quebrada: sin dato.",
+    "fuente": "riesgo_distritos"
+   },
+   "resultados": {
+    "historica": {
+     "vp": {
+      "nada": {
+       "central": 53100,
+       "rango": [
+        27700,
+        118300
+       ]
+      },
+      "proteger": {
+       "central": 118600,
+       "rango": [
+        69500,
+        233200
+       ]
+      },
+      "reubicar": {
+       "central": 110900,
+       "rango": [
+        64100,
+        240600
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "nada",
+      "central": "nada",
+      "alto": "nada"
+     },
+     "danio_por_evento": {
+      "bajo": 23300,
+      "central": 44600,
+      "alto": 99300
+     }
+    },
+    "si_no_se_hace_nada": {
+     "vp": {
+      "nada": {
+       "central": 86400,
+       "rango": [
+        45100,
+        192400
+       ]
+      },
+      "proteger": {
+       "central": 146800,
+       "rango": [
+        85200,
+        295300
+       ]
+      },
+      "reubicar": {
+       "central": 120300,
+       "rango": [
+        66300,
+        285800
+       ]
+      }
+     },
+     "mejor_opcion": {
+      "bajo": "nada",
+      "central": "nada",
+      "alto": "nada"
+     },
+     "danio_por_evento": {
+      "bajo": 23300,
+      "central": 44600,
+      "alto": 99300
+     }
+    }
+   },
+   "umbral": {
+    "bajo": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": 3.8,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 57000,
+      "si_no_se_hace_nada": 35500
+     },
+     "proteger_conviene_si_cada_menos_de_anios": null
+    },
+    "central": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": 3.8,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 108700,
+      "si_no_se_hace_nada": 68200
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 1.1
+    },
+    "alto": {
+     "reubicar_conviene_si_un_nino_fuerte_cada_menos_de_anios": 2.6,
+     "reubicar_conviene_si_danio_por_evento_supera": {
+      "historica": 334400,
+      "si_no_se_hace_nada": 214000
+     },
+     "proteger_conviene_si_cada_menos_de_anios": 1.4
+    }
+   },
+   "beneficio_costo_proteger_central": {
+    "historica": 0.11,
+    "si_no_se_hace_nada": 0.18
+   },
+   "parametros": {
+    "danio_publico": {
+     "bajo": 4500,
+     "central": 9100,
+     "alto": 23000,
+     "estado": "referencial",
+     "fuente": "dano_publico",
+     "nota": "Daño a infraestructura pública por hogar expuesto y por evento grande (2017 como referencia; cifras de 2017 y viviendas en riesgo de 2025)"
+    },
+    "p_destruida": {
+     "bajo": 0.4,
+     "central": 0.5,
+     "alto": 0.7,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Casas en el cauce mismo"
+    },
+    "p_afectada": {
+     "bajo": 0.4,
+     "central": 0.5,
+     "alto": 0.5,
+     "estado": "supuesto propio",
+     "fuente": "indeci_2017",
+     "nota": "Promedio nacional 2017: 350 181 / 1 114 862 ≈ 31 %"
+    },
+    "casa": {
+     "bajo": 25600,
+     "central": 40000,
+     "alto": 62200,
+     "estado": "referencial",
+     "fuente": "arcc_viv",
+     "nota": "Reponer la casa: S/ 25 600 (ARCC 2018, por familia), S/ 33 000 (Techo Propio 2026), S/ 62 200 (Una Sola Fuerza)"
+    },
+    "bienes": {
+     "bajo": 5000,
+     "central": 10000,
+     "alto": 20000,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Muebles, enseres, herramientas"
+    },
+    "alquiler": {
+     "bajo": 12000,
+     "central": 12000,
+     "alto": 12000,
+     "estado": "referencial",
+     "fuente": "bae",
+     "nota": "Bono de arrendamiento: S/ 500 × 24 meses"
+    },
+    "meses_sin_ingreso": {
+     "bajo": 0.5,
+     "central": 1,
+     "alto": 2,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Meses de ingreso perdidos por evento (hogar destruido)"
+    },
+    "reparacion": {
+     "bajo": 0.1,
+     "central": 0.15,
+     "alto": 0.2,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Reparación de una casa afectada, como fracción del valor de la casa"
+    },
+    "c_proteccion": {
+     "bajo": 40000,
+     "central": 60000,
+     "alto": 100000,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Pocas casas para repartir el costo de la obra"
+    },
+    "mantenimiento": {
+     "bajo": 0.01,
+     "central": 0.02,
+     "alto": 0.03,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "Mantenimiento anual (descolmatar diques) como fracción de la inversión"
+    },
+    "eficacia": {
+     "bajo": 0.1,
+     "central": 0.2,
+     "alto": 0.3,
+     "estado": "supuesto propio",
+     "fuente": null,
+     "nota": "La obra apenas reduce el daño (eso define «no mitigable»)"
+    },
+    "anio_proteccion": {
+     "bajo": 1,
+     "central": 4,
+     "alto": 8,
+     "estado": "supuesto propio",
+     "fuente": "huaycoloro",
+     "nota": "Año desde el que la obra protege; las obras de 2017 llevan años de atraso"
+    },
+    "c_reubicacion": {
+     "bajo": 56700,
+     "central": 80000,
+     "alto": 120000,
+     "estado": "supuesto propio",
+     "fuente": "bm_bogota",
+     "nota": "Casa + suelo seguro con agua, desagüe y vías + acompañamiento. Bajo = Bogotá US$ 15 121 × 3,75; Una Sola Fuerza (S/ 62 200) no incluía servicios completos ni suelo seguro"
+    },
+    "perdida_ingreso": {
+     "bajo": 0.1,
+     "central": 0.2,
+     "alto": 0.35,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": "Fracción del ingreso que se pierde tras mudarse (empleo lejos, redes rotas)"
+    },
+    "anios_perdida": {
+     "bajo": 2,
+     "central": 4,
+     "alto": 6,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": "Años que dura esa pérdida"
+    },
+    "anio_reubicacion": {
+     "bajo": 2,
+     "central": 3,
+     "alto": 6,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": "Año desde el que la familia ya vive en el sitio nuevo (Mirave: más de 3 años solo para aprobar)"
+    },
+    "residual": {
+     "bajo": 0.05,
+     "central": 0.15,
+     "alto": 0.4,
+     "estado": "supuesto propio",
+     "fuente": "migracion",
+     "nota": "Daño que queda: familias que vuelven al lote (Mirave) o sitio nuevo mal elegido (Una Sola Fuerza se inundó)"
+    }
+   }
+  }
+ ],
+ "lima_agua": {
+  "id": "lima_agua",
+  "nombre": "Lima y el agua (estrés hídrico, no abandono)",
+  "por_que_no_hay_vp": "El daño esperado del estrés hídrico por año Niño no tiene cifra publicada (sin_dato). Ninguna fuente seria proyecta abandonar Lima; se compara costo por persona de asegurar agua frente a mudar gente.",
+  "cifras": [
+   {
+    "texto": "Agua al 100 % al 2040",
+    "valor_soles_por_persona": 4657,
+    "calculo": "S/ 51 222 M / ≈ 11 M habitantes de Lima y Callao (población: supuesto propio redondeado)",
+    "fuente": "sedapal",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Desaladora Lima Norte",
+    "valor_soles_por_persona": 1347,
+    "calculo": "US$ 204,77 M × 3.75 / 570 000 vecinos",
+    "fuente": "desaladora",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Obras de Cabecera, fase 1",
+    "valor_soles_total_millones": 2923,
+    "calculo": "US$ 779,5 M × 3.75",
+    "fuente": "cabecera",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Reubicar (solo vivienda y suelo)",
+    "valor_soles_por_persona": 20000,
+    "calculo": "S/ 80 000 por hogar / 4 personas (supuesto central de este análisis), sin contar empleo ni ciudad nueva",
+    "fuente": "bm_bogota",
+    "estado": "supuesto propio"
+   }
+  ],
+  "conclusion": "Asegurar agua cuesta del orden de S/ 1300 a 4700 por limeño; mudar a una persona, más de S/ 20 000 solo en vivienda. El problema de Lima es la demora de las obras (Obras de Cabecera: diseñada hace 25 años, aún sin adjudicar), no la falta de un lugar adonde ir."
+ }
+}

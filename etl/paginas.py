@@ -29,7 +29,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "54"
+VERSION = "55"
 
 PAGINAS = {
     "index.html": {
@@ -58,7 +58,29 @@ PAGINAS = {
     },
 }
 
+PAGINAS["plan.html"] = {
+    "titulo": "Plan de mitigación: qué hacer en 2027 y de 2028 en adelante · Perú 2046",
+    "secciones": ["mitigacion", "quedarse"],
+    "js": ["mitigacion", "quedarse"],
+    "intro": ("Plan de mitigación", "Por departamento, ciudad y distrito: qué peligros vienen, qué puede faltar (agua, alimentos, salud) y qué hacer en 2027 y de 2028 en adelante. Y la pregunta difícil: ¿quedarse o reubicarse?"),
+}
+
 SECCIONES_EXTRA = {
+    "mitigacion": '''<section id="mitigacion">
+  <h2>Plan de mitigación por departamento, ciudad y distrito</h2>
+  <p class="intro">Una síntesis ciudadana, no el plan oficial: junta los escenarios de riesgo de CENEPRED, las proyecciones de esta página y lo que anunciaron ENFEN, MIDAGRI, Sunass, MINSA y PRODUCE. Elige un departamento para ver sus peligros en 2027, los distritos más afectados de cada ciudad, qué puede faltar y qué hacer ahora y después.</p>
+  <p class="descargas"><a class="desc" href="pdf/plan-mitigacion.pdf" download><b>Plan de mitigación (PDF)</b><span>41 páginas · 19 departamentos</span></a></p>
+  <div id="mit-nacional"></div>
+  <div class="mit-deps" id="mit-deps"></div>
+  <div id="mit-dep" aria-live="polite"><p class="nota">Cargando…</p></div>
+  <p class="nota" id="mit-adv"></p>
+  <p class="nota">Método y fuentes: <a href="https://github.com/unimauro/nino-2046/blob/main/docs/mitigacion.md">docs/mitigacion.md</a>. Para decisiones: ENFEN, SENAMHI, CENEPRED, INDECI y tu gobierno regional.</p>
+</section>''',
+    "quedarse": '''<section id="quedarse">
+  <h2>¿Quedarse o reubicarse si los Niños fuertes vienen más seguido?</h2>
+  <p class="intro">Un análisis costo-beneficio simple y a la vista: cuánto cuesta en 30 años no hacer nada, protegerse o mudarse, con la frecuencia de Niños fuertes de siempre y con la de «si no se hace nada».</p>
+  <div id="qd-cont"><p class="nota">Cargando…</p></div>
+</section>''',
     "descargas": '''<section id="descargas">
   <h2>Descargas: informes y videos</h2>
   <p class="intro">Un informe en PDF por cada escenario y videos narrados, listos para compartir. Los escenarios son supuestos, no pronósticos; cada PDF lo dice en la portada.</p>
@@ -67,6 +89,7 @@ SECCIONES_EXTRA = {
     <figcaption><b>El Niño 2026-27: de enero 2026 a mayo 2027.</b> Hasta noviembre, lo medido por NOAA; de diciembre a mayo, la simulación del escenario «si la tendencia sigue» (400 futuros). La costa del Perú en esos meses se estima con lo que pasó en 1983, 1998, 2016 y 2024 (ver «Verano 2027»). Muestra cuánto se calienta el mar y en qué porcentaje de los futuros El Niño ya terminó: según el modelo, en mayo de 2027 terminó en 42 % y sigue fuerte en 18 %. Es una simulación, no un pronóstico: el oficial es el de ENFEN y NOAA. <a href="video/nino-2026-2027-futuro.mp4" download>Descargar MP4 vertical</a></figcaption>
   </figure>
   <div class="descargas">
+    <a class="desc" href="pdf/plan-mitigacion.pdf" download><b>Plan de mitigación por región</b><span>PDF · 41 páginas · 2027 y 2028 en adelante</span></a>
     <a class="desc video" href="video/nino-2026-2027-futuro.mp4" download><b>Video: El Niño hasta mayo 2027</b><span>MP4 · vertical · medido + simulado</span></a>
     <a class="desc" href="pdf/hoy.pdf" download><b>El Niño 2026-27, hoy</b><span>PDF · situación y cifras con su fuente</span></a>
     <a class="desc" href="pdf/escenario-hist.pdf" download><b>Promedio 1950-2025</b><span>PDF · escenario base</span></a>
@@ -129,7 +152,7 @@ ESPIA = """<script>
 })();
 </script>"""
 
-NAV_PAGINAS = [("index.html", "Inicio y simulaciones"), ("mapa.html", "Mapa del calor"), ("datos.html", "Datos e historia"), ("impacto.html", "Impacto en el Perú")]
+NAV_PAGINAS = [("index.html", "Inicio y simulaciones"), ("mapa.html", "Mapa del calor"), ("datos.html", "Datos e historia"), ("impacto.html", "Impacto en el Perú"), ("plan.html", "Plan de mitigación")]
 
 
 def nav(actual, secciones):
@@ -137,7 +160,7 @@ def nav(actual, secciones):
     nombres = {"futuros": "Futuros", "catastrofe": "¿Catastrófico?", "recuperar": "Recuperación", "ahora": "Hoy", "conclusion": "Conclusión",
                "descargas": "Descargas", "calor": "Mapa del calor", "como": "Cómo ocurre", "zonas": "Zonas", "respuesta": "Cada cuánto",
                "decadas": "Décadas", "reloj": "Esperas", "aumenta": "¿Aumenta?", "historia": "¿Se advirtió?", "ysi": "¿Y si…?", "costo": "Costos",
-               "metodo": "Método", "impacto": "Impacto", "verano": "Verano 2027", "caminos": "2050 y 2070", "riesgo": "Mapa de riesgo", "real": "Temperatura real", "migracion": "Migración y agua"}
+               "metodo": "Método", "impacto": "Impacto", "verano": "Verano 2027", "caminos": "2050 y 2070", "riesgo": "Mapa de riesgo", "real": "Temperatura real", "migracion": "Migración y agua", "mitigacion": "Plan por región", "quedarse": "¿Quedarse o mudarse?"}
     anclas = "".join(f'<a href="#{s}">{nombres.get(s, s)}</a>' for s in secciones)
     return (f'<header class="barra"><div class="arriba"><a class="marca" href="index.html">El Niño y su impacto</a>'
             f'<nav class="paginas" aria-label="Páginas">{pags}</nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a>{boton_tema.strip()}</div>'

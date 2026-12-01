@@ -2459,6 +2459,64 @@
    "respuesta": "Frente a la costa los picos de 1983, 1998, 2017 y 2023 rondan 28.2-28.5 °C, como si hubiera un techo, mientras en el Pacífico central cada gran Niño llegó más alto. El récord medido en la costa es 28.5 °C (marzo de 1998). La estimación por análogos de la página da 28.5 a 29.8 °C para marzo de 2027: de cumplirse el caso alto, rompería ese techo.",
    "fuente": "Página («¿Qué es un Niño fuerte?» y «Verano 2027»); NOAA OISST v2.1",
    "enlace": "datos.html#escala"
+  },
+  {
+   "id": "plan-mitigacion",
+   "pregunta": "¿Qué se debe hacer en mi región para prepararse en 2027?",
+   "variantes": [
+    "plan de mitigacion",
+    "que hacer en mi departamento",
+    "como prepararse para el nino 2027",
+    "acciones por region y distrito",
+    "plan para 2028 en adelante",
+    "que puede faltar agua alimentos"
+   ],
+   "palabras": [
+    "plan",
+    "mitigacion",
+    "prepararse",
+    "acciones",
+    "departamento",
+    "region",
+    "ciudad",
+    "2027",
+    "2028",
+    "agua",
+    "alimentos",
+    "escasez",
+    "faltar",
+    "hacer"
+   ],
+   "respuesta": "La página «Plan de mitigación» tiene, para 19 departamentos priorizados, los peligros de 2027, los distritos más afectados de cada ciudad (según CENEPRED y población del INEI), qué puede faltar (agua, alimentos, salud, calor) y qué hacer en 2027 y de 2028 en adelante, cada cosa con su fuente. Es una síntesis ciudadana, no el plan oficial: para decisiones, ENFEN, CENEPRED, INDECI y tu gobierno regional. También se descarga en PDF.",
+   "fuente": "Página «Plan de mitigación» (CENEPRED, INEI, ENFEN, MIDAGRI, Sunass, MINSA, PRODUCE)",
+   "enlace": "plan.html#mitigacion"
+  },
+  {
+   "id": "quedarse-reubicar",
+   "pregunta": "¿Conviene quedarse o reubicar a la gente si los Niños vienen más seguido?",
+   "variantes": [
+    "reubicar pueblos por el nino",
+    "mudarse o quedarse",
+    "costo beneficio de reubicar",
+    "vale la pena reubicar distritos",
+    "reasentamiento cuesta mucho"
+   ],
+   "palabras": [
+    "reubicar",
+    "reubicacion",
+    "reasentar",
+    "mudarse",
+    "quedarse",
+    "costo",
+    "beneficio",
+    "proteger",
+    "quebrada",
+    "seguido",
+    "frecuentes"
+   ],
+   "respuesta": "Según el cálculo de la página (30 años, por hogar, tasa de descuento del MEF), reubicar casi nunca sale más barato que protegerse: solo conviene en zonas donde el riesgo no se puede reducir, como casas en el cauce de una quebrada, y si llega un Niño fuerte cada 3 a 4 años. Con Niños más seguidos (cada 5.9 años), protegerse empieza a pagarse solo en quebradas y en el Bajo Piura. Los supuestos son propios y se muestran con su rango; no se cuentan vidas ni Niños seguidos, que favorecen más a la prevención.",
+   "fuente": "Página «¿Quedarse o reubicarse?» (MEF, INDECI, Banco Mundial, NIBS y prensa)",
+   "enlace": "plan.html#quedarse"
   }
  ]
 }

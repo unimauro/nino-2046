@@ -46,3 +46,12 @@
 - [ ] Borrador de paper / nota técnica
 - [ ] og.png para compartir
 - [ ] Capa de población e infraestructura expuesta por departamento
+
+
+## 1-dic-2026 (7)
+- [x] Gráfico principal en temperatura real (anomalía como opción) y tabla de futuros con columnas reales.
+- [x] Página plan.html: plan de mitigación por departamento/ciudad/distrito (etl/mitigacion.py, PDF 41 p.) y costo-beneficio quedarse vs reubicar (etl/costo_beneficio.py).
+- [x] Audio nuevo plan.mp3; index.mp3 menciona el plan. FAQ 111 entradas.
+- [ ] Comunicado ENFEN 21-2026: no se pudo abrir el original; confirmar y actualizar plan_ayuda/mitigacion.
+- [ ] Costo-beneficio: montos sin ajustar por inflación (2009-2026); viviendas en zonas no mitigables sin dato.
+- [ ] Plan de mitigación: 6 departamentos sin plan detallado (Amazonas, Cajamarca, Huánuco, Junín, Pasco, San Martín).
