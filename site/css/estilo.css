@@ -136,6 +136,10 @@ section { scroll-margin-top: 54px; }
 .ver { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; border-left: 4px solid var(--borde); background: var(--panel); max-width: 78ch; }
 .ver.bajo { border-color: #38bdf8; } .ver.conocido { border-color: #ef4444; } .ver.nunca { border-color: #f0abfc; } .ver.fuera { border-color: #a855f7; background: var(--fuera); }
 #ysi-mod table { margin-top: 12px; max-width: 560px; }
+[hidden] { display: none !important; }
+.alto-calor.planeta { height: clamp(220px, 34vw, 430px); }
+#calor-zonas.on { background: var(--boton); color: #1a1200; border-color: var(--boton); }
+#calor-caja canvas { background: #9ccfe2; }
 .alto-serie { height: 96px; margin-top: 8px; }
 #c-calor-serie { cursor: pointer; touch-action: pan-y; }
 .cargando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--tenue); font-size: 0.9rem; pointer-events: none; }

@@ -19,7 +19,7 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=15">
+<link rel="stylesheet" href="css/estilo.css?v=16">
 </head>
 <body>
 <button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button>
@@ -106,7 +106,11 @@
 <section id="calor">
   <h2>El calor moviéndose, con datos reales</h2>
   <p class="intro">Así se movió la masa de agua caliente por el Pacífico, mes a mes, en los grandes Niños. Naranja y rojo: mar más caliente de lo normal; violeta: lo más intenso (+4 °C o más); azul: más frío; oscuro: normal. Elige un gran Niño o recorre todo desde 1970. Mira cómo el calor viaja de Asia hacia el Perú.</p>
-  <div class="conmutador" id="calor-pest" role="tablist"><button data-p="eventos" class="on">Grandes Niños</button><button data-p="serie">Todo desde 1970</button></div>
+  <div class="fila-ctrl">
+    <span class="conmutador" id="calor-pest" role="tablist"><button data-p="eventos" class="on">Grandes Niños</button><button data-p="serie">Todo desde 1970</button></span>
+    <span class="conmutador" id="calor-vista"><button data-v="pacifico" class="on">Pacífico</button><button data-v="planeta">Planeta</button></span>
+    <button class="btn sec" id="calor-zonas" type="button">Zonas afectadas</button>
+  </div>
   <div class="chips" id="calor-ev" aria-label="Elegir evento"></div>
   <div class="chips" id="calor-saltos" hidden><button data-d="-1">◀ Niño fuerte anterior</button><button data-d="1">Siguiente Niño fuerte ▶</button></div>
   <div class="lienzo-caja alto-calor" id="calor-caja"><canvas id="c-calor" aria-label="Mapa animado de la anomalía de temperatura del mar en el Pacífico tropical"></canvas><p class="cargando" id="calor-estado"></p></div>
@@ -271,7 +275,7 @@
 <script type="module" src="js/app.js?v=15"></script>
 <script type="module" src="js/oceano.js?v=15"></script>
 <script type="module" src="js/mapa.js?v=15"></script>
-<script type="module" src="js/calor.js?v=15"></script>
+<script type="module" src="js/calor.js?v=16"></script>
 <script type="module" src="js/ysi.js?v=15"></script>
 </body>
 </html>
