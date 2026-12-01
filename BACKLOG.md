@@ -9,6 +9,8 @@
 - [x] «2050 y 2070: dos caminos»: escenario «Si el mundo cambia» (Wang et al. 2017) frente a «Si no se hace nada» (tendencia), con IPCC AR6 SPM.1
 - [x] Video hasta mayo 2027 con la costa por análogos
 
+- [x] Pruebas adversariales del asistente (tests/adversarial.mjs, 345 casos: jailbreak, inyección, XSS, escalada de tokens, ReDoS, límite 20/min); corren en Actions antes de publicar
+
 ## Pendiente nuevo
 - [ ] PDF del escenario «Si el mundo cambia» (agregar a etl/informes.py)
 - [ ] Recalibrar el modelo con ciclo estacional (picos nov-ene: modelo 31 % vs real 82 %)
