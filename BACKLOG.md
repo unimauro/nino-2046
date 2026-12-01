@@ -11,6 +11,9 @@
 
 - [x] Pruebas adversariales del asistente (tests/adversarial.mjs, 345 casos: jailbreak, inyección, XSS, escalada de tokens, ReDoS, límite 20/min); corren en Actions antes de publicar
 
+- [x] Barra de navegación única y delgada (sin cabecera repetida)
+- [x] Mapa del calor «Verano 2027» (etl/sst_proy.py): proyección nov-2026 → jun-2027 con dos variantes y recuadro de temperatura real por tramo de costa (Tumbes → Ica)
+
 ## Pendiente nuevo
 - [ ] PDF del escenario «Si el mundo cambia» (agregar a etl/informes.py)
 - [ ] Recalibrar el modelo con ciclo estacional (picos nov-ene: modelo 31 % vs real 82 %)

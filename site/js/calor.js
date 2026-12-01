@@ -10,6 +10,7 @@ const COL_CAT = { debil: "#fde68a", moderado: "#fb923c", fuerte: "#ef4444", muy_
 const NOM_CAT = { debil: "débil", moderado: "moderado", fuerte: "fuerte", muy_fuerte: "muy fuerte" };
 const C_TIPO = { lluvia_extrema: "#0ea5e9", sequia: "#f59e0b", incendios: "#ef4444", calor: "#f472b6", pesca: "#a78bfa" };
 const ESC = 10;
+const ETIQ = { "2026": "2026 (medido)", "2027-x": "Verano 2027 · como 1983/98", "2027-r": "Verano 2027 · si se apaga rápido" };
 
 let anom = null, abso = null, mundo = null, obs = null, serieP = null, serieG = null, zonas = null, mod = null, patron = null;
 // futuro sintético: índice simulado × patrón histórico de cada celda
@@ -233,9 +234,40 @@ function pintar() {
     rot(`${ESCF[FUT.esc].nombre} · futuro n.° ${FUT.semilla + 1}`, 12, 46 * s, { tam: 11.5 * s, color: "#fde68a", sombra: true });
   }
   if (mm === anom.meta.ultimo_mes) rot("datos preliminares", W - 10, 79 * s, { tam: 11 * s, alin: "right", color: "#fbbf24", sombra: true });
+  const evP = est.pest === "eventos" ? anom.eventos[est.ev] : null;
+  if (evP?.proy_desde && im >= evP.proy_desde) {
+    rot("PROYECCIÓN · no es pronóstico", 12, 28 * s, { tam: 17 * s, peso: 800, color: "#fbbf24", sombra: true });
+    rot(evP.id === "2027-x" ? "sigue como los Niños de 1983 y 1998" : "se apaga rápido, como 2016 y 2024", 12, 46 * s, { tam: 11.5 * s, color: "#fde68a", sombra: true });
+  }
+  if (est.vista === "pacifico") costaPeru(cuadroEn("abs", est.t), s);
   const sl = $("#calor-mes"); sl.max = nMeses() - 1; sl.value = est.t;
   $("#calor-fecha").textContent = `${MESL[m - 1]} ${a}`;
   pintarSerie();
+}
+// temperatura real del mar frente a cada tramo de la costa (celda oceánica más cercana a la costa, rejilla de 2°)
+const TRAMOS = [[-4, "Tumbes"], [-6, "Piura · Lambayeque"], [-8, "La Libertad"], [-10, "Áncash"], [-12, "Lima"], [-14, "Ica"]];
+let celdasCosta = null;
+function costaPeru(q, s) {
+  if (!q) return;
+  const R = rejP;
+  if (!celdasCosta) {
+    const ref = abso.eventos[0].cuadros[0];
+    celdasCosta = TRAMOS.map(([lat, nom]) => {
+      const f = Math.round((lat - R.lat0) / R.dlat); let k = -1;
+      for (let c = 0; c < R.nlon; c++) if (R.lon0 + c * R.dlon < 290 && ref[f * R.nlon + c] !== null) k = c;
+      return { nom, i: f * R.nlon + k };
+    });
+  }
+  const fil = 15 * s, w = 188 * s, h = fil * (TRAMOS.length + 1) + 12 * s, x = W - w - 8, y = H - h - 8;
+  ctx.fillStyle = "#06121dd9"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill();
+  rot("Mar frente a la costa (°C real)", x + 8, y + 15 * s, { tam: 10.5 * s, peso: 700, color: "#e8eef4" });
+  celdasCosta.forEach(({ nom, i }, n) => {
+    const v = q[i] === null ? null : q[i] / ESC, yy = y + 15 * s + fil * (n + 1);
+    const col = v === null ? "#93a7b8" : v >= 27 ? "#f87171" : v >= 26 ? "#fb923c" : "#93a7b8";
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + 12, yy - 4 * s, 4 * s, 0, 7); ctx.fill();
+    rot(nom, x + 22, yy, { tam: 10.5 * s, color: "#e8eef4" });
+    rot(v === null ? "—" : `${v.toFixed(1)}${v >= 27 ? " · lluvias" : ""}`, x + w - 8, yy, { tam: 10.5 * s, alin: "right", peso: 700, color: col });
+  });
 }
 function rot(txt, x, y, o = {}) {
   ctx.font = `${o.peso || 500} ${o.tam || 11}px ${FUENTE}`; ctx.textAlign = o.alin || "left";
@@ -280,6 +312,8 @@ function pintarSerie() {
 
 // ---------- textos y leyenda ----------
 const TEXTOS = {
+  "2027-x": "<b>Verano 2027, si sigue como 1983 y 1998.</b> Proyección, no pronóstico: hasta octubre de 2026 es lo medido; de noviembre a junio, el calor evoluciona como en esos dos Niños extraordinarios. El mar frente a la costa pasa los 27 °C primero en Tumbes y Piura (noviembre-diciembre), luego en Lambayeque y La Libertad, y después en Áncash; Lima e Ica se acercan en enero-febrero. El pico es en febrero-marzo y baja despacio desde abril. Mira el recuadro de la costa.",
+  "2027-r": "<b>Verano 2027, si se apaga rápido como 2016 y 2024.</b> Proyección, no pronóstico. Aun en este caso, febrero de 2027 llega a 28-29 °C frente al norte, el nivel de los meses de desastre de 1998 y 2017, y el mar se enfría desde abril, primero en el sur.",
   "1982-83": "<b>1982-83.</b> Llegó sin aviso. El agua caliente se extiende desde el centro del Pacífico hasta la costa y frente al Perú supera los +6 °C en el otoño de 1983: lluvias en el norte y sequía en el sur.",
   "1997-98": "<b>1997-98.</b> El calor cruza el océano entre abril y noviembre de 1997 y se acumula frente a Ecuador y el Perú, con más de +5 °C. Fue el primer Niño pronosticado con meses de anticipación.",
   "2015-16": "<b>2015-16.</b> Tan intenso como 1997 en el Pacífico central, pero el calor se quedó más lejos de la costa: el norte del Perú tuvo lluvias moderadas. Por eso intensidad en el índice no es lo mismo que daño.",
@@ -357,12 +391,14 @@ function generarFuturo() { // un futuro: noviembre de 2026 estimado con el índi
 async function cargar() {
   if (est.cargado) return;
   $("#calor-estado").textContent = "Cargando datos de NOAA…";
-  [anom, abso, mundo, obs] = await Promise.all(["sst_eventos", "sst_absoluta", "mundo", "observado"].map((n) => fetch(`data/${n}.json`).then((r) => r.json())));
+  let proy;
+  [anom, abso, mundo, obs, proy] = await Promise.all(["sst_eventos", "sst_absoluta", "mundo", "observado", "sst_proy"].map((n) => fetch(`data/${n}.json`).then((r) => r.json()).catch(() => null)));
+  if (proy) { anom.eventos.push(...proy.anom); abso.eventos.push(...proy.abs); } // verano 2027 proyectado (etl/sst_proy.py)
   rejP = rej = anom.rejilla;
   seriesEv = anom.eventos.map((e) => seriesDe(e.cuadros.length, (i) => e.cuadros[i]));
-  $("#calor-ev").innerHTML = anom.eventos.map((e, i) => [i, e]).reverse().map(([i, e]) => `<button data-i="${i}">${e.id === "2026" ? "2026 (en curso)" : e.id}</button>`).join("");
+  $("#calor-ev").innerHTML = anom.eventos.map((e, i) => [i, e]).reverse().map(([i, e]) => `<button data-i="${i}"${e.proy_desde ? ' class="proy"' : ""}>${ETIQ[e.id] || e.id}</button>`).join("");
   const qs = new URLSearchParams(location.search), q = qs.get("calor"), iq = anom.eventos.findIndex((e) => e.id === q);
-  const i26 = anom.eventos.findIndex((e) => e.id === "2026");
+  const i26 = anom.eventos.findIndex((e) => e.id === "2027-x");
   est.ev = iq >= 0 ? iq : i26;
   if (q === "todo") est.pest = "serie";
   if (qs.get("vista_calor") === "planeta") est.vista = "planeta";
@@ -374,7 +410,7 @@ async function cargar() {
     anom.eventos[iq].cuadros.forEach((qq, i) => { const m = Math.max(...qq.filter((v) => v !== null)); if (m > mx) { mx = m; est.t = i; } });
   }
   marcar(); leyenda(); medir(); pintar();
-  if (iq < 0 && q !== "todo") est.t = nMeses() - 1, pintar();
+  if (iq < 0 && q !== "todo") est.t = anom.eventos[est.ev].proy_desde ? anom.eventos[est.ev].proy_desde - 1 : nMeses() - 1, pintar();
   const mq = qs.get("mes_calor"), im = mq ? meses().indexOf(mq) : -1; // p. ej. ?calor=todo&mes_calor=2041-01
   if (im >= 0) { est.t = im; pintar(); }
 }
