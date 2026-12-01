@@ -36,7 +36,7 @@ if ($("#c-verano")) {
     // umbral de lluvias
     ctx.setLineDash([6, 4]); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(ml, Y(U)); ctx.lineTo(W - mr, Y(U)); ctx.stroke();
     ctx.setLineDash([2, 4]); ctx.strokeStyle = "#5d7a92"; ctx.beginPath(); normal.forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)))); ctx.stroke(); ctx.setLineDash([]);
-    txt(`${U} °C: lluvias intensas en la costa norte`, W - mr - 2, Y(U) - 5, "#fbbf24", 10.5, "right", 600);
+    txt(`${U} °C: lluvias intensas en la costa norte`, ml + 6, Y(U) - 5, "#fbbf24", 10.5, "left", 600);
     txt("normal", X(2), Y(normal[2]) + 14, "#5d7a92", 10.5, "center");
     // análogos
     for (const [et, s] of Object.entries(V.historia)) {

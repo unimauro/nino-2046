@@ -611,12 +611,12 @@ function ventana(k, a, b) {
 }
 const IPCC = { nada: { "hacia 2050": "+2.4 °C (1.9 a 3.0)", "hacia 2070": "+4.4 °C a fin de siglo (3.3 a 5.7)" }, cambia: { "hacia 2050": "+1.7 °C (1.3 a 2.2)", "hacia 2070": "+1.8 °C a fin de siglo (1.3 a 2.4)" } };
 function seccionCaminos() {
-  const ob = obs.eventos34.filter((e) => e.pico_t >= 1950 && e.pico_t < 2026), A = 76;
+  const ob = obs.eventos34.filter((e) => e.pico_t >= 1950), A = obs.inicio + (obs.n34.length - 1) / 12 - 1950; // mismo conteo que «Cada cuánto»
   const hoyF = A / ob.filter((e) => e.pico >= 1.5).length, hoyMF = A / ob.filter((e) => e.pico >= 2).length;
   const V = { nada: VENT.map(([n, a, b]) => ventana(ESC.tend.k, a, b)), cambia: VENT.map(([n, a, b]) => ventana(ESC.cambia.k, a, b)) };
   const fila = (et, hoy, fn) => `<tr><td>${et}</td><td>${hoy}</td>${["nada", "cambia"].map((c) => V[c].map(fn).map((v) => `<td>${v}</td>`).join("")).join("")}</tr>`;
   $("#t-caminos").innerHTML = `<caption>Lo que muestran los 400 futuros en cada camino (ventanas de 20 años: 2041-2060 y 2061-2080)</caption>
-    <tr><th rowspan="2">Indicador</th><th rowspan="2">1950-2025 (medido)</th><th colspan="2">Si no se hace nada</th><th colspan="2">Si el mundo cambia</th></tr>
+    <tr><th rowspan="2">Indicador</th><th rowspan="2">1950-2026 (medido)</th><th colspan="2">Si no se hace nada</th><th colspan="2">Si el mundo cambia</th></tr>
     <tr><th>2050</th><th>2070</th><th>2050</th><th>2070</th></tr>
     ${fila("Un Niño fuerte cada…", `${f1(hoyF)} años`, (v) => `${f1(v.cadaF)} años`)}
     ${fila("Un Niño muy fuerte cada…", `${f1(hoyMF)} años`, (v) => `${f1(v.cadaMF)} años`)}

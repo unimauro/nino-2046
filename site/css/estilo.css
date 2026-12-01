@@ -225,3 +225,8 @@ footer { padding-bottom: 80px; }
   .alto-s { height: 290px; } .alto-m { height: 320px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .diagrama .d-normal, .diagrama .d-nino { transition: none; } }
+
+#t-caminos th, #t-caminos td { text-align: right; }
+#t-caminos th:first-child, #t-caminos td:first-child { text-align: left; }
+#t-caminos tr:nth-child(2) th { text-align: right; }
+#t-caminos th[colspan] { text-align: center; }
