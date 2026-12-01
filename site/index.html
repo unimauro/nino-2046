@@ -25,13 +25,13 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=45">
+<link rel="stylesheet" href="css/estilo.css?v=46">
 </head>
 
 
 <body>
 
-<header class="barra"><div class="arriba"><a class="marca" href="index.html">El Niño y su impacto</a><nav class="paginas" aria-label="Páginas"><a href="index.html" aria-current="page">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html">Datos e historia</a><a href="impacto.html">Impacto en el Perú</a></nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a><button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button></div><nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><a href="#futuros">Futuros</a><a href="#verano">Verano 2027</a><a href="#caminos">2050 y 2070</a><a href="#catastrofe">¿Catastrófico?</a><a href="#recuperar">Recuperación</a><a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#descargas">Descargas</a></div></nav></header>
+<header class="barra"><div class="arriba"><a class="marca" href="index.html">El Niño y su impacto</a><nav class="paginas" aria-label="Páginas"><a href="index.html" aria-current="page">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html">Datos e historia</a><a href="impacto.html">Impacto en el Perú</a></nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a><button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button></div><nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><a href="#real">Temperatura real</a><a href="#futuros">Futuros</a><a href="#verano">Verano 2027</a><a href="#caminos">2050 y 2070</a><a href="#catastrofe">¿Catastrófico?</a><a href="#recuperar">Recuperación</a><a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#descargas">Descargas</a></div></nav></header>
 
 <header class="hero">
   <div class="hero-txt">
@@ -66,6 +66,16 @@
 </header>
 
 <main>
+
+<section id="real">
+  <h2>En temperatura real, los próximos Niños serán más calientes</h2>
+  <p class="intro">La clasificación oficial mide la <b>anomalía</b> contra una base de 30 años que se va moviendo, y eso esconde que cada Niño ocurre sobre un mar más caliente. A las personas, los cultivos y el mar no les afecta la anomalía sino la <b>temperatura real</b>. Este gráfico la devuelve: el pico más caliente de cada año medido desde 1950 y, hacia adelante, el de cada década en los 400 futuros, sumando el calentamiento de fondo de cada escenario.</p>
+  <div class="chips esc-chips" aria-label="Escenario"></div>
+  <div class="lienzo-caja alto-m"><canvas id="c-real" aria-label="Temperatura real máxima del Pacífico central: medida desde 1950 y simulada por década hasta 2100"></canvas></div>
+  <div class="tarjetas" id="real-stats"></div>
+  <p class="nota" id="nota-real"></p>
+  <p class="nota"><b>Ojo con un dato:</b> desde 1980 el promedio de esta zona del Pacífico casi no se calentó (+0.06 °C por década desde 1950), a diferencia de la tierra y de lo que proyectan los modelos climáticos; los picos recientes subieron sobre todo porque los Niños fueron más intensos. Por eso la base futura del IPCC es un supuesto (0.8 veces el calentamiento global de cada escenario, Tabla SPM.1 del AR6) y la tarjeta compara con la tendencia medida. Datos: NOAA ERSST v5 y OISST v2.1.</p>
+</section>
 
 <section id="futuros">
   <h2>400 futuros, 2027 → 2100</h2>
@@ -216,13 +226,13 @@
 })();
 </script>
 
-<script type="module" src="js/app.js?v=45"></script>
+<script type="module" src="js/app.js?v=46"></script>
 
-<script type="module" src="js/verano.js?v=45"></script>
+<script type="module" src="js/verano.js?v=46"></script>
 
-<script type="module" src="js/asistente.js?v=45"></script>
+<script type="module" src="js/asistente.js?v=46"></script>
 
-<script type="module" src="js/audio.js?v=45"></script>
+<script type="module" src="js/audio.js?v=46"></script>
 
 </body>
 </html>

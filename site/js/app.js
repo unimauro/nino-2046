@@ -12,7 +12,7 @@ const f1 = (v) => v.toLocaleString("es-PE", { minimumFractionDigits: 1, maximumF
 const pct = (v) => Math.round(v * 100) + " %";
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const [obs, mod] = await Promise.all(["data/observado.json", "data/modelo.json"].map((u) => fetch(u).then((r) => r.json())));
+const [obs, mod, BASE] = await Promise.all(["data/observado.json", "data/modelo.json", "data/base_calor.json"].map((u) => fetch(u).then((r) => r.json())));
 const P = mod.parametros;
 const T0F = mod.inicio_futuro.anio + mod.inicio_futuro.mes / 12; // primer mes simulado
 const FIN = 2101, MESES = Math.round((FIN - T0F) * 12), N = 400, HOY = T0F;
@@ -591,6 +591,7 @@ function pintarTodo() {
   if (existe("#titular")) titular();
   if (existe("#imp-stats")) seccionImpacto();
   if (existe("#t-caminos")) seccionCaminos();
+  if (existe("#real-stats")) seccionReal();
   $$(".esc-chips button").forEach((b) => b.classList.toggle("on", b.dataset.esc === estado.esc));
   $("#estres").hidden = estado.esc !== "estres";
   lienzos.forEach((l) => l.pintar());
@@ -622,6 +623,7 @@ function seccionCaminos() {
     ${fila("Un Niño fuerte cada…", `${f1(hoyF)} años`, (v) => `${f1(v.cadaF)} años`)}
     ${fila("Un Niño muy fuerte cada…", `${f1(hoyMF)} años`, (v) => `${f1(v.cadaMF)} años`)}
     ${fila("Dos o más muy fuertes en esos 20 años", "—", (v) => pct(v.p2))}
+    <tr><td>Pico más caliente en temperatura real (mediana)</td><td>${f1(REC_REAL())} °C (2026)</td>${["tend", "cambia"].map((id) => [2041, 2061].map((a) => { const r = realDecadas(ESC[id].k, tipoBase(id)); const ds = r.dec.filter((d) => d.a0 >= a - 4 && d.a0 < a + 16); return `<td>${f1(Math.max(...ds.map((d) => d.p50)))} °C</td>`; }).join("")).join("")}</tr>
     ${fila("El Niño más fuerte de esos 20 años (mediana)", `+${f1(Math.max(...ob.map((e) => e.pico)))} °C (2026)`, (v) => `+${f1(v.pico)} °C`)}
     <tr><td>Calentamiento global sobre 1850-1900 (IPCC)</td><td>+1.1 °C (2011-2020)</td><td>${IPCC.nada["hacia 2050"]}</td><td>${IPCC.nada["hacia 2070"]}</td><td>${IPCC.cambia["hacia 2050"]}</td><td>${IPCC.cambia["hacia 2070"]}</td></tr>`;
   const n50 = V.nada[0], c50 = V.cambia[0], n70 = V.nada[1], c70 = V.cambia[1];
@@ -642,6 +644,77 @@ const lienzoCaminos = lienzo("#c-caminos", (ctx, w, h) => {
   }
   texto(ctx, "Niños muy fuertes por siglo (ventana móvil de 20 años)", w - mr, mt + 12, { alin: "right", tam: 10.5 });
 });
+
+// ---------- temperatura real: normal del mes + base de calentamiento + anomalía simulada ----------
+// La anomalía se mide contra una base móvil que absorbe el calentamiento de fondo (Paul Maquet lo señaló):
+// aquí se lo devuelve. Base observada: tendencia 1950-2025; base futura: 0.8 × calentamiento global del IPCC.
+const ESC_BASE = { tend: "nada", tend2: "nada", altas: "nada", estres: "nada", cat: "nada", cat2: "nada", cambia: "cambia" };
+const interp = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [a, va] = pts[i - 1], [b, vb] = pts[i]; return va + ((vb - va) * (x - a)) / (b - a); } return pts[pts.length - 1][1]; };
+function baseEn(a, tipo = "obs", reg = "n34") {
+  const obsB = (x) => (BASE[reg].tendencia_decada / 10) * (x - 2005);
+  if (tipo === "obs" || a <= 2026) return obsB(Math.min(a, tipo === "obs" ? a : 2026));
+  return obsB(2026) + BASE.meta.ratio_mar_global * (interp(BASE.gsat[tipo], a) - interp(BASE.gsat[tipo], 2026));
+}
+const cacheReal = new Map();
+function realDecadas(k, tipo) { // pico más caliente (temperatura real) de cada década en los 400 futuros
+  const clave = idK(k) + tipo; if (cacheReal.has(clave)) return cacheReal.get(clave);
+  const c = futuros(k), mes0 = mod.inicio_futuro.mes, dec = [], cl = BASE.n34.clim;
+  for (let d0 = 2027; d0 < 2100; d0 += 10) dec.push({ a0: d0, a1: Math.min(d0 + 10, 2101), v: [] });
+  const sup = { 2050: 0, 2070: 0, 2100: 0 };
+  for (const f of c) {
+    const mx = dec.map(() => -99); let primero = null;
+    for (let m = 0; m < f.x.length; m++) {
+      const a = T0F + m / 12, v = cl[(mes0 + m) % 12] + baseEn(a, tipo) + f.x[m] + BASE.meta.ajuste_modelo;
+      const i = Math.floor((a - 2027) / 10); if (i >= 0 && i < dec.length && v > mx[i]) mx[i] = v;
+      if (primero === null && v > BASE.n34.picos.find((p) => p[0] === 2026)[1]) primero = a;
+    }
+    mx.forEach((v, i) => dec[i].v.push(v));
+    for (const y of [2050, 2070, 2100]) if (primero !== null && primero < y) sup[y]++;
+  }
+  const q = (v, p) => [...v].sort((x, y) => x - y)[Math.floor(v.length * p)];
+  const r = { dec: dec.map((d) => ({ a0: d.a0, a1: d.a1, p10: q(d.v, 0.1), p50: q(d.v, 0.5), p90: q(d.v, 0.9) })), sup: Object.fromEntries(Object.entries(sup).map(([y, n]) => [y, n / N])) };
+  cacheReal.set(clave, r); return r;
+}
+const tipoBase = (id) => ESC_BASE[id] || "obs";
+const REC_REAL = () => BASE.n34.picos.find((p) => p[0] === 2026)[1];
+const lienzoReal = lienzo("#c-real", (ctx, w, h) => {
+  const ml = 34, mr = 10, mt = 26, mb = 24, a0 = 1950, a1 = 2101, y0 = 26.5, y1 = 33;
+  const X = (a) => ml + ((a - a0) / (a1 - a0)) * (w - ml - mr), Y = (v) => mt + ((y1 - v) / (y1 - y0)) * (h - mt - mb);
+  for (let v = 27; v <= 33; v++) { ctx.strokeStyle = BORDE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ml, Y(v)); ctx.lineTo(w - mr, Y(v)); ctx.stroke(); texto(ctx, `${v}°`, ml - 5, Y(v) + 4, { alin: "right", tam: 10.5 }); }
+  for (let a = 1960; a <= 2100; a += 20) texto(ctx, String(a), X(a), h - 7, { alin: "center", tam: 10.5 });
+  const rec = REC_REAL();
+  ctx.setLineDash([6, 4]); ctx.strokeStyle = "#f0abfc"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(ml, Y(rec)); ctx.lineTo(w - mr, Y(rec)); ctx.stroke(); ctx.setLineDash([]);
+  texto(ctx, `récord 2026: ${rec.toFixed(1)} °C`, ml + 6, Y(rec) - 6, { color: "#f0abfc", tam: 10.5, peso: 600 });
+  // medido: pico de cada año
+  ctx.strokeStyle = "#93a7b888"; ctx.lineWidth = 1; ctx.beginPath();
+  BASE.n34.picos.forEach(([a, v], i) => (i ? ctx.lineTo(X(a + 0.5), Y(v)) : ctx.moveTo(X(a + 0.5), Y(v)))); ctx.stroke();
+  for (const [a, v] of BASE.n34.picos) if (v >= 28.6) { ctx.beginPath(); ctx.arc(X(a + 0.5), Y(v), v >= 29.4 ? 4.5 : 3.5, 0, 7); ctx.fillStyle = v >= 29.4 ? COLOR[3] : COLOR[2]; ctx.fill(); if (v >= 28.8) texto(ctx, String(a), X(a + 0.5), Y(v) - 8, { color: TINTA, tam: 10, alin: "center" }); }
+  // futuros: banda del escenario elegido y mediana de «si el mundo cambia» para comparar
+  const dibujar = (id, banda, col) => {
+    const r = realDecadas(ESC[id].k, tipoBase(id));
+    if (banda) { ctx.beginPath(); r.dec.forEach((d, i) => { const x0 = X(d.a0), x1 = X(d.a1); i ? ctx.lineTo(x0, Y(d.p90)) : ctx.moveTo(x0, Y(d.p90)); ctx.lineTo(x1, Y(d.p90)); }); [...r.dec].reverse().forEach((d) => { ctx.lineTo(X(d.a1), Y(d.p10)); ctx.lineTo(X(d.a0), Y(d.p10)); }); ctx.closePath(); ctx.fillStyle = col + "33"; ctx.fill(); }
+    ctx.beginPath(); r.dec.forEach((d, i) => { i ? ctx.lineTo(X(d.a0), Y(d.p50)) : ctx.moveTo(X(d.a0), Y(d.p50)); ctx.lineTo(X(d.a1), Y(d.p50)); });
+    ctx.strokeStyle = col; ctx.lineWidth = banda ? 2.6 : 2; ctx.setLineDash(banda ? [] : [6, 4]); ctx.stroke(); ctx.setLineDash([]);
+  };
+  if (estado.esc !== "cambia") dibujar("cambia", false, FRIO);
+  dibujar(estado.esc, true, "#ef4444");
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(2026.9), mt); ctx.lineTo(X(2026.9), h - mb); ctx.stroke();
+  let lx = ml + 2;
+  for (const [s, col] of [["medido (pico de cada año)", TENUE], [`${ESC[estado.esc].nombre.split(":")[0].split("(")[0].trim()}: pico más caliente de cada década`, "#ef4444"], ...(estado.esc !== "cambia" ? [["si el mundo cambia", FRIO]] : [])]) { texto(ctx, s, lx, 14, { color: col, peso: 700, tam: 10.5 }); ctx.font = `700 10.5px ${FUENTE}`; lx += ctx.measureText(s).width + 14; }
+  texto(ctx, "Pacífico central (Niño 3.4), temperatura real del mar en °C", w - mr, h - mb - 6, { alin: "right", tam: 10 });
+});
+function seccionReal() {
+  const id = estado.esc, t = tipoBase(id), r = realDecadas(ESC[id].k, t), rObs = realDecadas(ESC[id].k, "obs"), rec = REC_REAL();
+  const d = (rr, a) => rr.dec.find((x) => x.a0 <= a && x.a1 > a);
+  const tj = (k, v, dd, n) => `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${dd}</div></div>`;
+  const b50 = baseEn(2050, t), b70 = baseEn(2070, t), bHoy = baseEn(2026, t);
+  $("#real-stats").innerHTML =
+    tj("Pico más caliente hacia 2050", `${f1(d(r, 2045).p50)} <small>°C</small>`, `mediana de la década 2047-2056 en los 400 futuros · récord 2026: ${f1(rec)}`, 2) +
+    tj("Pico más caliente hacia 2070", `${f1(d(r, 2067).p50)} <small>°C</small>`, `década 2067-2076 · sin el calentamiento de fondo: ${f1(d(rObs, 2067).p50)}`, 3) +
+    tj("Supera el récord de 2026", `${pct(r.sup[2050])}`, `de los futuros antes de 2050 · ${pct(r.sup[2070])} antes de 2070`, 3) +
+    tj("Mar de fondo más caliente", `+${f1(b70 - bHoy)} <small>°C</small>`, `en 2070 respecto de hoy (+${f1(b50 - bHoy)} en 2050) · ${t === "obs" ? "tendencia medida" : "0.8 × calentamiento global del IPCC"}`, 1);
+  $("#nota-real").innerHTML = `Escenario: <b>${ESC[id].nombre}</b>. Temperatura real = normal del mes (1991-2020) + base de calentamiento + anomalía simulada, con un ajuste de ${f1(BASE.meta.ajuste_modelo)} °C para que, con el clima de siempre, el modelo reproduzca los picos medidos. ${t === "nada" ? "Base: emisiones altas (IPCC SSP5-8.5)." : t === "cambia" ? "Base: el mundo baja sus emisiones (IPCC SSP1-2.6)." : `Base: la tendencia medida en esta zona, +${BASE.n34.tendencia_decada.toFixed(2)} °C por década.`}`;
+}
 
 // ---------- validación y pie ----------
 const o = mod.observado_1950_2025, m = mod.modelo_100k_anios;
