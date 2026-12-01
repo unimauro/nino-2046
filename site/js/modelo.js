@@ -83,3 +83,18 @@ export function mediana(v) {
   const s = [...v].sort((a, b) => a - b), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
+
+// Escenario "si la tendencia sigue": la variabilidad parte de la actual (+9 % sobre la calibración)
+// y crece con la pendiente de la desviación estándar en ventanas de 30 años desde 1945, multiplicada
+// por `factor` (1 = ritmo observado, 2 = acelerado). Devuelve k(m) para simular().
+export function tendencia(obs, mod, t0, factor = 1) {
+  const pts = obs.sd30.filter(([a]) => a >= 1945), n = pts.length;
+  const mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+  const pend = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
+  const sd0 = mod.modelo_100k_anios.sd, sdEn = (a) => my + pend * (a - mx);
+  const rEn = (a) => 1.09 + (factor * pend * Math.max(0, a - 2027)) / sd0;
+  const kEn = (a) => Math.max(0.5, 1 + (rEn(a) - 1) / 0.65);
+  const f = (m) => kEn(t0 + m / 12);
+  Object.assign(f, { id: factor === 1 ? "tend" : `tend${factor}`, kEn, sdEn, rEn, pend, sd0 });
+  return f;
+}

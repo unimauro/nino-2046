@@ -145,6 +145,9 @@ section { scroll-margin-top: 54px; }
 .alto-calor.planeta { height: clamp(220px, 34vw, 430px); }
 #calor-zonas.on { background: var(--boton); color: #1a1200; border-color: var(--boton); }
 #calor-caja canvas { background: #9ccfe2; }
+.futuro-calor { border: 1px dashed var(--boton); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
+.interruptor { display: flex; gap: 8px; align-items: center; font-size: 0.92rem; font-weight: 600; margin-bottom: 8px; }
+.interruptor input { width: 18px; height: 18px; accent-color: var(--boton); }
 .alto-serie { height: 96px; margin-top: 8px; }
 #c-calor-serie { cursor: pointer; touch-action: pan-y; }
 .cargando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--tenue); font-size: 0.9rem; pointer-events: none; }

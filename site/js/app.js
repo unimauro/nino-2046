@@ -1,4 +1,4 @@
-import { crearRng, simular, media3, eventos, mediana, NOMBRE, NIVEL } from "./modelo.js";
+import { crearRng, simular, media3, eventos, mediana, NOMBRE, NIVEL, tendencia } from "./modelo.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,6 +21,7 @@ const ESC = {
   inter: { nombre: "Como las últimas décadas (+9 %)", k: mod.escala_ruido["1.5"], nota: "El Pacífico sigue tan variable como desde 1990: entre 5 % y 15 % más que el promedio 1950-2025, según la ventana que se mida. También es del orden de lo que promedian los modelos climáticos para este siglo." },
   altas: { nombre: "Si sigue subiendo (+17 %)", k: mod.escala_ruido["2.0"], nota: "Supuesto: la variabilidad sigue subiendo hasta 17 % sobre el promedio 1950-2025, algo más que los últimos 30 años con 2026 incluido. Es una cota alta, no la proyección central." },
   tend: { nombre: "Si la tendencia sigue (por defecto)", k: null, nota: "" },
+  tend2: { nombre: "Tendencia acelerada (×2)", k: null, nota: "" },
   estres: { nombre: "Prueba de estrés", k: 1.4, nota: "No es una proyección. Sube la energía del Pacífico más allá de lo que plantea la literatura para ver cuánto haría falta para tener un Niño fuerte cada pocos años." },
 };
 const estado = { esc: "tend", destacado: 0, reg: "34", rec: 5 };
@@ -29,20 +30,11 @@ const estado = { esc: "tend", destacado: 0, reg: "34", rec: 5 };
 // La variabilidad (desviación estándar en ventanas de 30 años) se ajusta con una recta desde 1945
 // y se prolonga hasta 2100. Se traduce a un multiplicador k(t) con la relación del propio modelo
 // entre k y la desviación estándar (k = 1, 1.13, 1.26, 1.40 → +0 %, +9 %, +17 %, +25 %).
-const TEND = (() => {
-  const pts = obs.sd30.filter(([a]) => a >= 1945), n = pts.length;
-  const mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
-  const pend = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
-  const sd0 = mod.modelo_100k_anios.sd, sdEn = (a) => my + pend * (a - mx);
-  const r0 = 1.09; // variabilidad actual respecto de la calibración, igual que "Como las últimas décadas"
-  const rEn = (a) => r0 + (pend * Math.max(0, a - 2027)) / sd0;
-  const kEn = (a) => Math.max(0.5, 1 + (rEn(a) - 1) / 0.65);
-  const f = (m) => kEn(T0F + m / 12);
-  f.id = "tend"; f.kEn = kEn; f.sdEn = sdEn; f.rEn = rEn; f.pend = pend; f.sd0 = sd0;
-  return f;
-})();
+const TEND = tendencia(obs, mod, T0F, 1);
 ESC.tend.k = TEND;
 ESC.tend.nota = `Supuesto, no proyección: parte de la variabilidad actual (+9 % sobre el promedio 1950-2025) y sigue creciendo al ritmo observado desde 1945 (+${(TEND.pend * 1000).toFixed(1)} milésimas de °C por año): +${Math.round((TEND.rEn(2060) - 1) * 100)} % en 2060 y +${Math.round((TEND.rEn(2100) - 1) * 100)} % en 2100. Esa pendiente todavía no se distingue del azar con 156 años de datos y ninguna proyección publicada respalda prolongarla: es lo que pasaría si nada la frena.`;
+ESC.tend2.k = tendencia(obs, mod, T0F, 2);
+ESC.tend2.nota = `Supuesto más alarmista, no proyección: la variabilidad crece al doble del ritmo observado desde 1945: +${Math.round((ESC.tend2.k.rEn(2060) - 1) * 100)} % en 2060 y +${Math.round((ESC.tend2.k.rEn(2100) - 1) * 100)} % en 2100. Sirve para ver qué pasaría si el calentamiento acelera el cambio; ningún estudio publicado lo proyecta.`;
 const idK = (k) => (typeof k === "function" ? k.id : k.toFixed(3));
 
 // ---------- simulación (con caché por nivel de energía) ----------
@@ -437,7 +429,7 @@ function tarjetasFuturo() {
 
 // ---------- 6. recuperación ----------
 const recup = lienzo("#c-rec", (ctx, w, h) => {
-  const ids = ["menos", "hist", "inter", "altas", "tend", ...(estado.esc === "estres" ? ["estres"] : [])];
+  const ids = ["menos", "hist", "inter", "altas", "tend", "tend2", ...(estado.esc === "estres" ? ["estres"] : [])];
   const ml = w < 520 ? 150 : 190, mr = 46, mt = 30, fila = (h - mt - 8) / ids.length, X = (p) => ml + p * (w - ml - mr);
   texto(ctx, "Probabilidad de un golpe sobre golpe", ml, 14, { color: TINTA, peso: 600 });
   ids.forEach((id, i) => {

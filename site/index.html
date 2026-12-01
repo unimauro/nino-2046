@@ -19,7 +19,7 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=18">
+<link rel="stylesheet" href="css/estilo.css?v=21">
 </head>
 <body>
 <button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button>
@@ -113,6 +113,12 @@
     <button class="btn sec" id="calor-zonas" type="button">Zonas afectadas</button>
   </div>
   <div class="chips" id="calor-ev" aria-label="Elegir evento"></div>
+  <div class="futuro-calor" id="calor-fut" hidden>
+    <label class="interruptor"><input type="checkbox" id="calor-fut-on" checked> Seguir con un futuro simulado hasta 2100</label>
+    <div class="chips" id="calor-fut-esc" aria-label="Escenario del futuro simulado"><button data-e="tend">Si la tendencia sigue</button><button data-e="tend2">Tendencia acelerada ×2</button><button data-e="altas">Si sigue subiendo +17 %</button><button data-e="estres">Prueba de estrés +40 %</button></div>
+    <div class="fila-ctrl"><button class="btn sec" id="calor-fut-otro" type="button">Otro futuro</button><button class="btn" id="calor-fut-ir" type="button">▶ Ver desde hoy</button></div>
+    <p class="nota" id="calor-fut-res"></p>
+  </div>
   <div class="chips" id="calor-saltos" hidden><button data-d="-1">◀ Niño fuerte anterior</button><button data-d="1">Siguiente Niño fuerte ▶</button></div>
   <div class="lienzo-caja alto-calor" id="calor-caja"><canvas id="c-calor" aria-label="Mapa animado de la anomalía de temperatura del mar en el Pacífico tropical"></canvas><p class="cargando" id="calor-estado"></p></div>
   <div class="lienzo-caja alto-serie"><canvas id="c-calor-serie" aria-label="Temperatura del Pacífico central y de la costa del Perú a lo largo del evento; toca para ir a un mes"></canvas></div>
@@ -287,10 +293,10 @@
   b.onclick = () => { const o = document.documentElement.dataset.tema !== "oscuro"; poner(o); try { localStorage.setItem("nino-tema", o ? "oscuro" : "claro"); } catch (e) {} };
 })();
 </script>
-<script type="module" src="js/app.js?v=19"></script>
-<script type="module" src="js/oceano.js?v=18"></script>
-<script type="module" src="js/mapa.js?v=18"></script>
-<script type="module" src="js/calor.js?v=18"></script>
-<script type="module" src="js/ysi.js?v=18"></script>
+<script type="module" src="js/app.js?v=21"></script>
+<script type="module" src="js/oceano.js?v=21"></script>
+<script type="module" src="js/mapa.js?v=21"></script>
+<script type="module" src="js/calor.js?v=21"></script>
+<script type="module" src="js/ysi.js?v=21"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 // Mapa animado de la temperatura del mar: la masa de agua caliente moviéndose mes a mes.
 // Datos reales: NOAA ERSST v5, anomalía contra 1991-2020. Ver docs/sst_mapa.md, etl/sst_serie.py y etl/sst_global.py.
 // Pestañas: "Grandes Niños" (cinco eventos) y "Todo desde 1970". Vistas: Pacífico (rejilla de 2°) y Planeta (4°).
+import { crearRng, simular, media3, eventos, tendencia, categoria } from "./modelo.js";
 const $ = (s) => document.querySelector(s);
 const FUENTE = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -10,7 +11,9 @@ const NOM_CAT = { debil: "débil", moderado: "moderado", fuerte: "fuerte", muy_f
 const C_TIPO = { lluvia_extrema: "#0ea5e9", sequia: "#f59e0b", incendios: "#ef4444", calor: "#f472b6", pesca: "#a78bfa" };
 const ESC = 10;
 
-let anom = null, abso = null, mundo = null, obs = null, serieP = null, serieG = null, zonas = null;
+let anom = null, abso = null, mundo = null, obs = null, serieP = null, serieG = null, zonas = null, mod = null, patron = null;
+// futuro sintético: índice simulado × patrón histórico de cada celda
+const FUT = { on: true, esc: "tend", semilla: 0, T: null, ev: [], lista: [], n12: null, cache: new Map() };
 const caja = $("#calor-caja"), c = $("#c-calor"), ctx = c.getContext("2d");
 const cs = $("#c-calor-serie"), sctx = cs.getContext("2d");
 const est = { pest: "eventos", vista: "pacifico", ev: 0, t: 0, modo: "anom", corriendo: false, cargado: false, vel: 1, zonas: false };
@@ -48,9 +51,22 @@ async function cargarBin(nombre) {
   const [meta, buf] = await Promise.all([fetch(`data/${nombre}.json`).then((r) => r.json()), fetch(`data/${nombre}.bin`).then((r) => r.arrayBuffer())]);
   return decodificador(meta, buf);
 }
-const meses = () => (est.pest === "serie" ? serieP.lista : anom.eventos[est.ev].meses);
+const nObs = () => serieP.lista.length;
+const listaTodo = () => (FUT.on && FUT.T ? serieP.lista.concat(FUT.lista) : serieP.lista);
+const meses = () => (est.pest === "serie" ? listaTodo() : anom.eventos[est.ev].meses);
+const enFuturo = (i) => est.pest === "serie" && FUT.on && FUT.T && i >= nObs();
+function sintetico(tipo, i) { // mapa del mes futuro i: a·T + b·max(T,0)² en cada celda (+ climatología si es temperatura real)
+  const clave = `${est.vista}|${tipo}|${i}`;
+  if (FUT.cache.has(clave)) return FUT.cache.get(clave);
+  const P = patron[est.vista], T = FUT.T[i - nObs()], Tp = Math.max(T, 0) ** 2, mes = +FUT.lista[i - nObs()].slice(5, 7) - 1;
+  const cl = tipo === "abs" ? (est.vista === "planeta" ? serieG : serieP).meta.clima[mes] : null;
+  const out = P.a.map((a, k) => { if (a === null) return null; const v = (a * T + P.b[k] * Tp) / 100; return cl ? (cl[k] === null ? null : v + cl[k]) : v; });
+  if (FUT.cache.size > 80) FUT.cache.delete(FUT.cache.keys().next().value);
+  FUT.cache.set(clave, out); return out;
+}
 const nMeses = () => meses().length;
 function cuadro(tipo, i) {
+  if (enFuturo(i)) return sintetico(tipo, i);
   const mes = meses()[i];
   if (est.vista === "planeta") {
     const a = serieG.cuadro(serieG.idx.get(mes));
@@ -93,7 +109,7 @@ function centroCalor(q) { // longitud media ponderada por el exceso sobre +1 °C
   return p > (est.vista === "planeta" ? 0.5 : 2) ? { lon: s / p, peso: p * (est.vista === "planeta" ? 4 : 1) } : null;
 }
 const tDeMes = (m) => +m.slice(0, 4) + (+m.slice(5, 7) - 1) / 12;
-const eventoEn = (t) => obs.eventos34.find((e) => t >= e.inicio - 1 / 24 && t < e.fin + 1 / 24);
+const eventoEn = (t) => (FUT.on && FUT.T && t >= tDeMes(FUT.lista[0]) ? FUT.ev : obs.eventos34).find((e) => t >= e.inicio - 1 / 24 && t < e.fin + 1 / 24);
 
 // polígono lon/lat (-180..180) → trazado continuo dentro del rango del mapa, repetido a ±360 si cruza el borde
 function trazarPoligono(P, anillo, rellenar) {
@@ -211,7 +227,11 @@ function pintar() {
   rot(`${MESL[m - 1]} ${a}`, W - 10, 28 * s, { tam: 24 * s, peso: 700, alin: "right", sombra: true });
   if (v34 !== null) rot(`Pacífico central ${sg(v34)} · costa ${sg(v12)}`, W - 10, 46 * s, { tam: 12 * s, alin: "right", sombra: true });
   const e = eventoEn(tDeMes(mm));
-  if (e) rot(`Niño ${NOM_CAT[e.cat]}${e.en_curso ? " · en curso" : ""}`, W - 10, 63 * s, { tam: 12 * s, alin: "right", color: COL_CAT[e.cat], peso: 700, sombra: true });
+  if (e) rot(`Niño ${NOM_CAT[e.cat]}${e.en_curso ? " · en curso" : ""}${enFuturo(im) ? " (simulado)" : ""}`, W - 10, 63 * s, { tam: 12 * s, alin: "right", color: COL_CAT[e.cat], peso: 700, sombra: true });
+  if (enFuturo(im)) {
+    rot("SIMULADO · no es pronóstico", 12, 28 * s, { tam: 17 * s, peso: 800, color: "#fbbf24", sombra: true });
+    rot(`${ESCF[FUT.esc].nombre} · futuro n.° ${FUT.semilla + 1}`, 12, 46 * s, { tam: 11.5 * s, color: "#fde68a", sombra: true });
+  }
   if (mm === anom.meta.ultimo_mes) rot("datos preliminares", W - 10, 79 * s, { tam: 11 * s, alin: "right", color: "#fbbf24", sombra: true });
   const sl = $("#calor-mes"); sl.max = nMeses() - 1; sl.value = est.t;
   $("#calor-fecha").textContent = `${MESL[m - 1]} ${a}`;
@@ -228,12 +248,16 @@ const SM = { ml: 30, mr: 10, mt: 14, mb: 18 };
 function seriesDe(n, get) { const out = []; for (let i = 0; i < n; i++) { const q = get(i); out.push([promedioCaja(q, rejP, 190, 240, -5, 5), promedioCaja(q, rejP, 270, 280, -10, 0)]); } return out; }
 function pintarSerie() {
   if (!SW) return;
-  const todo = est.pest === "serie", d = todo ? seriesTodo : seriesEv[est.ev], n = d.length, { ml, mr, mt, mb } = SM, maxV = 7, minV = -3;
+  const todo = est.pest === "serie", d = todo ? (FUT.on && FUT.T ? seriesTodo.concat(FUT.serie) : seriesTodo) : seriesEv[est.ev], n = d.length, { ml, mr, mt, mb } = SM, maxV = 7, minV = -3;
   const X = (i) => ml + (i / Math.max(1, n - 1)) * (SW - ml - mr), Y = (v) => mt + ((maxV - v) / (maxV - minV)) * (SH - mt - mb);
   sctx.clearRect(0, 0, SW, SH);
+  if (todo && FUT.on && FUT.T) { // zona simulada
+    const xf = X(nObs()); sctx.fillStyle = "#fbbf2414"; sctx.fillRect(xf, mt, SW - mr - xf, SH - mt - mb);
+    sctx.fillStyle = "#fbbf24"; sctx.font = `700 10px ${FUENTE}`; sctx.textAlign = "left"; sctx.fillText("simulado →", xf + 4, SH - mb - 4);
+  }
   if (todo) {
     const t0 = tDeMes(serieP.lista[0]);
-    for (const e of obs.eventos34) {
+    for (const e of (FUT.on && FUT.T ? obs.eventos34.concat(FUT.ev) : obs.eventos34)) {
       if (e.fin < t0 || e.cat === "debil") continue;
       const x0 = X((e.inicio - t0) * 12), x1 = X((e.fin - t0) * 12);
       sctx.fillStyle = COL_CAT[e.cat] + "38"; sctx.fillRect(x0, mt, Math.max(2, x1 - x0), SH - mt - mb);
@@ -245,7 +269,7 @@ function pintarSerie() {
   sctx.textAlign = "center";
   meses().forEach((mm, i) => {
     const [a, m] = mm.split("-").map(Number);
-    if (todo ? m === 1 && a % (SW > 700 ? 5 : 10) === 0 : m === 1 || m === 7) sctx.fillText(todo ? String(a) : `${MESL[m - 1]} ${String(a).slice(2)}`, X(i), SH - 4);
+    if (todo ? m === 1 && a % (n > 1000 ? (SW > 700 ? 10 : 20) : SW > 700 ? 5 : 10) === 0 : m === 1 || m === 7) sctx.fillText(todo ? String(a) : `${MESL[m - 1]} ${String(a).slice(2)}`, X(i), SH - 4);
   });
   [[0, "#fb923c", "Pacífico central (Niño 3.4)"], [1, "#f472b6", "Costa del Perú (Niño 1+2)"]].forEach(([j, col, txt], idx) => {
     sctx.beginPath(); d.forEach((p, i) => (i ? sctx.lineTo(X(i), Y(p[j])) : sctx.moveTo(X(i), Y(p[j])))); sctx.strokeStyle = col; sctx.lineWidth = todo ? 1.3 : 2; sctx.stroke();
@@ -270,7 +294,7 @@ function leyenda() {
     <div class="marcas">${marcas.map((v) => `<span style="left:${((v - a) / (b - a)) * 100}%">${v > 0 && est.modo === "anom" ? "+" : ""}${v}</span>`).join("")}</div>
     <p>${est.modo === "anom" ? "Anomalía de temperatura del mar (°C) respecto del promedio 1991-2020. Celeste: normal. Violeta: +4 °C o más" : "Temperatura del mar (°C). Línea blanca: 28 °C, cerca del umbral a partir del cual el mar alimenta lluvias intensas. Violeta: 31 °C o más"}. Punto blanco: centro de la masa caliente del Pacífico y su recorrido.${est.zonas ? " Contornos punteados: zonas con impacto documentado de El Niño (ver “Dónde golpea”)." : ""}</p>`;
   const base = est.pest === "serie"
-    ? "<b>Todo desde 1970.</b> 682 meses seguidos. El calor aparece y desaparece cada pocos años; los grandes Niños (1972, 1982, 1997, 2015 y 2026, en violeta abajo) llevan el calor hasta la costa del Perú. Usa ◀ ▶ para saltar de un Niño fuerte al siguiente."
+    ? "<b>Todo desde 1970, y después un futuro simulado hasta 2100.</b> Los mapas posteriores a octubre de 2026 son sintéticos: el índice que produce el modelo multiplicado por el patrón con que cada punto del océano respondió a El Niño entre 1970 y 2026. Reproducen bien el Pacífico central, pero en la costa del Perú el patrón explica solo la mitad de la variación: los Niños costeros, como 2017, no salen. 682 meses observados. El calor aparece y desaparece cada pocos años; los grandes Niños (1972, 1982, 1997, 2015 y 2026, en violeta abajo) llevan el calor hasta la costa del Perú. Usa ◀ ▶ para saltar de un Niño fuerte al siguiente."
     : TEXTOS[anom.eventos[est.ev].id] || "";
   $("#calor-texto").innerHTML = base + (est.vista === "planeta" ? " <i>En la vista del planeta (rejilla de 4°) se ve que el calor de El Niño es sobre todo del Pacífico tropical; el Índico y el Atlántico tropical suelen calentarse unos meses después, y otros mares también varían por causas propias.</i>" : "");
 }
@@ -300,10 +324,35 @@ function pausar() { cancelAnimationFrame(raf); clearInterval(reloj); est.corrien
 async function asegurar() {
   const tareas = [];
   if (est.pest === "serie" && !serieP) tareas.push(cargarBin("sst_serie").then((s) => { serieP = s; seriesTodo = seriesDe(s.lista.length, (i) => s.cuadro(i)); }));
+  if (est.pest === "serie" && !patron) tareas.push(Promise.all([fetch("data/patron_enso.json").then((r) => r.json()), fetch("data/modelo.json").then((r) => r.json())]).then(([p, m]) => { patron = p; mod = m; }));
   if (est.vista === "planeta" && !serieG) tareas.push(cargarBin("sst_global").then((s) => { serieG = s; }));
   if (est.zonas && !zonas) tareas.push(fetch("data/zonas_mundo.json").then((r) => r.json()).then((z) => { zonas = z; }));
   if (tareas.length) { $("#calor-estado").textContent = "Cargando datos de NOAA…"; await Promise.all(tareas); $("#calor-estado").textContent = ""; }
   rej = est.vista === "planeta" ? serieG.rejilla : rejP;
+  if (est.pest === "serie" && FUT.on && !FUT.T) generarFuturo();
+}
+const T0F = () => mod.inicio_futuro.anio + mod.inicio_futuro.mes / 12;
+const ESCF = {
+  tend: { nombre: "Si la tendencia sigue", k: () => tendencia(obs, mod, T0F(), 1) },
+  tend2: { nombre: "Tendencia acelerada (×2)", k: () => tendencia(obs, mod, T0F(), 2) },
+  altas: { nombre: "Si sigue subiendo (+17 %)", k: () => mod.escala_ruido["2.0"] },
+  estres: { nombre: "Prueba de estrés (+40 %)", k: () => 1.4 },
+};
+function generarFuturo() { // un futuro: noviembre de 2026 estimado con el índice de NOAA y luego el modelo hasta 2100
+  const ini = mod.estados_iniciales[FUT.semilla % mod.estados_iniciales.length], meses = Math.round((2101 - T0F()) * 12);
+  const x = media3(simular(mod.parametros, ESCF[FUT.esc].k(), meses, mod.inicio_futuro.mes, ini[0], ini[1], crearRng(4242 + FUT.semilla * 977)));
+  const ultObs = serieP.lista[serieP.lista.length - 1], [a0, m0] = ultObs.split("-").map(Number), lista = [];
+  const T = [obs.n34[obs.n34.length - 1], ...x];
+  for (let i = 0; i < T.length; i++) { const k = m0 + i; lista.push(`${a0 + Math.floor(k / 12)}-${String((k % 12) + 1).padStart(2, "0")}`); }
+  const t0 = tDeMes(lista[0]);
+  FUT.T = Float32Array.from(T); FUT.lista = lista; FUT.cache.clear();
+  FUT.ev = eventos(FUT.T, t0).filter((e) => !e.abierto).map((e) => ({ ...e, cat: categoria(e.pico), simulado: true }));
+  const P = patron.pacifico, R = P.rejilla, c12 = [];
+  for (let f = 0; f < R.nlat; f++) { const lat = R.lat0 + f * R.dlat; if (lat < -10 || lat > 0) continue; for (let k = 0; k < R.nlon; k++) { const lon = R.lon0 + k * R.dlon; if (lon >= 270 && lon <= 280 && P.a[f * R.nlon + k] !== null) c12.push(f * R.nlon + k); } }
+  const A12 = c12.reduce((s, k) => s + P.a[k], 0) / c12.length / 1000, B12 = c12.reduce((s, k) => s + P.b[k], 0) / c12.length / 1000;
+  FUT.serie = Array.from(FUT.T, (t) => [t, A12 * t + B12 * Math.max(t, 0) ** 2]);
+  const fuertes = FUT.ev.filter((e) => e.pico >= 1.5), mf = FUT.ev.filter((e) => e.pico >= 2), sup = FUT.ev.filter((e) => e.pico > (obs.eventos34.find((x) => x.en_curso)?.pico ?? 9));
+  $("#calor-fut-res").innerHTML = `En este futuro (${ESCF[FUT.esc].nombre.toLowerCase()}): <b>${fuertes.length}</b> Niños fuertes entre 2027 y 2100 (uno cada ${(74 / Math.max(1, fuertes.length)).toFixed(1)} años), <b>${mf.length}</b> muy fuertes y <b>${sup.length}</b> más intensos que 2026${sup.length ? ` (${sup.map((e) => Math.floor(Math.round(e.pico_t * 12) / 12)).join(", ")})` : ""}. Es uno de miles posibles: pide otro para comparar.`;
 }
 async function cargar() {
   if (est.cargado) return;
@@ -326,6 +375,8 @@ async function cargar() {
   }
   marcar(); leyenda(); medir(); pintar();
   if (iq < 0 && q !== "todo") est.t = nMeses() - 1, pintar();
+  const mq = qs.get("mes_calor"), im = mq ? meses().indexOf(mq) : -1; // p. ej. ?calor=todo&mes_calor=2041-01
+  if (im >= 0) { est.t = im; pintar(); }
 }
 async function cambiar(cambios, reiniciar) {
   const seguia = est.corriendo; pausar();
@@ -339,6 +390,9 @@ function marcar() {
   document.querySelectorAll("#calor-vista button").forEach((b) => b.classList.toggle("on", b.dataset.v === est.vista));
   $("#calor-ev").hidden = est.pest === "serie";
   $("#calor-saltos").hidden = est.pest !== "serie";
+  $("#calor-fut").hidden = est.pest !== "serie";
+  document.querySelectorAll("#calor-fut-esc button").forEach((b) => b.classList.toggle("on", b.dataset.e === FUT.esc));
+  $("#calor-fut-on").checked = FUT.on;
   caja.classList.toggle("planeta", est.vista === "planeta");
   $("#calor-zonas").classList.toggle("on", est.zonas);
   document.querySelectorAll("#calor-ev button").forEach((b) => b.classList.toggle("on", +b.dataset.i === est.ev));
@@ -353,7 +407,7 @@ function medir() {
 function saltar(dir) { // al siguiente/anterior Niño fuerte o muy fuerte (mes de su pico)
   if (est.pest !== "serie") return;
   const t0 = tDeMes(serieP.lista[0]), ahora = t0 + est.t / 12;
-  const fuertes = obs.eventos34.filter((e) => e.pico >= 1.5 && e.pico_t >= t0).map((e) => e.pico_t).sort((a, b) => a - b);
+  const fuertes = (FUT.on && FUT.T ? obs.eventos34.concat(FUT.ev) : obs.eventos34).filter((e) => e.pico >= 1.5 && e.pico_t >= t0).map((e) => e.pico_t).sort((a, b) => a - b);
   const dest = dir > 0 ? fuertes.find((t) => t > ahora + 0.05) : [...fuertes].reverse().find((t) => t < ahora - 0.05);
   if (dest === undefined) return;
   pausar(); est.t = Math.min(nMeses() - 1, Math.max(0, Math.round((dest - t0) * 12))); pintar();
@@ -367,6 +421,16 @@ $("#calor-ev").onclick = (e) => { const i = e.target.dataset?.i; if (i !== undef
 $("#calor-modo").onclick = (e) => { const m = e.target.dataset?.modo; if (!m) return; est.modo = m; marcar(); leyenda(); pintar(); };
 $("#calor-vel").onclick = (e) => { const v = e.target.dataset?.v; if (!v) return; est.vel = +v; marcar(); };
 $("#calor-saltos").onclick = (e) => { const d = e.target.dataset?.d; if (d) saltar(+d); };
+function rehacerFuturo(cambios) {
+  pausar(); Object.assign(FUT, cambios); FUT.T = null;
+  if (FUT.on) generarFuturo(); else $("#calor-fut-res").textContent = "";
+  if (est.t > nMeses() - 1) est.t = nMeses() - 1;
+  marcar(); pintar();
+}
+$("#calor-fut-esc").onclick = (e) => { const x = e.target.dataset?.e; if (x) rehacerFuturo({ esc: x }); };
+$("#calor-fut-otro").onclick = () => rehacerFuturo({ semilla: FUT.semilla + 1 });
+$("#calor-fut-on").onchange = (e) => rehacerFuturo({ on: e.target.checked });
+$("#calor-fut-ir").onclick = () => { pausar(); est.t = nObs() - 1; pintar(); reproducir(); };
 $("#calor-play").onclick = () => (est.corriendo ? pausar() : reproducir());
 $("#calor-mes").oninput = (e) => { pausar(); est.t = +e.target.value; pintar(); };
 cs.addEventListener("pointerdown", (e) => {
