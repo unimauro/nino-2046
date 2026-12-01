@@ -29,7 +29,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "55"
+VERSION = "56"
 
 PAGINAS = {
     "index.html": {
@@ -152,7 +152,7 @@ ESPIA = """<script>
 })();
 </script>"""
 
-NAV_PAGINAS = [("index.html", "Inicio y simulaciones"), ("mapa.html", "Mapa del calor"), ("datos.html", "Datos e historia"), ("impacto.html", "Impacto en el Perú"), ("plan.html", "Plan de mitigación")]
+NAV_PAGINAS = [("index.html", "Inicio y simulaciones"), ("mapa.html", "Mapa del calor"), ("datos.html", "Datos e historia"), ("impacto.html", "Impacto en el Perú"), ("plan.html", "Plan")]
 
 
 def nav(actual, secciones):

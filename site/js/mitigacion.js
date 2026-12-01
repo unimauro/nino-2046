@@ -1,7 +1,7 @@
 // Sección «Plan de mitigación»: por departamento → ciudades → distritos más afectados, 2027 y 2028 en adelante.
 // Datos: data/mitigacion.json (etl/mitigacion.py, docs/mitigacion.md). Cada cifra con su fuente y estado.
 const $ = (s) => document.querySelector(s);
-if ($("#mit-cont")) {
+if ($("#mit-dep")) {
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const D = await fetch("data/mitigacion.json").then((r) => r.json());
   const FU = Object.fromEntries((D.meta.fuentes || []).map((f) => [f.id, f]));
