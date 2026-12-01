@@ -29,7 +29,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "27"
+VERSION = "30"
 
 PAGINAS = {
     "index.html": {
@@ -52,7 +52,7 @@ PAGINAS = {
     },
     "impacto.html": {
         "titulo": "Impacto en el Perú: producción, educación, empleo e ingreso · Perú 2046",
-        "secciones": ["impacto", "descargas"],
+        "secciones": ["descargas", "impacto"],
         "js": ["impacto"],
         "intro": ("Impacto en el Perú", "Qué le hace El Niño a la producción, la educación, el empleo y el ingreso, según los Niños ya ocurridos, y qué implicaría cada escenario."),
     },
@@ -85,6 +85,18 @@ SECCIONES_EXTRA = {
 </section>''',
 }
 
+# marca en el índice la sección que se está leyendo
+ESPIA = """<script>
+(() => {
+  const enl = [...document.querySelectorAll('.indice a')];
+  const mapa = new Map(enl.map((a) => [a.getAttribute('href').slice(1), a]));
+  const marcar = (id) => enl.forEach((a) => a.classList.toggle('activo', a === mapa.get(id)));
+  marcar(enl[0] && enl[0].getAttribute('href').slice(1));
+  const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marcar(e.target.id); }), { rootMargin: '-30% 0px -60% 0px' });
+  mapa.forEach((_, id) => { const s = document.getElementById(id); if (s) obs.observe(s); });
+})();
+</script>"""
+
 NAV_PAGINAS = [("index.html", "Inicio y simulaciones"), ("mapa.html", "Mapa del calor"), ("datos.html", "Datos e historia"), ("impacto.html", "Impacto en el Perú")]
 
 
@@ -95,14 +107,15 @@ def nav(actual, secciones):
                "decadas": "Décadas", "reloj": "Esperas", "aumenta": "¿Aumenta?", "historia": "¿Se advirtió?", "ysi": "¿Y si…?", "costo": "Costos",
                "metodo": "Método", "impacto": "Impacto"}
     anclas = "".join(f'<a href="#{s}">{nombres.get(s, s)}</a>' for s in secciones)
-    return f'<nav class="paginas" aria-label="Páginas">{pags}</nav>', f'<nav class="indice" aria-label="Secciones de esta página">{anclas}</nav>'
+    arriba = f'<div class="arriba"><nav class="paginas" aria-label="Páginas">{pags}</nav>{boton_tema.strip()}</div>'
+    return arriba, f'<nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><span class="indice-et">En esta página</span>{anclas}</div></nav>'
 
 
 def construir(nombre, cfg):
     h = re.sub(r"<title>.*?</title>", f"<title>{cfg['titulo']}</title>", head)
     h = re.sub(r'href="(css/estilo\.css)\?v=\d+"', rf'href="\1?v={VERSION}"', h)
     nav_pag, nav_sec = nav(nombre, cfg["secciones"])
-    partes = [h, "<body>", boton_tema, nav_pag]
+    partes = [h, "<body>", nav_pag]
     if cfg.get("hero"):
         partes.append(hero)
     else:
@@ -119,6 +132,7 @@ def construir(nombre, cfg):
     partes.append("</main>")
     partes.append(pie)
     partes.append(tema_js)
+    partes.append(ESPIA)
     for j in cfg["js"]:
         partes.append(f'<script type="module" src="js/{j}.js?v={VERSION}"></script>')
     partes.append(f'<script type="module" src="js/asistente.js?v={VERSION}"></script>')

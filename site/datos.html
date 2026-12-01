@@ -25,18 +25,13 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=29">
+<link rel="stylesheet" href="css/estilo.css?v=30">
 </head>
 
 
 <body>
 
-
-<button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button>
-
-
-
-<nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html" aria-current="page">Datos e historia</a><a href="impacto.html">Impacto en el Perú</a></nav>
+<div class="arriba"><nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html" aria-current="page">Datos e historia</a><a href="impacto.html">Impacto en el Perú</a></nav><button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button></div>
 
 <header class="hero corto">
   <p class="sobre"><a href="index.html">← Perú 2046 · El Niño</a></p>
@@ -44,7 +39,7 @@
   <p class="bajada">Cada cuánto vuelve El Niño según los datos, si está aumentando, qué se advirtió y cómo se hizo esta página.</p>
 </header>
 
-<nav class="indice" aria-label="Secciones de esta página"><a href="#respuesta">Cada cuánto</a><a href="#decadas">Décadas</a><a href="#reloj">Esperas</a><a href="#aumenta">¿Aumenta?</a><a href="#historia">¿Se advirtió?</a><a href="#ysi">¿Y si…?</a><a href="#costo">Costos</a><a href="#metodo">Método</a></nav>
+<nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><span class="indice-et">En esta página</span><a href="#respuesta">Cada cuánto</a><a href="#decadas">Décadas</a><a href="#reloj">Esperas</a><a href="#aumenta">¿Aumenta?</a><a href="#historia">¿Se advirtió?</a><a href="#ysi">¿Y si…?</a><a href="#costo">Costos</a><a href="#metodo">Método</a></div></nav>
 
 <main>
 
@@ -176,11 +171,22 @@
 })();
 </script>
 
-<script type="module" src="js/app.js?v=29"></script>
+<script>
+(() => {
+  const enl = [...document.querySelectorAll('.indice a')];
+  const mapa = new Map(enl.map((a) => [a.getAttribute('href').slice(1), a]));
+  const marcar = (id) => enl.forEach((a) => a.classList.toggle('activo', a === mapa.get(id)));
+  marcar(enl[0] && enl[0].getAttribute('href').slice(1));
+  const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marcar(e.target.id); }), { rootMargin: '-30% 0px -60% 0px' });
+  mapa.forEach((_, id) => { const s = document.getElementById(id); if (s) obs.observe(s); });
+})();
+</script>
 
-<script type="module" src="js/ysi.js?v=29"></script>
+<script type="module" src="js/app.js?v=30"></script>
 
-<script type="module" src="js/asistente.js?v=29"></script>
+<script type="module" src="js/ysi.js?v=30"></script>
+
+<script type="module" src="js/asistente.js?v=30"></script>
 
 </body>
 </html>
