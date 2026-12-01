@@ -2,6 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND66PHN2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Cada cuánto vuelve El Niño? · Perú 2046</title>
 <meta name="description" content="156 años de datos y 400 futuros simulados para responder cada cuánto vuelve El Niño y si alcanzará el tiempo para adaptarse.">
@@ -19,7 +25,7 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=21">
+<link rel="stylesheet" href="css/estilo.css?v=22">
 </head>
 <body>
 <button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button>
@@ -57,7 +63,7 @@
 </header>
 
 <nav class="indice" aria-label="Secciones">
-  <a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#calor">Mapa del calor</a><a href="#decadas">Décadas</a><a href="#aumenta">¿Aumenta?</a><a href="#historia">¿Se advirtió?</a><a href="#ysi">¿Y si…?</a><a href="#futuros">Futuros</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
+  <a href="#ahora">Hoy</a><a href="#conclusion">Conclusión</a><a href="#respuesta">Cada cuánto</a><a href="#como">Cómo ocurre</a><a href="#calor">Mapa del calor</a><a href="#decadas">Décadas</a><a href="#aumenta">¿Aumenta?</a><a href="#historia">¿Se advirtió?</a><a href="#ysi">¿Y si…?</a><a href="#futuros">Futuros</a><a href="#catastrofe">¿Catastrófico?</a><a href="#recuperar">Recuperación</a><a href="#zonas">Zonas</a><a href="#costo">Costos</a><a href="#metodo">Método</a>
 </nav>
 
 <main>
@@ -210,6 +216,16 @@
   <p class="nota"><b>¿Por qué los Niños futuros no superan al de 2026?</b> Porque 2026 es un récord, y un récord es por definición raro: si el clima del Pacífico no cambia, lo esperable es que los siguientes Niños fuertes sean parecidos a los de 1982, 1997 o 2015, no más fuertes. Para que cada Niño sea más fuerte que el anterior hace falta que el Pacífico siga volviéndose más variable con los años. Eso es lo que muestra el escenario <b>“Si la tendencia sigue”</b>: compara la tabla con el resto.</p>
 </section>
 
+<section id="catastrofe">
+  <h2>¿Y si fuera catastrófico? Impacto en el Perú y Ecuador</h2>
+  <p class="intro">Un escenario de crisis: un Niño fuerte cada 3 o 4 años. No es una proyección; sirve para ver qué significaría en daños y en tiempo de reconstrucción, usando lo que ya costaron los Niños de 1982-83 y 1997-98.</p>
+  <div class="chips" id="imp-esc" aria-label="Escenario"></div>
+  <div class="tarjetas" id="imp-stats"></div>
+  <div class="lienzo-caja alto-s"><canvas id="c-imp" aria-label="Niños muy fuertes por década en cada escenario"></canvas></div>
+  <div class="tabla-caja"><table id="imp-tabla"></table></div>
+  <p class="nota" id="imp-nota"></p>
+</section>
+
 <section id="recuperar">
   <h2>¿Alcanza el tiempo para recuperarse?</h2>
   <p class="intro">Este es el temor de fondo: que el siguiente golpe llegue antes de terminar de reconstruir el anterior. Elige cuántos años toma reconstruir después de un Niño fuerte. Referencia: la reconstrucción del Niño costero de 2017 seguía abierta nueve años después.</p>
@@ -293,10 +309,10 @@
   b.onclick = () => { const o = document.documentElement.dataset.tema !== "oscuro"; poner(o); try { localStorage.setItem("nino-tema", o ? "oscuro" : "claro"); } catch (e) {} };
 })();
 </script>
-<script type="module" src="js/app.js?v=21"></script>
-<script type="module" src="js/oceano.js?v=21"></script>
-<script type="module" src="js/mapa.js?v=21"></script>
-<script type="module" src="js/calor.js?v=21"></script>
-<script type="module" src="js/ysi.js?v=21"></script>
+<script type="module" src="js/app.js?v=22"></script>
+<script type="module" src="js/oceano.js?v=22"></script>
+<script type="module" src="js/mapa.js?v=22"></script>
+<script type="module" src="js/calor.js?v=22"></script>
+<script type="module" src="js/ysi.js?v=22"></script>
 </body>
 </html>

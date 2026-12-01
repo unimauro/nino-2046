@@ -22,9 +22,11 @@ const ESC = {
   altas: { nombre: "Si sigue subiendo (+17 %)", k: mod.escala_ruido["2.0"], nota: "Supuesto: la variabilidad sigue subiendo hasta 17 % sobre el promedio 1950-2025, algo más que los últimos 30 años con 2026 incluido. Es una cota alta, no la proyección central." },
   tend: { nombre: "Si la tendencia sigue (por defecto)", k: null, nota: "" },
   tend2: { nombre: "Tendencia acelerada (×2)", k: null, nota: "" },
+  cat: { nombre: "Catastrófico: un Niño fuerte cada 3-4 años", k: 2.5, nota: "Escenario de crisis, no proyección: la energía del Pacífico sube 2.5 veces sobre la calibración y se mantiene hasta 2100. En el modelo da un Niño fuerte cada 3.7 años y uno muy fuerte cada 4.7. Ningún estudio publicado lo proyecta; sirve para medir qué pasaría si El Niño fuerte se volviera casi permanente." },
+  cat2: { nombre: "Catastrófico hasta 2060, luego baja", k: null, nota: "Escenario de crisis, no proyección: un Niño fuerte cada 3-4 años hasta 2060 y después la energía del Pacífico baja poco a poco hasta la variabilidad actual en 2100, como si el calentamiento se frenara." },
   estres: { nombre: "Prueba de estrés", k: 1.4, nota: "No es una proyección. Sube la energía del Pacífico más allá de lo que plantea la literatura para ver cuánto haría falta para tener un Niño fuerte cada pocos años." },
 };
-const estado = { esc: "tend", destacado: 0, reg: "34", rec: 5 };
+const estado = { esc: "tend", destacado: 0, reg: "34", rec: 5, impEsc: "cat" };
 
 // ---------- escenario "si la tendencia sigue" ----------
 // La variabilidad (desviación estándar en ventanas de 30 años) se ajusta con una recta desde 1945
@@ -34,6 +36,7 @@ const TEND = tendencia(obs, mod, T0F, 1);
 ESC.tend.k = TEND;
 ESC.tend.nota = `Supuesto, no proyección: parte de la variabilidad actual (+9 % sobre el promedio 1950-2025) y sigue creciendo al ritmo observado desde 1945 (+${(TEND.pend * 1000).toFixed(1)} milésimas de °C por año): +${Math.round((TEND.rEn(2060) - 1) * 100)} % en 2060 y +${Math.round((TEND.rEn(2100) - 1) * 100)} % en 2100. Esa pendiente todavía no se distingue del azar con 156 años de datos y ninguna proyección publicada respalda prolongarla: es lo que pasaría si nada la frena.`;
 ESC.tend2.k = tendencia(obs, mod, T0F, 2);
+ESC.cat2.k = Object.assign((m) => { const a = T0F + m / 12; return a <= 2060 ? 2.5 : 2.5 + (mod.escala_ruido["1.5"] - 2.5) * Math.min(1, (a - 2060) / 40); }, { id: "cat2" });
 ESC.tend2.nota = `Supuesto más alarmista, no proyección: la variabilidad crece al doble del ritmo observado desde 1945: +${Math.round((ESC.tend2.k.rEn(2060) - 1) * 100)} % en 2060 y +${Math.round((ESC.tend2.k.rEn(2100) - 1) * 100)} % en 2100. Sirve para ver qué pasaría si el calentamiento acelera el cambio; ningún estudio publicado lo proyecta.`;
 const idK = (k) => (typeof k === "function" ? k.id : k.toFixed(3));
 
@@ -429,7 +432,7 @@ function tarjetasFuturo() {
 
 // ---------- 6. recuperación ----------
 const recup = lienzo("#c-rec", (ctx, w, h) => {
-  const ids = ["menos", "hist", "inter", "altas", "tend", "tend2", ...(estado.esc === "estres" ? ["estres"] : [])];
+  const ids = ["hist", "tend", "tend2", "cat", "cat2", ...(estado.esc === "estres" ? ["estres"] : [])];
   const ml = w < 520 ? 150 : 190, mr = 46, mt = 30, fila = (h - mt - 8) / ids.length, X = (p) => ml + p * (w - ml - mr);
   texto(ctx, "Probabilidad de un golpe sobre golpe", ml, 14, { color: TINTA, peso: 600 });
   ids.forEach((id, i) => {
@@ -517,8 +520,60 @@ function titular() {
   if (!o) return;
   $("#titular").innerHTML = `<b>2026-27: Niño muy fuerte en curso.</b> En octubre el Pacífico central llegó a <b>+${CLIMA.n34.record_anom[0].toFixed(2)} °C</b>, el mes más caliente medido por NOAA desde 1982, y el mar frente a Piura a <b>+${CLIMA.n12.record_anom[0].toFixed(1)} °C</b>. Un Niño fuerte vuelve en promedio cada 8 a 10 años, pero no es un reloj: entre uno y otro han pasado de 3 a 15 años.`;
 }
+$("#imp-esc").innerHTML = ["hist", "tend", "tend2", "cat", "cat2"].map((id) => `<button data-e="${id}">${ESC[id].nombre.replace(" (por defecto)", "")}</button>`).join("");
+$("#imp-esc").onclick = (e) => { const id = e.target.dataset?.e; if (id) { estado.impEsc = id; seccionImpacto(); } };
+// ---------- impacto en el Perú y Ecuador según el escenario ----------
+// Costos por Niño de impacto alto tomados de Niños pasados (CAF 2000; INDECI). Probabilidad de impacto alto en la
+// costa del Perú: 2 de los 3 Niños muy fuertes desde 1980 (1982-83 y 1997-98 sí; 2015-16 casi normal, Cai et al. 2020).
+const IMP = { pAlto: 2 / 3, peruPib: [4.5, 7], peruUsd: [3283, 3500], peruDamn: 531104, ecuUsd: 2882 };
+const ESC_IMP = ["hist", "tend", "tend2", "cat", "cat2"];
+const cacheImp = new Map();
+function impacto(id) {
+  if (cacheImp.has(id)) return cacheImp.get(id);
+  const c = futuros(ESC[id].k), dec = Array.from({ length: 8 }, () => 0);
+  const mf = [], fu = [];
+  for (const { ev } of c) {
+    const nuevos = ev.filter((e) => !e.abierto);
+    mf.push(nuevos.filter((e) => e.pico >= 2).length); fu.push(nuevos.filter((e) => e.pico >= 1.5).length);
+    for (const e of nuevos) if (e.pico >= 2) { const d = Math.floor((e.pico_t - 2020) / 10); if (d >= 0 && d < 8) dec[d] += 1 / N; }
+  }
+  const q = (v, p) => [...v].sort((a, b) => a - b)[Math.floor(v.length * p)], media = (v) => v.reduce((s, x) => s + x, 0) / v.length;
+  const r = { mf: media(mf), mf10: q(mf, 0.1), mf90: q(mf, 0.9), fu: media(fu), dec, rec: recuperacion(ESC[id].k, 5) };
+  r.alto = r.mf * IMP.pAlto; cacheImp.set(id, r); return r;
+}
+const fmt = (v) => Math.round(v).toLocaleString("es-PE");
+function seccionImpacto() {
+  const id = estado.impEsc, r = impacto(id), b = impacto("hist");
+  $$("#imp-esc button").forEach((x) => x.classList.toggle("on", x.dataset.e === id));
+  const t = (k, v, d, n) => `<div class="tarjeta" style="--c:${COLOR[n]}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  $("#imp-stats").innerHTML =
+    t("Niños muy fuertes 2027-2100", `${f1(r.mf)}`, `uno cada ${f1(74 / Math.max(0.1, r.mf))} años (8 de cada 10 futuros: ${r.mf10} a ${r.mf90}) · con el promedio 1950-2025: ${f1(b.mf)}`, 3) +
+    t("De impacto alto en el Perú", `${f1(r.alto)}`, `si 2 de cada 3 golpean la costa, como 1983 y 1998 (2015-16 no)`, 2) +
+    t("Pérdida acumulada del Perú", `${fmt(r.alto * IMP.peruPib[0])}–${fmt(r.alto * IMP.peruPib[1])} <small>% del PBI</small>`, `a ${IMP.peruPib[0]}-${IMP.peruPib[1]} % del PBI por golpe, como 1998 y 1983 (CAF)`, 1) +
+    t("Tiempo reconstruyendo", pct(r.rec.enRec), `de los años 2027-2100, si cada Niño fuerte toma 5 años · con el promedio: ${pct(b.rec.enRec)}`, 0);
+  $("#imp-tabla").innerHTML = `<caption>Si cada Niño de impacto alto costara lo mismo que los de 1982-83 y 1997-98 (dólares de 1998, sin ajustar por crecimiento de población ni de infraestructura)</caption>
+    <tr><th></th><th>Por golpe</th><th>Total 2027-2100</th></tr>
+    <tr><td>Perú: daños (US$ millones)</td><td>${fmt(IMP.peruUsd[0])}–${fmt(IMP.peruUsd[1])}</td><td>${fmt(r.alto * IMP.peruUsd[0])}–${fmt(r.alto * IMP.peruUsd[1])}</td></tr>
+    <tr><td>Perú: damnificados</td><td>${fmt(IMP.peruDamn)}</td><td>${fmt(r.alto * IMP.peruDamn)}</td></tr>
+    <tr><td>Ecuador: daños (US$ millones)</td><td>${fmt(IMP.ecuUsd)}</td><td>${fmt(r.alto * IMP.ecuUsd)}</td></tr>`;
+  $("#imp-nota").innerHTML = `${ESC[id].nota} La cuenta suma golpes como si cada uno fuera independiente; con golpes cada 3-4 años, la reconstrucción no termina antes del siguiente y el daño real sería mayor (casas y puentes reconstruidos a medias vuelven a caer). Damnificados de 1997-98: INDECI; daños: CAF (2000); Perú 1982-83: US$ 3,283 millones y ~7 % del PBI; 1997-98: US$ 3,500 millones y más de 4.5 %.`;
+  impDec.pintar();
+}
+const impDec = lienzo("#c-imp", (ctx, w, h) => {
+  const ml = 36, mr = 10, mt = 26, mb = 26, ids = ESC_IMP, cols = { hist: "#93a7b8", tend: "#fbbf24", tend2: "#fb923c", cat: "#ef4444", cat2: "#c084fc" };
+  const datos = ids.map((id) => impacto(id).dec), mx = Math.max(2.5, ...datos.flat());
+  const X = (d) => ml + (d / 8) * (w - ml - mr), Y = (v) => mt + (1 - v / mx) * (h - mt - mb), bw = (w - ml - mr) / 8 / (ids.length + 1);
+  for (let v = 0; v <= mx; v += 1) { ctx.strokeStyle = BORDE; ctx.beginPath(); ctx.moveTo(ml, Y(v)); ctx.lineTo(w - mr, Y(v)); ctx.stroke(); texto(ctx, String(v), ml - 6, Y(v) + 4, { alin: "right" }); }
+  for (let d = 0; d < 8; d++) {
+    texto(ctx, `${2020 + d * 10}s`, X(d + 0.5), h - 8, { alin: "center" });
+    ids.forEach((id, j) => { const v = datos[j][d], x = X(d) + bw * (j + 0.5); ctx.globalAlpha = id === estado.impEsc ? 1 : 0.45; ctx.fillStyle = cols[id]; ctx.fillRect(x, Y(v), bw - 1, Y(0) - Y(v)); });
+  }
+  ctx.globalAlpha = 1;
+  texto(ctx, "Niños muy fuertes por década (promedio de 400 futuros)", ml, 14, { color: TINTA, peso: 600 });
+  let xl = w - mr; [...ids].reverse().forEach((id) => { const n = ESC[id].nombre.split(":")[0].replace(" (por defecto)", ""); ctx.font = `11px ${FUENTE}`; const tw = ctx.measureText(n).width; xl -= tw + 22; if (w > 640) { ctx.fillStyle = cols[id]; ctx.fillRect(xl, 6, 10, 10); texto(ctx, n, xl + 14, 15, { tam: 11 }); } });
+});
 function pintarTodo() {
-  seccionHoy(); notaHeroe(); titular();
+  seccionHoy(); notaHeroe(); titular(); seccionImpacto();
   $$(".esc-chips button").forEach((b) => b.classList.toggle("on", b.dataset.esc === estado.esc));
   $("#estres").hidden = estado.esc !== "estres";
   lienzos.forEach((l) => l.pintar());
