@@ -20,10 +20,10 @@ const ESC = {
   hist: { nombre: "Promedio 1950-2025", k: 1, nota: "El Pacífico se comporta como el promedio de 1950 a 2025. Es la calibración del modelo, pero queda por debajo de lo observado en las últimas décadas." },
   inter: { nombre: "Como las últimas décadas (+9 %)", k: mod.escala_ruido["1.5"], nota: "El Pacífico sigue tan variable como desde 1990: entre 5 % y 15 % más que el promedio 1950-2025, según la ventana que se mida. También es del orden de lo que promedian los modelos climáticos para este siglo." },
   altas: { nombre: "Si sigue subiendo (+17 %)", k: mod.escala_ruido["2.0"], nota: "Supuesto: la variabilidad sigue subiendo hasta 17 % sobre el promedio 1950-2025, algo más que los últimos 30 años con 2026 incluido. Es una cota alta, no la proyección central." },
-  tend: { nombre: "Si la tendencia sigue", k: null, nota: "" },
+  tend: { nombre: "Si la tendencia sigue (por defecto)", k: null, nota: "" },
   estres: { nombre: "Prueba de estrés", k: 1.4, nota: "No es una proyección. Sube la energía del Pacífico más allá de lo que plantea la literatura para ver cuánto haría falta para tener un Niño fuerte cada pocos años." },
 };
-const estado = { esc: "inter", destacado: 0, reg: "34", rec: 5 };
+const estado = { esc: "tend", destacado: 0, reg: "34", rec: 5 };
 
 // ---------- escenario "si la tendencia sigue" ----------
 // La variabilidad (desviación estándar en ventanas de 30 años) se ajusta con una recta desde 1945

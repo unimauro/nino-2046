@@ -6,11 +6,23 @@
 <title>¿Cada cuánto vuelve El Niño? · Perú 2046</title>
 <meta name="description" content="156 años de datos y 400 futuros simulados para responder cada cuánto vuelve El Niño y si alcanzará el tiempo para adaptarse.">
 <meta property="og:title" content="¿Cada cuánto vuelve El Niño? · Perú 2046">
-<meta property="og:description" content="156 años de datos y 400 futuros simulados: la frecuencia de El Niño hoy y hacia 2046.">
+<meta property="og:description" content="2026 es el Niño más intenso en 156 años de registro. Datos de NOAA y 400 futuros simulados: cada cuánto vuelve, a quién golpea y qué pasa si la tendencia sigue.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/estilo.css?v=13">
+<meta property="og:url" content="https://unimauro.github.io/nino-2046/">
+<meta property="og:image" content="https://unimauro.github.io/nino-2046/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://unimauro.github.io/nino-2046/img/og.png">
+<meta name="theme-color" content="#f5f7f9">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
+<link rel="stylesheet" href="css/estilo.css?v=15">
 </head>
 <body>
+<button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button>
 
 <header class="hero">
   <div class="hero-txt">
@@ -93,8 +105,10 @@
 
 <section id="calor">
   <h2>El calor moviéndose, con datos reales</h2>
-  <p class="intro">Así se movió la masa de agua caliente por el Pacífico, mes a mes, en los grandes Niños. Naranja, rojo y rosa: mar más caliente de lo normal (cuanto más brillante, más caliente); azul: más frío; oscuro: normal. Mira cómo el calor viaja de Asia hacia el Perú.</p>
+  <p class="intro">Así se movió la masa de agua caliente por el Pacífico, mes a mes, en los grandes Niños. Naranja y rojo: mar más caliente de lo normal; violeta: lo más intenso (+4 °C o más); azul: más frío; oscuro: normal. Elige un gran Niño o recorre todo desde 1970. Mira cómo el calor viaja de Asia hacia el Perú.</p>
+  <div class="conmutador" id="calor-pest" role="tablist"><button data-p="eventos" class="on">Grandes Niños</button><button data-p="serie">Todo desde 1970</button></div>
   <div class="chips" id="calor-ev" aria-label="Elegir evento"></div>
+  <div class="chips" id="calor-saltos" hidden><button data-d="-1">◀ Niño fuerte anterior</button><button data-d="1">Siguiente Niño fuerte ▶</button></div>
   <div class="lienzo-caja alto-calor" id="calor-caja"><canvas id="c-calor" aria-label="Mapa animado de la anomalía de temperatura del mar en el Pacífico tropical"></canvas><p class="cargando" id="calor-estado"></p></div>
   <div class="lienzo-caja alto-serie"><canvas id="c-calor-serie" aria-label="Temperatura del Pacífico central y de la costa del Perú a lo largo del evento; toca para ir a un mes"></canvas></div>
   <div class="leyenda-grad" id="calor-ley"></div>
@@ -102,6 +116,7 @@
     <button class="btn" id="calor-play">▶ Reproducir</button>
     <label class="desliz"><span id="calor-fecha">mes</span> <input type="range" id="calor-mes" min="0" max="17" step="1" value="0" aria-label="Mes"></label>
     <span class="conmutador mini" id="calor-modo"><button data-modo="anom" class="on">Anomalía</button><button data-modo="abs">Temperatura</button></span>
+    <span class="conmutador mini" id="calor-vel" aria-label="Velocidad"><button data-v="0.5">½×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="4">4×</button></span>
     <button class="btn sec" id="calor-video">● Grabar video</button>
   </div>
   <p class="pie-diag" id="calor-texto"></p>
@@ -246,10 +261,17 @@
   <p>Carlos Cárdenas Fernández · <a href="https://unimauro.github.io">unimauro.github.io</a> · Elaborado con apoyo de IA. Datos al <span id="f-fecha"></span>.</p>
 </footer>
 
-<script type="module" src="js/app.js?v=14"></script>
-<script type="module" src="js/oceano.js?v=13"></script>
-<script type="module" src="js/mapa.js?v=13"></script>
-<script type="module" src="js/calor.js?v=13"></script>
-<script type="module" src="js/ysi.js?v=13"></script>
+<script>
+(() => {
+  const b = document.getElementById("b-tema"), poner = (o) => { if (o) document.documentElement.dataset.tema = "oscuro"; else delete document.documentElement.dataset.tema; b.textContent = o ? "◐ Modo claro" : "◐ Modo oscuro"; b.setAttribute("aria-pressed", o); };
+  poner(document.documentElement.dataset.tema === "oscuro");
+  b.onclick = () => { const o = document.documentElement.dataset.tema !== "oscuro"; poner(o); try { localStorage.setItem("nino-tema", o ? "oscuro" : "claro"); } catch (e) {} };
+})();
+</script>
+<script type="module" src="js/app.js?v=15"></script>
+<script type="module" src="js/oceano.js?v=15"></script>
+<script type="module" src="js/mapa.js?v=15"></script>
+<script type="module" src="js/calor.js?v=15"></script>
+<script type="module" src="js/ysi.js?v=15"></script>
 </body>
 </html>
