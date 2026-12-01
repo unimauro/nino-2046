@@ -113,15 +113,20 @@ function recuperacion(k, R) {
   return { p50: g50 / N, p100: g100 / N, enRec: enRec / N };
 }
 const cacheB = new Map();
-function bandaAnual(k) { // por año: percentiles 10/50/90 del pico anual de los 400 futuros, y prob. de superar el récord
+// Por año: percentiles 10/50/90 del Niño más fuerte en la década centrada en ese año, en los 400 futuros.
+// No cuenta el Niño que hoy está en curso: así se ve qué pasa con los siguientes.
+function bandaAnual(k) {
   const id = idK(k);
   if (cacheB.has(id)) return cacheB.get(id);
-  const c = futuros(k), rec = obs.eventos34.find((e) => e.en_curso)?.pico ?? Math.max(...obs.eventos34.map((e) => e.pico)), filas = [];
-  for (let a = 2027; a <= 2100; a++) {
-    const i0 = Math.round((a - T0F) * 12), i1 = i0 + 12, mx = c.map((f) => { let m = -9; for (let i = Math.max(0, i0); i < Math.min(i1, f.x.length); i++) if (f.x[i] > m) m = f.x[i]; return m; }).sort((x, y) => x - y);
-    filas.push({ a, p10: mx[Math.floor(N * 0.1)], p50: mx[N >> 1], p90: mx[Math.floor(N * 0.9)], max: mx[N - 1], sup: mx.filter((v) => v > rec).length / N });
+  const c = futuros(k), rec = obs.eventos34.find((e) => e.en_curso)?.pico ?? Math.max(...obs.eventos34.map((e) => e.pico));
+  const nuevos = c.map((f) => f.ev.filter((e) => !e.abierto));
+  const filas = [];
+  for (let a = 2031; a <= 2096; a++) {
+    const mx = nuevos.map((ev) => Math.max(0, ...ev.filter((e) => e.pico_t >= a - 5 && e.pico_t < a + 5).map((e) => e.pico))).sort((x, y) => x - y);
+    filas.push({ a, p10: mx[Math.floor(N * 0.1)], p50: mx[N >> 1], p90: mx[Math.floor(N * 0.9)] });
   }
-  const r = { filas, rec }; cacheB.set(id, r); return r;
+  const prob = (a, b) => nuevos.filter((ev) => ev.some((e) => e.pico_t >= a && e.pico_t < b && e.pico > rec)).length / N;
+  const r = { filas, rec, p1: prob(2027, 2051), p2: prob(2051, 2101) }; cacheB.set(id, r); return r;
 }
 const kActual = () => ESC[estado.esc].k;
 const destacada = () => futuros(kActual())[estado.destacado % N];
@@ -192,9 +197,10 @@ const heroe = lienzo("#c-hero", (ctx, w, h) => {
     const B = bandaAnual(kActual()), vis = B.filas.filter((f) => f.a + 0.5 >= A0 && f.a - 0.5 <= A1);
     ctx.save(); ctx.beginPath(); ctx.rect(ml, 0, Math.max(0, xLim - ml), h); ctx.clip();
     if (vis.length > 1) {
-      ctx.beginPath(); vis.forEach((f, i) => (i ? ctx.lineTo(X(f.a + 0.5), Y(f.p90)) : ctx.moveTo(X(f.a + 0.5), Y(f.p90))));
-      [...vis].reverse().forEach((f) => ctx.lineTo(X(f.a + 0.5), Y(f.p10))); ctx.closePath(); ctx.fillStyle = "#fbbf2433"; ctx.fill();
-      ctx.beginPath(); vis.forEach((f, i) => (i ? ctx.lineTo(X(f.a + 0.5), Y(f.p90)) : ctx.moveTo(X(f.a + 0.5), Y(f.p90)))); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.6; ctx.stroke();
+      const linea = (campo) => { ctx.beginPath(); vis.forEach((f, i) => (i ? ctx.lineTo(X(f.a), Y(f[campo])) : ctx.moveTo(X(f.a), Y(f[campo])))); };
+      linea("p90"); [...vis].reverse().forEach((f) => ctx.lineTo(X(f.a), Y(f.p10))); ctx.closePath(); ctx.fillStyle = "#fbbf242e"; ctx.fill();
+      linea("p50"); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2; ctx.stroke();
+      const u = vis[vis.length - 1]; if (span > 60) texto(ctx, "Niño más fuerte de cada década", X(u.a) - 4, Y(u.p10) + 14, { color: "#fbbf24", alin: "right", tam: 10.5, peso: 600 });
     }
     const xr0 = Math.max(ml, X(2026.5));
     if (xr0 < w - mr) {
@@ -223,7 +229,7 @@ const heroe = lienzo("#c-hero", (ctx, w, h) => {
     texto(ctx, "2046", X(2046), mt + 16, { color: "#fbbf24", alin: "center", tam: 10 });
   }
   ctx.restore();
-  texto(ctx, "Niño 3.4 (°C) · caliente arriba, frío abajo · banda amarilla: 8 de cada 10 futuros (pico de cada año)", w - mr - 6, h - mb - 8, { alin: "right", tam: 10 });
+  texto(ctx, "Niño 3.4 (°C) · caliente arriba, frío abajo · banda: Niño más fuerte de cada década en 8 de cada 10 futuros", w - mr - 6, h - mb - 8, { alin: "right", tam: 10 });
 
   const t = vista.cursor;
   if (t !== null && t >= A0 && t <= A1 && X(t) <= xLim) {
@@ -502,8 +508,8 @@ const lienzoSd = lienzo("#c-sd", (ctx, w, h) => {
   $("#nota-sd").innerHTML = `Cada punto es la variabilidad del Pacífico central en los 30 años alrededor de esa fecha. Bajó hasta <b>${min[1].toFixed(2)} °C</b> hacia ${min[0]} y hoy está en <b>${vu.toFixed(2)} °C</b>, el valor más alto del registro: <b>${Math.round((vu / min[1] - 1) * 100)} % más</b>. La intensidad sí viene subiendo desde mediados del siglo XX. Lo que estos datos no permiten afirmar es la causa: el modelo calibrado, sin ningún cambio climático, produce por azar ventanas de 30 años entre ${b.p05.toFixed(2)} y ${b.p95.toFixed(2)} °C, y lo observado todavía cabe en ese rango. Un siglo y medio de datos no alcanza para separar la tendencia del azar.`;
 });
 function notaHeroe() {
-  const B = bandaAnual(kActual()), dec = (a, b) => { const s = B.filas.filter((f) => f.a >= a && f.a <= b); return 1 - s.reduce((p, f) => p * (1 - f.sup), 1); };
-  $("#nota-hero").innerHTML = `Lo que ves a la derecha de “hoy” con <b>${ESC[estado.esc].nombre.toLowerCase()}</b>: la banda amarilla es el rango del Niño más fuerte de cada año en 8 de cada 10 futuros; la línea tenue, uno de ellos al azar. Que algún Niño supere el récord de 2026 tiene una probabilidad de <b>${pct(dec(2027, 2050))}</b> hasta 2050 y de <b>${pct(dec(2051, 2100))}</b> entre 2051 y 2100. Cambia el escenario para comparar.`;
+  const B = bandaAnual(kActual()), f0 = B.filas[0], f1 = B.filas[B.filas.length - 1];
+  $("#nota-hero").innerHTML = `A la derecha de “hoy”, con <b>${ESC[estado.esc].nombre.toLowerCase()}</b>: la línea amarilla es el Niño más fuerte de cada década en un futuro típico (+${f0.p50.toFixed(1)} °C hacia 2030, +${f1.p50.toFixed(1)} °C hacia 2095) y la banda, el rango de 8 de cada 10 futuros; la sombra tenue es uno de ellos al azar. Sin contar el Niño en curso, la probabilidad de que otro supere el récord de 2026 es <b>${pct(B.p1)}</b> hasta 2050 y <b>${pct(B.p2)}</b> entre 2051 y 2100. Cambia el escenario para comparar.`;
 }
 function pintarTodo() {
   seccionHoy(); notaHeroe();
