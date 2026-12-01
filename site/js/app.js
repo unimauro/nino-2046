@@ -233,7 +233,7 @@ const enReal = () => estado.unidad === "real";
 const heroe = lienzo("#c-hero", (ctx, w, h) => {
   const ml = 4, mr = 4, mt = 22, mb = 24, A0 = vista.a, A1 = vista.b, span = A1 - A0, completo = span > LIM[1] - LIM[0] - 1;
   const X = (t) => ml + ((t - A0) / span) * (w - ml - mr);
-  const R = enReal(), Y = R ? (v) => mt + ((32.5 - v) / 9) * (h - mt - mb) : (v) => mt + ((4.0 - v) / 6.6) * (h - mt - mb);
+  const R = enReal(), Y = R ? (v) => mt + ((34.5 - v) / 11) * (h - mt - mb) : (v) => mt + ((4.0 - v) / 6.6) * (h - mt - mb);
   const vr = (t, v) => (R ? fondoEn(t) + v : v); // valor a dibujar
   const y0 = Y(0), xHoy = X(HOY), xLim = completo ? X(A0 + avance * span) : w - mr;
   const paso = span > 150 ? 20 : span > 70 ? 10 : span > 30 ? 5 : span > 12 ? 2 : 1, pxPaso = (paso / span) * w;
@@ -243,7 +243,7 @@ const heroe = lienzo("#c-hero", (ctx, w, h) => {
     if (pxPaso > 38 || (a / paso) % 2 === 0) texto(ctx, a, X(a), h - 8, { alin: "center" });
   }
   if (R) {
-    for (let v = 24; v <= 32; v += 2) { ctx.strokeStyle = BORDE; ctx.beginPath(); ctx.moveTo(ml, Y(v)); ctx.lineTo(w - mr, Y(v)); ctx.stroke(); texto(ctx, `${v}°`, ml + 2, Y(v) - 3, { tam: 10 }); }
+    for (let v = 24; v <= 34; v += 2) { ctx.strokeStyle = BORDE; ctx.beginPath(); ctx.moveTo(ml, Y(v)); ctx.lineTo(w - mr, Y(v)); ctx.stroke(); texto(ctx, `${v}°`, ml + 2, Y(v) - 3, { tam: 10 }); }
   } else {
     ctx.setLineDash([3, 5]); ctx.strokeStyle = "#ef444477"; ctx.beginPath(); ctx.moveTo(ml, Y(1.5)); ctx.lineTo(w - mr, Y(1.5)); ctx.stroke(); ctx.setLineDash([]);
     texto(ctx, "fuerte: +1.5 °C", ml + 6, Y(1.5) - 5, { color: "#ef4444cc", tam: 10 });
