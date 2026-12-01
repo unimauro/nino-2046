@@ -29,7 +29,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "51"
+VERSION = "52"
 
 PAGINAS = {
     "index.html": {
@@ -52,8 +52,8 @@ PAGINAS = {
     },
     "impacto.html": {
         "titulo": "Impacto en el Perú: producción, educación, empleo e ingreso · Perú 2046",
-        "secciones": ["descargas", "riesgo", "impacto"],
-        "js": ["impacto", "riesgo"],
+        "secciones": ["descargas", "riesgo", "migracion", "impacto"],
+        "js": ["impacto", "riesgo", "migracion"],
         "intro": ("Impacto en el Perú", "Qué le hace El Niño a la producción, la educación, el empleo y el ingreso, según los Niños ya ocurridos, y qué implicaría cada escenario."),
     },
 }
@@ -101,6 +101,11 @@ SECCIONES_EXTRA = {
   <details class="r-como"><summary>Cómo se calculó cada nivel</summary><ul class="linea" id="riesgo-reglas"></ul>
   <p class="nota">Es una síntesis propia de proyecciones de esta página y de advertencias publicadas, no el pronóstico oficial. Para decisiones: ENFEN, SENAMHI, CENEPRED e INDECI. La vista por región es una síntesis propia por mes. La vista por distrito usa los escenarios de riesgo de CENEPRED: lluvias asociadas a El Niño (junio 2026), lluvias de enero a marzo de 2027 (octubre 2026), déficit hídrico 2026-27 y heladas y friaje (2024), con población 2020 y pobreza 2018 del INEI. Límites distritales del INEI 2025. Un escenario de riesgo no es un pronóstico de daño. Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/riesgo_distritos.md">docs/riesgo_distritos.md</a>. Acciones y programas: fuentes oficiales (CENEPRED, INDECI, MEF, ENFEN, OPS/OMS, Defensoría) y, donde se indica, prensa. Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/plan_ayuda.md">docs/plan_ayuda.md</a>.</p></details>
 </section>''',
+    "migracion": '''<section id="migracion">
+  <h2>¿Habrá que planificar ciudades nuevas por el clima?</h2>
+  <p class="intro">Cuando un pueblo queda en zona de riesgo que no se puede reducir, la ley permite mudarlo. Pero en el Perú las reubicaciones tras los Niños han salido mal: obras paradas, casas en zonas que se vuelven a inundar y familias que regresan. Aquí, lo que proyectan los estudios, lo que ya pasó y qué habría que planificar. Ojo: un damnificado no es un migrante; la mayoría se queda o vuelve.</p>
+  <div id="mig-cont"><p class="nota">Cargando…</p></div>
+</section>''',
     "impacto": '''<section id="impacto">
   <h2>¿Qué le hace El Niño al Perú?</h2>
   <p class="intro">Cuatro dimensiones del riesgo, con lo que ya pasó en 1982-83, 1997-98, 2017 y 2023. Cada cifra lleva su fuente y su estado: verificado, referencial o sin dato.</p>
@@ -130,7 +135,7 @@ def nav(actual, secciones):
     nombres = {"futuros": "Futuros", "catastrofe": "¿Catastrófico?", "recuperar": "Recuperación", "ahora": "Hoy", "conclusion": "Conclusión",
                "descargas": "Descargas", "calor": "Mapa del calor", "como": "Cómo ocurre", "zonas": "Zonas", "respuesta": "Cada cuánto",
                "decadas": "Décadas", "reloj": "Esperas", "aumenta": "¿Aumenta?", "historia": "¿Se advirtió?", "ysi": "¿Y si…?", "costo": "Costos",
-               "metodo": "Método", "impacto": "Impacto", "verano": "Verano 2027", "caminos": "2050 y 2070", "riesgo": "Mapa de riesgo", "real": "Temperatura real"}
+               "metodo": "Método", "impacto": "Impacto", "verano": "Verano 2027", "caminos": "2050 y 2070", "riesgo": "Mapa de riesgo", "real": "Temperatura real", "migracion": "Migración y agua"}
     anclas = "".join(f'<a href="#{s}">{nombres.get(s, s)}</a>' for s in secciones)
     return (f'<header class="barra"><div class="arriba"><a class="marca" href="index.html">El Niño y su impacto</a>'
             f'<nav class="paginas" aria-label="Páginas">{pags}</nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a>{boton_tema.strip()}</div>'

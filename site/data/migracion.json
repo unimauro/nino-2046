@@ -1,0 +1,701 @@
+{
+ "meta": {
+  "titulo": "¿Habrá que planificar ciudades nuevas por migración climática?",
+  "fecha": "2026-12-01",
+  "fuentes": [
+   {
+    "nombre": "Banco Mundial, Groundswell: Preparing for Internal Climate Migration (2018)",
+    "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf"
+   },
+   {
+    "nombre": "Banco Mundial, nota de prensa Groundswell Parte 2 (2021)",
+    "url": "https://www.worldbank.org/en/news/press-release/2021/09/13/climate-change-could-force-216-million-people-to-migrate-within-their-own-countries-by-2050"
+   },
+   {
+    "nombre": "IDMC, Global Report on Internal Displacement 2018",
+    "url": "https://www.internal-displacement.org/global-report/grid2018/downloads/2018-GRID.pdf"
+   },
+   {
+    "nombre": "IDMC, Global Report on Internal Displacement 2024",
+    "url": "https://api.internal-displacement.org/sites/default/files/publications/documents/IDMC-GRID-2024-Global-Report-on-Internal-Displacement.pdf"
+   },
+   {
+    "nombre": "INDECI, Compendio Estadístico 2017",
+    "url": "https://cdn.www.gob.pe/uploads/document/file/1048401/20180227171454120200726-15599-1ptpifw.pdf"
+   },
+   {
+    "nombre": "Ley 29869, Ley 30556, Ley 30645, D. S. 142-2021-PCM",
+    "url": "https://busquedas.elperuano.pe/normaslegales/decreto-supremo-que-aprueba-el-reglamento-de-la-ley-n-29869-decreto-supremo-n-142-2021-pcm-1975869-5/"
+   },
+   {
+    "nombre": "ACNUR/Brookings/Georgetown, Guía de reubicación planificada (2015)",
+    "url": "https://www.brookings.edu/wp-content/uploads/2016/06/guidance_planned-relocation_14-oct-2015.pdf"
+   },
+   {
+    "nombre": "Aquafondo (2016), Riesgos hídricos de Lima (MINAM-SINIA)",
+    "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/estudio_riesgos_hidricos.pdf"
+   },
+   {
+    "nombre": "Buytaert et al. (2017), Glacial melt content of water use in the tropical Andes",
+    "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aa926c/pdf"
+   },
+   {
+    "nombre": "Congreso del Perú, nota sobre Sedapal (7-feb-2023)",
+    "url": "https://comunicaciones.congreso.gob.pe/noticias/sedapal-advierte-que-en-2040-podria-existir-desabastecimiento-de-agua-en-lima-y-callao"
+   }
+  ],
+  "estados": {
+   "verificado": "Leído en la fuente original.",
+   "referencial": "Leído en prensa o en una fuente secundaria.",
+   "sin_dato": "No se encontró una fuente legible."
+  },
+  "advertencias": [
+   "Damnificado no es migrante. Un damnificado perdió su casa o sus bienes; muchos vuelven o reconstruyen en el mismo sitio. No sumar damnificados como si fueran migrantes climáticos.",
+   "IDMC cuenta movimientos (desplazamientos), no personas: una misma persona puede desplazarse dos veces.",
+   "Groundswell mide migración por efectos lentos del clima (agua, cosechas, mar) y no por inundaciones o huaicos. No da cifra para el Perú.",
+   "Groundswell trae rangos y escenarios, no pronósticos. El 17,1 millones es el techo del escenario pesimista para América Latina.",
+   "Las cifras de pérdida de glaciares cambian según años, cordilleras y método. No forman una serie.",
+   "No hay un conteo oficial de familias reasentadas con la Ley 29869."
+  ]
+ },
+ "cifras": [
+  {
+   "texto": "Si el mundo sigue con muchas emisiones y desarrollo desigual, hasta 17,1 millones de latinoamericanos podrían tener que mudarse dentro de su propio país por el clima hacia 2050.",
+   "valor": 17.1,
+   "unidad": "millones de personas (máximo del rango 4,3-17,1)",
+   "ambito": "América Latina",
+   "anio": 2050,
+   "escenario": "pesimista (SSP4 + RCP 8.5)",
+   "fuente": "Banco Mundial, Groundswell (2018), cap. 4 y p. 181",
+   "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "Con desarrollo más inclusivo, la cifra latinoamericana baja poco: unas 0,9 millones de personas menos que en el escenario pesimista.",
+   "valor": -0.9,
+   "unidad": "millones de personas (diferencia)",
+   "ambito": "América Latina",
+   "anio": 2050,
+   "escenario": "desarrollo más inclusivo (SSP2 + RCP 8.5)",
+   "fuente": "Banco Mundial, Groundswell (2018), cap. 4",
+   "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "Si se recortan fuerte las emisiones, la cifra baja a unos 5,8 millones en América Latina.",
+   "valor": 5.8,
+   "unidad": "millones de personas",
+   "ambito": "América Latina",
+   "anio": 2050,
+   "escenario": "más favorable al clima (SSP4 + RCP 2.6)",
+   "fuente": "Banco Mundial, Groundswell (2018), cap. 4",
+   "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "Solo Sudamérica: en promedio 8,6 millones de migrantes climáticos internos en 2050 (rango 3,9-13,2), cerca del 1,9 % de su población.",
+   "valor": 8.6,
+   "unidad": "millones de personas (promedio)",
+   "ambito": "Sudamérica",
+   "anio": 2050,
+   "escenario": "pesimista",
+   "fuente": "Banco Mundial, Groundswell (2018), cuadro 4.2",
+   "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "Sudamérica con desarrollo más inclusivo: 9,1 millones en promedio (sube un poco en vez de bajar).",
+   "valor": 9.1,
+   "unidad": "millones de personas (promedio)",
+   "ambito": "Sudamérica",
+   "anio": 2050,
+   "escenario": "desarrollo más inclusivo",
+   "fuente": "Banco Mundial, Groundswell (2018), cuadro 4.2",
+   "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "Sudamérica con fuerte recorte de emisiones: 4,1 millones en promedio.",
+   "valor": 4.1,
+   "unidad": "millones de personas (promedio)",
+   "ambito": "Sudamérica",
+   "anio": 2050,
+   "escenario": "más favorable al clima",
+   "fuente": "Banco Mundial, Groundswell (2018), cuadro 4.2",
+   "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "En el mundo, la versión de 2021 calcula hasta 216 millones de migrantes climáticos internos en seis regiones; América Latina, 17 millones.",
+   "valor": 216,
+   "unidad": "millones de personas",
+   "ambito": "Mundo (6 regiones)",
+   "anio": 2050,
+   "escenario": "pesimista",
+   "fuente": "Banco Mundial, nota de prensa Groundswell Parte 2 (13-sep-2021)",
+   "url": "https://www.worldbank.org/en/news/press-release/2021/09/13/climate-change-could-force-216-million-people-to-migrate-within-their-own-countries-by-2050",
+   "estado": "verificado"
+  },
+  {
+   "texto": "Groundswell no da una cifra para el Perú. Sudamérica se modeló de forma agregada y con menos detalle.",
+   "valor": null,
+   "unidad": "",
+   "ambito": "Perú",
+   "anio": 2050,
+   "escenario": "",
+   "fuente": "Banco Mundial, Groundswell (2018), cap. 4",
+   "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf",
+   "estado": "sin_dato"
+  },
+  {
+   "texto": "Groundswell solo mide efectos lentos (falta de agua, cosechas, mar). No incluye inundaciones ni huaicos como los de El Niño.",
+   "valor": null,
+   "unidad": "",
+   "ambito": "Metodología",
+   "anio": 2018,
+   "escenario": "",
+   "fuente": "Banco Mundial, Groundswell (2018), p. 181",
+   "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "El Niño costero de 2017 desplazó a unas 295 000 personas. Fue la peor inundación del Perú en 20 años.",
+   "valor": 295000,
+   "unidad": "desplazamientos internos (movimientos)",
+   "ambito": "Perú",
+   "anio": 2017,
+   "escenario": "observado",
+   "fuente": "IDMC, GRID 2018, cap. Américas",
+   "url": "https://www.internal-displacement.org/global-report/grid2018/downloads/2018-GRID.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "En 2023 el Perú registró 188 000 desplazamientos por desastres, su segunda cifra más alta desde 2008. Casi 60 % por lluvias e inundaciones de marzo en Lambayeque, Piura y La Libertad.",
+   "valor": 188000,
+   "unidad": "desplazamientos internos (movimientos)",
+   "ambito": "Perú",
+   "anio": 2023,
+   "escenario": "observado",
+   "fuente": "IDMC, GRID 2024, Américas y cuadro por país",
+   "url": "https://api.internal-displacement.org/sites/default/files/publications/documents/IDMC-GRID-2024-Global-Report-on-Internal-Displacement.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "Un estudio sobre 2017 cuenta 194 000 personas desplazadas y 1,9 millones afectadas (6 % del país).",
+   "valor": 194000,
+   "unidad": "personas desplazadas",
+   "ambito": "Perú",
+   "anio": 2017,
+   "escenario": "observado",
+   "fuente": "Yglesias-González et al. (2023), PLOS ONE 18(9): e0290767",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10522041/",
+   "estado": "verificado"
+  },
+  {
+   "texto": "INDECI contó 285 453 damnificados y 1 454 051 afectados por El Niño costero 2017 (corte 4-jul-2017). Damnificado no es lo mismo que migrante.",
+   "valor": 285453,
+   "unidad": "damnificados",
+   "ambito": "Perú",
+   "anio": 2017,
+   "escenario": "observado",
+   "fuente": "INDECI, Compendio Estadístico 2017, cap. I",
+   "url": "https://cdn.www.gob.pe/uploads/document/file/1048401/20180227171454120200726-15599-1ptpifw.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "En 2017 quedaron 63 802 viviendas destruidas o inhabitables y 350 181 afectadas.",
+   "valor": 63802,
+   "unidad": "viviendas destruidas o inhabitables",
+   "ambito": "Perú",
+   "anio": 2017,
+   "escenario": "observado",
+   "fuente": "INDECI, Compendio Estadístico 2017, cap. I",
+   "url": "https://cdn.www.gob.pe/uploads/document/file/1048401/20180227171454120200726-15599-1ptpifw.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "El Niño 1997-98 dejó 531 104 damnificados (dic-1997 a jun-1998).",
+   "valor": 531104,
+   "unidad": "damnificados",
+   "ambito": "Perú",
+   "anio": 1998,
+   "escenario": "observado",
+   "fuente": "INDECI-CEPIG (2015), citado en docs/zonas.md de este proyecto (no se releyó aquí)",
+   "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/1975/descargar",
+   "estado": "referencial"
+  },
+  {
+   "texto": "Las lluvias de 2023 (ciclón Yaku y El Niño costero) dejaron más de 47 000 damnificados, 6197 viviendas destruidas y 11 807 inhabitables al 17-abr-2023.",
+   "valor": 47000,
+   "unidad": "damnificados (más de)",
+   "ambito": "Perú",
+   "anio": 2023,
+   "escenario": "observado",
+   "fuente": "Andina (17-abr-2023), balance de INDECI",
+   "url": "https://andina.pe/agencia/noticia-emergencia-lluvias-84-muertos-y-mas-47000-damnificados-dejan-eventos-naturales-936808.aspx",
+   "estado": "referencial"
+  },
+  {
+   "texto": "Hoy 1 390 557 personas en 4277 centros poblados están en riesgo muy alto de inundación por lluvias.",
+   "valor": 1390557,
+   "unidad": "personas",
+   "ambito": "Perú",
+   "anio": 2025,
+   "escenario": "escenario de riesgo lluvias verano 2025",
+   "fuente": "CENEPRED, Escenarios de riesgo por lluvias verano 2025, vía Diario Correo",
+   "url": "https://diariocorreo.pe/peru/mas-de-40000-centros-poblados-en-riesgo-por-lluvias-segun-cenepred-noticia/",
+   "estado": "referencial"
+  },
+  {
+   "texto": "Y 2 382 479 personas en 40 235 centros poblados están en riesgo muy alto de huaicos y deslizamientos; 1 114 862 viviendas en la misma situación.",
+   "valor": 2382479,
+   "unidad": "personas",
+   "ambito": "Perú",
+   "anio": 2025,
+   "escenario": "escenario de riesgo lluvias verano 2025",
+   "fuente": "CENEPRED, Escenarios de riesgo por lluvias verano 2025, vía Diario Correo",
+   "url": "https://diariocorreo.pe/peru/mas-de-40000-centros-poblados-en-riesgo-por-lluvias-segun-cenepred-noticia/",
+   "estado": "referencial"
+  },
+  {
+   "texto": "No se encontró un conteo oficial de cuántas familias se reasentaron con la Ley 29869 desde 2012.",
+   "valor": null,
+   "unidad": "",
+   "ambito": "Perú",
+   "anio": null,
+   "escenario": "",
+   "fuente": "Búsqueda en CENEPRED, PCM, MVCS, Defensoría y Contraloría",
+   "url": "",
+   "estado": "sin_dato"
+  }
+ ],
+ "casos": [
+  {
+   "lugar": "«Una Sola Fuerza», distrito Veintiséis de Octubre, Piura",
+   "anio": "2017-2023",
+   "que_paso": "Tras El Niño costero, Vivienda y el Ejército prometieron casas para damnificados del Bajo Piura. El ministro dijo que habría llaves en 60 días. Presupuesto: S/ 16,1 millones; plazo: 2 años.",
+   "familias": 259,
+   "resultado": "Obra suspendida en 2020 con menos de 70 % de avance. Convenio resuelto en 2021. Contraloría halló grietas y hundimientos. En 2023 los módulos se inundaron porque se construyeron en zona baja. Está prácticamente abandonada. Pobladores dicen que estaba lejos de sus chacras y animales.",
+   "fuente": "El Búho (11-dic-2023); La República (8-sep-2020)",
+   "url": "https://elbuho.pe/2023/12/piura-ministerio-de-vivienda-abandona-proyecto-una-sola-fuerza-para-damnificados-del-nino-costero/",
+   "estado": "referencial"
+  },
+  {
+   "lugar": "Ocho asentamientos del Bajo Piura (p. ej. Nuevo Santa Rosa)",
+   "anio": "2017-2023",
+   "que_paso": "Familias que perdieron su casa en 2017 se quedaron en lo que eran albergues temporales.",
+   "familias": null,
+   "resultado": "Seis años después siguen ahí, sin vivienda definitiva. El albergue se volvió pueblo sin plan.",
+   "fuente": "El Búho (11-dic-2023 y mar-2023)",
+   "url": "https://elbuho.pe/2023/12/piura-ministerio-de-vivienda-abandona-proyecto-una-sola-fuerza-para-damnificados-del-nino-costero/",
+   "estado": "referencial"
+  },
+  {
+   "lugar": "Catacaos, Piura",
+   "anio": "2017-2019",
+   "que_paso": "Reconstrucción en el mismo lote («sitio propio») con el Bono Familiar Habitacional (Techo Propio).",
+   "familias": 1737,
+   "resultado": "1737 viviendas entregadas a enero de 2019. No es reubicación: las casas se rehicieron en el mismo sitio, que sigue expuesto al río.",
+   "fuente": "Andina (8-ene-2019)",
+   "url": "https://andina.pe/ingles/noticia-piura-reconstruyen-y-entregan-1737-viviendas-catacaos-738469.aspx",
+   "estado": "referencial"
+  },
+  {
+   "lugar": "Mirave, Ilabaya, Tacna",
+   "anio": "2019-2023",
+   "que_paso": "Un huaico por lluvias intensas destruyó el pueblo el 8-feb-2019 (ya lo había golpeado en 2015). No fue El Niño, pero es el caso más claro de la Ley 29869.",
+   "familias": 420,
+   "resultado": "La PCM aprobó el reasentamiento recién en 2023 (RM 013-2023-PCM) para 231 familias en «Alto Mirave - Mesa Grande 1». Por la demora de más de tres años, muchas familias volvieron al pueblo dañado.",
+   "fuente": "Presentación de Enrique Villanueva en gob.pe (420 familias, verificado); América TV (RM y retorno, referencial)",
+   "url": "https://www.americatv.com.pe/noticias/actualidad/tacna-mirave-sigue-sin-reubicado-cuatro-anos-huaico-n468353",
+   "estado": "referencial"
+  },
+  {
+   "lugar": "Pedregal y Buenos Aires, Bajo Piura",
+   "anio": "1998",
+   "que_paso": "Un resultado de búsqueda dice que tras El Niño de 1998 se dieron terrenos al otro lado de la Panamericana y la gente volvió porque quedaban lejos de sus chacras.",
+   "familias": null,
+   "resultado": "No se pudo confirmar en una fuente original. No usar como hecho.",
+   "fuente": "Sin fuente legible",
+   "url": "",
+   "estado": "sin_dato"
+  },
+  {
+   "lugar": "Gramalote, Norte de Santander, Colombia (comparación)",
+   "anio": "2010-2022",
+   "que_paso": "Un deslizamiento por lluvias destruyó el pueblo en dic-2010. Se construyó un pueblo nuevo en otro lugar.",
+   "familias": null,
+   "resultado": "A marzo de 2022 había 860 casas hechas y 128 familias sin casa. El contrato de 13 meses duró casi 55. El pueblo pasó de unos 3000-3300 a unos 2700 habitantes y no recuperó su comercio.",
+   "fuente": "El Tiempo (19-mar-2022)",
+   "url": "https://www.eltiempo.com/justicia/investigacion/tras-casi-12-anos-no-termina-reconstruccion-de-gramalote-659649",
+   "estado": "referencial"
+  }
+ ],
+ "marco_legal": [
+  {
+   "norma": "Ley 29869 (28-may-2012), Ley de reasentamiento poblacional para zonas de muy alto riesgo no mitigable",
+   "que_dice": "Declara de interés nacional mudar a quien vive en zonas de muy alto riesgo no mitigable. La municipalidad declara la zona por acuerdo de concejo y ejecuta. CENEPRED da lineamientos; la PCM aprueba la solicitud. Primero hay que estudiar alternativas para no mudar a nadie. La nueva vivienda debe tener servicios básicos. Se paga con canon y regalías; si no alcanza, ayuda la región o el Gobierno central.",
+   "fuente": "El Peruano, 29-may-2012 (copia FAOLEX)",
+   "url": "https://faolex.fao.org/docs/pdf/per113598.pdf",
+   "estado": "verificado"
+  },
+  {
+   "norma": "Ley 29869, arts. 19 y 21",
+   "que_dice": "La zona que se deja pasa a uso no urbano y dominio público, para que nadie vuelva a vivir ahí. Está prohibido ocuparla. No se pueden dar servicios públicos a quien la ocupe.",
+   "fuente": "El Peruano, 29-may-2012 (copia FAOLEX)",
+   "url": "https://faolex.fao.org/docs/pdf/per113598.pdf",
+   "estado": "verificado"
+  },
+  {
+   "norma": "Ley 30556 (29-abr-2017), Reconstrucción con Cambios",
+   "que_dice": "Crea la Autoridad para la Reconstrucción con Cambios y un plan integral. Es ilegal poseer en zona de riesgo no mitigable. El damnificado que quiera casa nueva del Estado debe renunciar a su lote en zona de riesgo. Los gobiernos regionales tenían 3 meses para declarar estas zonas; si no, lo hacía Vivienda. Los terrenos de acogida temporal no pueden usarse más de 12 meses.",
+   "fuente": "El Peruano, 29-abr-2017 (copia FAOLEX)",
+   "url": "https://faolex.fao.org/docs/pdf/per172097-2017.pdf",
+   "estado": "verificado"
+  },
+  {
+   "norma": "Ley 30645 (17-ago-2017), modifica la Ley 29869",
+   "que_dice": "Añade la «zona de riesgo recurrente» por huaicos, deslizamientos y desbordes: aunque se podría mitigar, sale más caro que reubicar. Prohíbe titular y dar servicios en zonas no mitigables. Exige que la zona de acogida tenga seguridad, servicios y accesos. Dio 30 días para adecuar el reglamento.",
+   "fuente": "El Peruano, 17-ago-2017 (copia FAOLEX)",
+   "url": "https://faolex.fao.org/docs/pdf/per173430.pdf",
+   "estado": "verificado"
+  },
+  {
+   "norma": "D. S. 142-2021-PCM (23-jul-2021), nuevo reglamento de la Ley 29869",
+   "que_dice": "Llegó casi 4 años después de los 30 días que pedía la Ley 30645. Reemplaza al D. S. 115-2013-PCM. La PCM aprueba la solicitud con opinión de CENEPRED; Vivienda (Programa Nuestras Ciudades) aprueba el plan de reasentamiento.",
+   "fuente": "El Peruano, 23-jul-2021",
+   "url": "https://busquedas.elperuano.pe/normaslegales/decreto-supremo-que-aprueba-el-reglamento-de-la-ley-n-29869-decreto-supremo-n-142-2021-pcm-1975869-5/",
+   "estado": "verificado"
+  }
+ ],
+ "lecciones": [
+  {
+   "texto": "La reubicación planificada debe ser el último recurso, cuando ya se probaron otras formas de reducir el riesgo. Mal hecha, deja a la gente peor: pierde su trabajo y sus costumbres.",
+   "fuente": "ACNUR, Brookings y Georgetown (2015), Guía sobre reubicación planificada, principio 10",
+   "url": "https://www.brookings.edu/wp-content/uploads/2016/06/guidance_planned-relocation_14-oct-2015.pdf",
+   "estado": "verificado"
+  },
+  {
+   "texto": "En Fiji, el pueblo de Vunidogoloa (153 personas) se mudó 1,5 km tierra adentro en 2014, dos años tarde. Funcionó mejor porque se repusieron medios de vida (piñas, ganado, peces), pero las casas nuevas tenían goteras. El Gobierno marcó más de 80 comunidades más para mudarse.",
+   "fuente": "Piggott-McKellar, McNamara y Nunn, The Conversation (30-abr-2019)",
+   "url": "https://theconversation.com/climate-change-forced-these-fijian-communities-to-move-and-with-80-more-at-risk-heres-what-they-learned-116178",
+   "estado": "referencial"
+  },
+  {
+   "texto": "En Gramalote (Colombia), el pueblo nuevo tardó más de 11 años y aún faltaban casas. Sin empleo y comercio, parte de la gente no volvió.",
+   "fuente": "El Tiempo (19-mar-2022)",
+   "url": "https://www.eltiempo.com/justicia/investigacion/tras-casi-12-anos-no-termina-reconstruccion-de-gramalote-659649",
+   "estado": "referencial"
+  }
+ ],
+ "que_planificar": [
+  {
+   "accion": "Elegir tierra segura antes del desastre: fuera de quebradas, cauces y llanuras que se inundan.",
+   "por_que": "La ley exige evaluar la seguridad del terreno de acogida. «Una Sola Fuerza» se hizo en zona baja y se inundó en 2023.",
+   "fuente": "Ley 30645, art. 18; El Búho (2023)",
+   "url": "https://faolex.fao.org/docs/pdf/per173430.pdf",
+   "estado": "verificado"
+  },
+  {
+   "accion": "Llevar agua, desagüe y accesos antes que las familias.",
+   "por_que": "La nueva vivienda debe tener servicios básicos, y la zona de acogida debe poder conectarse a ellos.",
+   "fuente": "Ley 29869, art. 20; Ley 30645, art. 18",
+   "url": "https://faolex.fao.org/docs/pdf/per113598.pdf",
+   "estado": "verificado"
+  },
+  {
+   "accion": "Mudarse cerca del trabajo: chacras, mar, mercados.",
+   "por_que": "En Piura y Gramalote la gente no quiso ir o volvió porque el sitio nuevo quedaba lejos de su sustento.",
+   "fuente": "Guía ACNUR (2015); El Búho (2023); El Tiempo (2022)",
+   "url": "https://www.brookings.edu/wp-content/uploads/2016/06/guidance_planned-relocation_14-oct-2015.pdf",
+   "estado": "verificado"
+  },
+  {
+   "accion": "Impedir que se vuelva a ocupar la zona que se deja.",
+   "por_que": "La ley prohíbe titular y dar servicios ahí, pero si no se vigila, otros llegan. Así se pierde lo invertido.",
+   "fuente": "Ley 29869, arts. 19 y 21; Ley 30645, art. 4",
+   "url": "https://faolex.fao.org/docs/pdf/per173430.pdf",
+   "estado": "verificado"
+  },
+  {
+   "accion": "Decidir rápido y con la gente.",
+   "por_que": "En Mirave la decisión tardó más de 3 años y muchas familias regresaron al pueblo dañado. La ley pide participación de los pobladores.",
+   "fuente": "América TV (2023); Ley 29869, art. 17",
+   "url": "https://www.americatv.com.pe/noticias/actualidad/tacna-mirave-sigue-sin-reubicado-cuatro-anos-huaico-n468353",
+   "estado": "referencial"
+  },
+  {
+   "accion": "Saber cuánta gente habría que mover.",
+   "por_que": "CENEPRED cuenta 1,39 millones de personas en riesgo muy alto de inundación y 2,38 millones por huaicos. No toda esa gente debe mudarse: muchas zonas se pueden proteger. No hay cifra oficial de viviendas en zona «no mitigable».",
+   "fuente": "CENEPRED 2025 vía Correo",
+   "url": "https://diariocorreo.pe/peru/mas-de-40000-centros-poblados-en-riesgo-por-lluvias-segun-cenepred-noticia/",
+   "estado": "referencial"
+  },
+  {
+   "accion": "Preparar las ciudades que reciben gente, no solo el lugar que se deja.",
+   "por_que": "Groundswell prevé que la migración climática interna vaya sobre todo a ciudades y zonas altas más frescas.",
+   "fuente": "Banco Mundial, Groundswell (2018), cap. 4",
+   "url": "https://www.unccd.int/sites/default/files/library/943_WBG_ClimateChange_Final.pdf",
+   "estado": "verificado"
+  }
+ ],
+ "lima_agua": {
+  "pregunta": "¿Lima se quedará sin agua?",
+  "respuesta_corta": "Ninguna fuente seria revisada proyecta que Lima se abandone por falta de agua. Lo que sí se proyecta es estrés hídrico: más gente sin servicio, cortes, racionamiento y agua más cara si no se hacen las obras.",
+  "cifras": [
+   {
+    "texto": "Lima toma agua de tres ríos. El Rímac da el 69 % del agua superficial, el Chillón el 20 % y el Lurín el 11 %.",
+    "valor": 69,
+    "unidad": "% del agua superficial",
+    "ambito": "Lima",
+    "anio": 2016,
+    "escenario": "",
+    "fuente": "Aquafondo (2016), Riesgos hídricos de Lima, publicado por MINAM-SINIA",
+    "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/estudio_riesgos_hidricos.pdf",
+    "estado": "verificado"
+   },
+   {
+    "texto": "El 83 % del agua disponible es de ríos y el 17 % de pozos (acuíferos).",
+    "valor": 83,
+    "unidad": "% de la oferta anual (1484 millones de m³)",
+    "ambito": "Lima",
+    "anio": 2016,
+    "escenario": "",
+    "fuente": "Aquafondo (2016)",
+    "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/estudio_riesgos_hidricos.pdf",
+    "estado": "verificado"
+   },
+   {
+    "texto": "El Rímac lleva en promedio 27 m³/s: 17 m³/s en estiaje y 45 m³/s en temporada de lluvias.",
+    "valor": 27,
+    "unidad": "m³/s",
+    "ambito": "Río Rímac",
+    "anio": 2016,
+    "escenario": "",
+    "fuente": "Aquafondo (2016)",
+    "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/estudio_riesgos_hidricos.pdf",
+    "estado": "verificado"
+   },
+   {
+    "texto": "Las represas y lagunas de las alturas del Rímac y del Mantaro guardan 330 millones de m³: apenas unos seis meses del agua potable de Lima.",
+    "valor": 330,
+    "unidad": "millones de m³",
+    "ambito": "Lima",
+    "anio": 2016,
+    "escenario": "",
+    "fuente": "Aquafondo (2016)",
+    "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/estudio_riesgos_hidricos.pdf",
+    "estado": "verificado"
+   },
+   {
+    "texto": "El trasvase Marca III pasa unos 120 millones de m³ al año del lado atlántico al río Santa Eulalia (Rímac).",
+    "valor": 120,
+    "unidad": "millones de m³ al año",
+    "ambito": "Lima",
+    "anio": 2017,
+    "escenario": "",
+    "fuente": "Buytaert et al. (2017), Environmental Research Letters 12: 114014",
+    "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aa926c/pdf",
+    "estado": "verificado"
+   },
+   {
+    "texto": "Los glaciares aportan menos del 1 % del agua de Lima en promedio. Casi toda viene de la lluvia en la sierra.",
+    "valor": 1,
+    "unidad": "% (menos de)",
+    "ambito": "Lima",
+    "anio": 2017,
+    "escenario": "",
+    "fuente": "Buytaert et al. (2017), Environmental Research Letters 12: 114014",
+    "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aa926c/pdf",
+    "estado": "verificado"
+   },
+   {
+    "texto": "Los glaciares de la parte alta del Rímac se habrían reducido 80 % en 45 años.",
+    "valor": 80,
+    "unidad": "% de pérdida",
+    "ambito": "Cabecera del Rímac",
+    "anio": 2016,
+    "escenario": "",
+    "fuente": "Andina (20-jul-2016), declaración del presidente del INAIGEM",
+    "url": "https://andina.pe/agencia/noticia-cordillera-blanca-es-mas-afectada-ante-proceso-deglaciacion-622142.aspx",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Inventario de la ANA (2014): 2679 glaciares y 1298,59 km² en 19 cordilleras; más de 40 % perdido en unos 40 años.",
+    "valor": 40,
+    "unidad": "% de pérdida (más de)",
+    "ambito": "Perú",
+    "anio": 2014,
+    "escenario": "",
+    "fuente": "Actualidad Ambiental (17-oct-2014)",
+    "url": "https://www.actualidadambiental.pe/?p=25946",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Estudio INAIGEM: entre 1962 y 2016 el Perú perdió 1284 km² de glaciar (53,56 %).",
+    "valor": 53.56,
+    "unidad": "% de pérdida",
+    "ambito": "Perú",
+    "anio": 2016,
+    "escenario": "",
+    "fuente": "INAIGEM (2018), visto solo en un resumen de búsqueda",
+    "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/5176/descargar",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Inventario INAIGEM (2023): el Perú perdió 56,22 % de su glaciar en 58 años (desde 1962). Quedan unos 1050 km².",
+    "valor": 56.22,
+    "unidad": "% de pérdida",
+    "ambito": "Perú",
+    "anio": 2023,
+    "escenario": "",
+    "fuente": "AP vía Metro (23-nov-2023), Mayra Mejía, INAIGEM",
+    "url": "https://www.metro.pr/noticias/2023/11/23/peru-perdio-mas-de-la-mitad-de-su-superficie-glaciar-en-poco-mas-de-medio-siglo/",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Estudio INAIGEM (2026): pérdida de cerca de 42 % en seis décadas. Las cifras cambian según años, cordilleras y método: no compararlas como si fueran una serie.",
+    "valor": 42,
+    "unidad": "% de pérdida (cerca de)",
+    "ambito": "Perú",
+    "anio": 2026,
+    "escenario": "",
+    "fuente": "Infobae (9-jun-2026), Paola Moschella, INAIGEM",
+    "url": "https://www.infobae.com/peru/2026/06/09/peru-perdio-cerca-del-42-de-su-superficie-glaciar-en-seis-decadas-especialista-del-inaigem-alerta-sobre-los-riesgos-del-deshielo/",
+    "estado": "referencial"
+   },
+   {
+    "texto": "La cifra de «51 % entre 1948 y 2019» no se encontró en ninguna fuente.",
+    "valor": null,
+    "unidad": "",
+    "ambito": "Perú",
+    "anio": null,
+    "escenario": "",
+    "fuente": "",
+    "url": "",
+    "estado": "sin_dato"
+   },
+   {
+    "texto": "Sedapal advirtió en el Congreso que, sin nuevas fuentes, en 2040 habría escasez y 1,8 millones de personas sin acceso al agua.",
+    "valor": 1.8,
+    "unidad": "millones de personas",
+    "ambito": "Lima y Callao",
+    "anio": 2040,
+    "escenario": "sin nuevas fuentes",
+    "fuente": "Congreso, nota oficial (7-feb-2023)",
+    "url": "https://comunicaciones.congreso.gob.pe/noticias/sedapal-advierte-que-en-2040-podria-existir-desabastecimiento-de-agua-en-lima-y-callao",
+    "estado": "verificado"
+   },
+   {
+    "texto": "Para cerrar la brecha de redes y reservorios, Sedapal calculó S/ 30 000 millones.",
+    "valor": 30000,
+    "unidad": "millones de soles",
+    "ambito": "Lima y Callao",
+    "anio": 2023,
+    "escenario": "",
+    "fuente": "Congreso, nota oficial (7-feb-2023)",
+    "url": "https://comunicaciones.congreso.gob.pe/noticias/sedapal-advierte-que-en-2040-podria-existir-desabastecimiento-de-agua-en-lima-y-callao",
+    "estado": "verificado"
+   },
+   {
+    "texto": "Ese mismo año, el presidente de Sedapal habló de S/ 51 222 millones para tener agua al 100 % al 2040. Las cifras de inversión cambian según qué obras incluyen.",
+    "valor": 51222,
+    "unidad": "millones de soles",
+    "ambito": "Lima y Callao",
+    "anio": 2040,
+    "escenario": "",
+    "fuente": "Gestión (14-ago-2023), entrevista",
+    "url": "https://gestion.pe/economia/sedapal-gobiernos-previos-prometieron-100-de-cobertura-pero-eso-es-imposible-noticia/",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Hoy 343 camiones cisterna de Sedapal llevan agua gratis a más de 200 000 familias sin red.",
+    "valor": 200000,
+    "unidad": "familias (más de)",
+    "ambito": "Lima y Callao",
+    "anio": 2023,
+    "escenario": "",
+    "fuente": "Congreso, nota oficial (7-feb-2023)",
+    "url": "https://comunicaciones.congreso.gob.pe/noticias/sedapal-advierte-que-en-2040-podria-existir-desabastecimiento-de-agua-en-lima-y-callao",
+    "estado": "verificado"
+   },
+   {
+    "texto": "La demanda de agua potable pasaría de 26,8 m³/s (2015) a 31,7 m³/s (2030) y 38,3 m³/s (2045).",
+    "valor": 38.3,
+    "unidad": "m³/s en 2045",
+    "ambito": "Lima",
+    "anio": 2045,
+    "escenario": "Plan Maestro Sedapal 2015-2044",
+    "fuente": "Aquafondo (2016), citando a Sedapal",
+    "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/estudio_riesgos_hidricos.pdf",
+    "estado": "verificado"
+   },
+   {
+    "texto": "«Obras de Cabecera» se diseñó hace 25 años, se lanzó en 2014, se canceló en 2023 y se relanzó en 2025. La fase 1 (planta Huachipa II y Ramal Sur, US$ 779,5 millones) se adjudicaría recién en el primer trimestre de 2027. La fase 2 (trasvase de 5 m³/s del Mantaro) no tiene fecha.",
+    "valor": 779.52,
+    "unidad": "millones de US$ (fase 1)",
+    "ambito": "Lima",
+    "anio": 2027,
+    "escenario": "",
+    "fuente": "Gestión (30-ago-2026)",
+    "url": "https://gestion.pe/economia/megaproyecto-para-traer-mas-agua-para-lima-recien-se-adjudicaria-en-el-verano-2027-sus-fases-y-presupuesto-noticia/",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Planta desaladora de Lima Norte: 86 400 m³ al día (1 m³/s) para más de 570 000 vecinos de Ancón, Santa Rosa y Ventanilla; US$ 204,77 millones por APP. Sin fecha de adjudicación.",
+    "valor": 86400,
+    "unidad": "m³ por día",
+    "ambito": "Lima Norte",
+    "anio": 2025,
+    "escenario": "proyecto",
+    "fuente": "Andina (25-ago-2025)",
+    "url": "https://andina.pe/agencia/noticia-lima-norte-tendra-primera-planta-convierte-agua-del-mar-potable-1042275.aspx",
+    "estado": "referencial"
+   },
+   {
+    "texto": "En enero de 2017 los huaicos llenaron de lodo las plantas de La Atarjea y Huachipa. Sedapal restringió el agua en toda Lima y Callao.",
+    "valor": null,
+    "unidad": "",
+    "ambito": "Lima y Callao",
+    "anio": 2017,
+    "escenario": "observado",
+    "fuente": "El Comercio (27-ene-2017)",
+    "url": "https://elcomercio.pe/lima/sedapal-confirmo-corte-agua-26-distritos-huaicos-161347-noticia/",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Después de los huaicos de 2017, Sedapal sacó unas 300 000 toneladas de lodo de un solo estanque de La Atarjea.",
+    "valor": 300000,
+    "unidad": "toneladas de lodo",
+    "ambito": "Lima",
+    "anio": 2017,
+    "escenario": "observado",
+    "fuente": "Andina (2017)",
+    "url": "https://andina.pe/ingles/noticia-sedapal-retira-300000-toneladas-lodo-tras-caida-huaicos-664684.aspx",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Los años secos en las cuencas de Lima a veces coinciden o se agravan con El Niño. El Niño costero, en cambio, trae lluvia y huaicos a la parte baja del Rímac.",
+    "valor": null,
+    "unidad": "",
+    "ambito": "Lima",
+    "anio": 2016,
+    "escenario": "",
+    "fuente": "Aquafondo (2016) para los años secos (verificado); los huaicos de 2017 vienen de prensa",
+    "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/estudio_riesgos_hidricos.pdf",
+    "estado": "referencial"
+   },
+   {
+    "texto": "Ninguna fuente revisada proyecta el abandono de Lima por falta de agua.",
+    "valor": null,
+    "unidad": "",
+    "ambito": "Lima",
+    "anio": null,
+    "escenario": "",
+    "fuente": "Revisión de Sedapal, Congreso, Aquafondo, Banco Mundial, INAIGEM",
+    "url": "",
+    "estado": "sin_dato"
+   }
+  ]
+ }
+}

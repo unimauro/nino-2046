@@ -307,3 +307,12 @@ html[data-tema="oscuro"] .escala i.hoy { color: #d8b4fe; border-color: #d8b4fe; 
 .r-dist { border: 1px solid var(--borde); border-radius: 10px; padding: 10px; margin-bottom: 12px; background: var(--fondo); }
 .r-dist h3 small { font-family: inherit; font-size: 0.8rem; color: var(--tenue); font-weight: 400; }
 .r-niv { list-style: none; padding: 0; margin: 6px 0; font-size: 0.86rem; } .r-niv li { margin: 3px 0; } .r-niv i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* migración y agua */
+.mig-bloque { margin-top: 18px; }
+.mig-bloque.lima { padding: 16px; border: 1px solid var(--borde); border-left: 4px solid var(--frio, #38bdf8); border-radius: 12px; background: var(--panel); }
+.mig-casos { display: grid; gap: 10px; } .mig-casos article { border: 1px solid var(--borde); border-radius: 10px; padding: 12px; background: var(--panel); }
+.mig-casos h4 { margin: 0 0 6px; font-size: 0.98rem; } .mig-casos h4 small { color: var(--tenue); font-weight: 400; }
+.mig-casos p { margin: 4px 0; font-size: 0.88rem; color: var(--tenue); } .mig-casos b { color: var(--tinta); }
+.mig-res { border-top: 1px dashed var(--borde); padding-top: 6px; }
+@media (min-width: 760px) { .mig-casos { grid-template-columns: repeat(2, 1fr); } }

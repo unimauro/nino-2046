@@ -25,13 +25,13 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("nino-tema")==="oscuro")document.documentElement.dataset.tema="oscuro"}catch(e){}</script>
-<link rel="stylesheet" href="css/estilo.css?v=51">
+<link rel="stylesheet" href="css/estilo.css?v=52">
 </head>
 
 
 <body>
 
-<header class="barra"><div class="arriba"><a class="marca" href="index.html">El Niño y su impacto</a><nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html">Datos e historia</a><a href="impacto.html" aria-current="page">Impacto en el Perú</a></nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a><button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button></div><nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><a href="#descargas">Descargas</a><a href="#riesgo">Mapa de riesgo</a><a href="#impacto">Impacto</a></div></nav></header>
+<header class="barra"><div class="arriba"><a class="marca" href="index.html">El Niño y su impacto</a><nav class="paginas" aria-label="Páginas"><a href="index.html">Inicio y simulaciones</a><a href="mapa.html">Mapa del calor</a><a href="datos.html">Datos e historia</a><a href="impacto.html" aria-current="page">Impacto en el Perú</a></nav><a class="apoya" href="#apoyo" title="Apoya este trabajo">💛<span> Apoya</span></a><button class="tema" id="b-tema" type="button" aria-pressed="false">◐ Modo oscuro</button></div><nav class="indice" aria-label="Secciones de esta página"><div class="indice-in"><a href="#descargas">Descargas</a><a href="#riesgo">Mapa de riesgo</a><a href="#migracion">Migración y agua</a><a href="#impacto">Impacto</a></div></nav></header>
 
 <main>
 
@@ -79,6 +79,12 @@
   <div id="riesgo-lecciones"></div>
   <details class="r-como"><summary>Cómo se calculó cada nivel</summary><ul class="linea" id="riesgo-reglas"></ul>
   <p class="nota">Es una síntesis propia de proyecciones de esta página y de advertencias publicadas, no el pronóstico oficial. Para decisiones: ENFEN, SENAMHI, CENEPRED e INDECI. La vista por región es una síntesis propia por mes. La vista por distrito usa los escenarios de riesgo de CENEPRED: lluvias asociadas a El Niño (junio 2026), lluvias de enero a marzo de 2027 (octubre 2026), déficit hídrico 2026-27 y heladas y friaje (2024), con población 2020 y pobreza 2018 del INEI. Límites distritales del INEI 2025. Un escenario de riesgo no es un pronóstico de daño. Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/riesgo_distritos.md">docs/riesgo_distritos.md</a>. Acciones y programas: fuentes oficiales (CENEPRED, INDECI, MEF, ENFEN, OPS/OMS, Defensoría) y, donde se indica, prensa. Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/plan_ayuda.md">docs/plan_ayuda.md</a>.</p></details>
+</section>
+
+<section id="migracion">
+  <h2>¿Habrá que planificar ciudades nuevas por el clima?</h2>
+  <p class="intro">Cuando un pueblo queda en zona de riesgo que no se puede reducir, la ley permite mudarlo. Pero en el Perú las reubicaciones tras los Niños han salido mal: obras paradas, casas en zonas que se vuelven a inundar y familias que regresan. Aquí, lo que proyectan los estudios, lo que ya pasó y qué habría que planificar. Ojo: un damnificado no es un migrante; la mayoría se queda o vuelve.</p>
+  <div id="mig-cont"><p class="nota">Cargando…</p></div>
 </section>
 
 <section id="impacto">
@@ -137,13 +143,15 @@
 })();
 </script>
 
-<script type="module" src="js/impacto.js?v=51"></script>
+<script type="module" src="js/impacto.js?v=52"></script>
 
-<script type="module" src="js/riesgo.js?v=51"></script>
+<script type="module" src="js/riesgo.js?v=52"></script>
 
-<script type="module" src="js/asistente.js?v=51"></script>
+<script type="module" src="js/migracion.js?v=52"></script>
 
-<script type="module" src="js/audio.js?v=51"></script>
+<script type="module" src="js/asistente.js?v=52"></script>
+
+<script type="module" src="js/audio.js?v=52"></script>
 
 </body>
 </html>
