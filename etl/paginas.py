@@ -29,7 +29,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 pie = pie.replace('<span id="f-fecha"></span>', f'<span id="f-fecha">{_MESES[_n % 12]} de {_n // 12}</span>')
 tema_js = re.search(r"<script>\n\(\(\) => \{.*?</script>", src, re.S).group(0)
 secciones = dict(re.findall(r'(<section id="([a-z]+)">.*?</section>)', src, re.S)[i][::-1] for i in range(len(re.findall(r'<section id="([a-z]+)">', src))))
-VERSION = "47"
+VERSION = "48"
 
 PAGINAS = {
     "index.html": {
@@ -94,8 +94,9 @@ SECCIONES_EXTRA = {
     </div>
   </div>
   <div class="riesgo-ley" id="riesgo-ley"></div>
+  <div id="riesgo-lecciones"></div>
   <details class="r-como"><summary>Cómo se calculó cada nivel</summary><ul class="linea" id="riesgo-reglas"></ul>
-  <p class="nota">Es una síntesis propia de proyecciones de esta página y de advertencias publicadas, no el pronóstico oficial. Para decisiones: ENFEN, SENAMHI, CENEPRED e INDECI. Por ahora el mapa es por departamento; el detalle por distrito se está preparando con los escenarios de riesgo de CENEPRED.</p></details>
+  <p class="nota">Es una síntesis propia de proyecciones de esta página y de advertencias publicadas, no el pronóstico oficial. Para decisiones: ENFEN, SENAMHI, CENEPRED e INDECI. Por ahora el mapa es por departamento; el detalle por distrito se está preparando con los escenarios de riesgo de CENEPRED. Acciones y programas: fuentes oficiales (CENEPRED, INDECI, MEF, ENFEN, OPS/OMS, Defensoría) y, donde se indica, prensa. Detalle en <a href="https://github.com/unimauro/nino-2046/blob/main/docs/plan_ayuda.md">docs/plan_ayuda.md</a>.</p></details>
 </section>''',
     "impacto": '''<section id="impacto">
   <h2>¿Qué le hace El Niño al Perú?</h2>

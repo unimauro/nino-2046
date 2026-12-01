@@ -60,18 +60,24 @@ if (caja) {
     const activos = Object.entries(P).filter(([id]) => d.niveles[id].some((v) => v > 0));
     const barra = (id) => `<div class="r-meses">${d.niveles[id].map((v, k) => `<span title="${etMes(M.meses[k])}: ${M.niveles[v]}" style="background:${NIVEL_COL[v]}"${k === est.mes ? ' class="hoy"' : ""}></span>`).join("")}</div>`;
     const pl = (id) => plan?.peligros?.find((p) => p.id === id || p.id?.startsWith(id.split("_")[0]));
-    const acciones = (id) => {
-      const p = pl(id); if (!p) return "";
-      const lista = (t, xs) => (xs?.length ? `<p class="r-fase">${t}</p><ul>${xs.slice(0, 4).map((a) => `<li>${esc(a.accion)}${a.responsable ? ` <small>· ${esc(a.responsable)}</small>` : ""}</li>`).join("")}</ul>` : "");
-      return `<details class="r-plan"><summary>Qué ayuda planificar</summary>${lista("Antes", p.antes)}${lista("Durante", p.durante)}${lista("Después", p.despues)}</details>`;
+    const fte = (a) => (a.url ? ` <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fuente || "fuente")}</a>` : a.fuente ? ` <small>(${esc(a.fuente)})</small>` : "") + (a.estado && a.estado !== "verificado" ? ` <span class="insig ${esc(a.estado)}">${esc(a.estado === "sin_dato" ? "sin dato" : a.estado)}</span>` : "");
+    const planDe = (p, abierto) => {
+      if (!p) return "";
+      const lista = (t, xs) => (xs?.length ? `<p class="r-fase">${t}</p><ul>${xs.map((a) => `<li>${esc(a.accion)}${a.responsable ? ` <small>· ${esc(a.responsable)}</small>` : ""}${fte(a)}</li>`).join("")}</ul>` : "");
+      const prog = p.programas?.length ? `<p class="r-fase">Programas y cifras</p><ul>${p.programas.map((g) => `<li><b>${esc(g.nombre)}</b>: ${esc(g.que_hace)}${g.cifra ? ` <b>${esc(g.cifra)}</b>` : ""}${fte(g)}</li>`).join("")}</ul>` : "";
+      return `<details class="r-plan"${abierto ? " open" : ""}><summary>Qué ayuda planificar${p.meses ? ` · ${esc(p.meses)}` : ""}</summary>${lista("Antes", p.antes)}${lista("Durante", p.durante)}${lista("Después", p.despues)}${prog}</details>`;
     };
+    const acciones = (id) => planDe(pl(id), false);
+    const norm = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+    const pesca = plan?.peligros?.find((p) => p.id === "pesca_empleo" && p.regiones?.some((r) => norm(r) === norm(d.nombre)));
     const tm = d.temperatura_mar;
     const mar = tm ? `<p class="r-dato">Mar frente a la costa${est.mes >= 0 ? ` en ${etMes(M.meses[est.mes])}` : ", pico"}: <b>${est.mes >= 0 ? `${tm.rapido[est.mes] ?? "—"} a ${tm.extra[est.mes] ?? "—"} °C` : `${Math.max(...tm.rapido.filter(Number.isFinite))} a ${Math.max(...tm.extra.filter(Number.isFinite))} °C`}</b> <small>(si se apaga rápido / como 1983-98)</small></p>` : "";
     const d17 = d.danos_2017;
     $("#riesgo-ficha").innerHTML = `<h3>${esc(d.nombre)}</h3>
       <p class="r-dato">Población: <b>${num(d.poblacion?.valor)}</b> <small>(censo ${d.poblacion?.anio ?? ""})</small>${d17 ? ` · En 2017: <b>${num(d17.damnificados)}</b> damnificados y <b>${num(d17.afectados)}</b> afectados` : ""}${d.exposicion_quebradas ? ` · <b>${num(d.exposicion_quebradas.poblacion)}</b> personas viven junto a quebradas activables` : ""}</p>
       ${mar}
-      ${activos.length ? activos.map(([id, p]) => `<div class="r-peligro"><p><i style="background:${p.color}"></i><b>${esc(p.nombre)}</b> <small>${esc(p.estado)}</small></p>${barra(id)}${acciones(id)}</div>`).join("") : `<p class="r-dato">Sin una señal clara de El Niño para esta temporada en esta síntesis. Eso no significa que no haya riesgo: revisa los avisos de SENAMHI e INDECI.</p>`}`;
+      ${activos.length ? activos.map(([id, p]) => `<div class="r-peligro"><p><i style="background:${p.color}"></i><b>${esc(p.nombre)}</b> <small>${esc(p.estado)}</small></p>${barra(id)}${acciones(id)}</div>`).join("") : `<p class="r-dato">Sin una señal clara de El Niño para esta temporada en esta síntesis. Eso no significa que no haya riesgo: revisa los avisos de SENAMHI e INDECI.</p>`}
+      ${pesca ? `<div class="r-peligro"><p><i style="background:#14b8a6"></i><b>${esc(pesca.nombre)}</b></p>${planDe(pesca, false)}</div>` : ""}`;
   }
 
   c.addEventListener("click", (e) => {
@@ -83,6 +89,7 @@ if (caja) {
   $("#riesgo-peligros").onclick = (e) => { const p = e.target.closest("button")?.dataset.p; if (p) { est.peligro = p; pintar(); } };
   $("#riesgo-dep").innerHTML = deps.map((d) => `<option value="${d.id}">${esc(d.nombre)}</option>`).join("");
   $("#riesgo-dep").value = est.dep; $("#riesgo-dep").onchange = (e) => { est.dep = e.target.value; pintar(); };
+  if (plan?.lecciones?.length) $("#riesgo-lecciones").innerHTML = `<h3>Lecciones de 1998, 2017 y 2023</h3><ul class="linea">${plan.lecciones.map((l) => `<li>${esc(l.texto)}${l.url ? ` <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.fuente || "fuente")}</a>` : ""}</li>`).join("")}</ul>`;
   $("#riesgo-reglas").innerHTML = Object.values(P).map((p) => `<li><b>${esc(p.nombre)}</b> (${esc(p.estado)}): ${esc(p.regla)}</li>`).join("");
   new ResizeObserver(() => { const r = caja.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2.5); W = r.width; H = r.height; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); pintar(); }).observe(caja);
 }

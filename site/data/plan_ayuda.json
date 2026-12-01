@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "titulo": "Qué ayuda planificar: por peligro, región y momento",
+    "temporada": "dic-2026 a nov-2027",
+    "fecha": "2026-12-01",
+    "estados": {
+      "verificado": "Leído en el documento original de la entidad (PDF o norma).",
+      "referencial": "Tomado de prensa o fuente secundaria (incluye notas de El Peruano y Andina, que no son la norma misma).",
+      "sin_dato": "No se encontró una fuente oficial que lo respalde."
+    },
+    "contexto": [
+      {
+        "texto": "El ENFEN mantiene la «Alerta de El Niño Costero». Prevé magnitud entre fuerte y extraordinaria hasta el verano y paso a condición neutra desde mayo de 2027. Para el verano 2026-2027 espera lluvias sobre lo normal en la costa norte y central, y bajo lo normal en la sierra sur.",
+        "fuente": "ENFEN, Comunicado Oficial N.° 14-2026 (14-ago-2026)",
+        "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Comunicado_Of_ENFEN%20N%C2%B0%2014-2026_0.pdf",
+        "estado": "verificado"
+      },
+      {
+        "texto": "El comunicado ENFEN N.° 20-2026 (13-nov-2026) mantiene la alerta y prevé magnitud extraordinaria hasta febrero de 2027.",
+        "fuente": "El Comercio / Correo (resumen de prensa)",
+        "url": "https://elcomercio.pe/peru/fenomeno-el-nino-enfen-mantiene-alerta-y-preve-magnitud-extraordinaria-hasta-enero-de-2027-ultimas-noticia/",
+        "estado": "referencial"
+      },
+      {
+        "texto": "Desde el 1-sep-2026 (DS N.° 124-2026-PCM) hay 893 distritos de 22 departamentos y el Callao en emergencia por peligro inminente de lluvias. En agosto se declaró además emergencia por déficit hídrico en 607 distritos de 16 departamentos.",
+        "fuente": "OPS/OMS, Reporte de Situación Regional N.° 1 – Fenómeno El Niño (sep-2026)",
+        "url": "https://www.paho.org/sites/default/files/2026/09/sitrep-1-paho-fenomenonino-11sept-2026-es.pdf",
+        "estado": "verificado"
+      }
+    ],
+    "fuentes": [
+      {"nombre": "CENEPRED – Escenario de riesgo por lluvias para el verano 2027 (ago-2026)", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22390/descargar", "estado": "verificado"},
+      {"nombre": "CENEPRED – Escenario de riesgo por sequías asociadas a El Niño 2026-2027 (jul-2026)", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22312/descargar", "estado": "verificado"},
+      {"nombre": "CENEPRED – Escenario de riesgo por déficit hídrico, periodo de lluvias 2026-2027 (ago-2026)", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22328/descargar", "estado": "verificado"},
+      {"nombre": "ENFEN – Comunicado Oficial N.° 14-2026", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Comunicado_Of_ENFEN%20N%C2%B0%2014-2026_0.pdf", "estado": "verificado"},
+      {"nombre": "MEF – Atención de emergencias y reducción del riesgo ante el FEN (25-sep-2026)", "url": "https://www.mef.gob.pe/contenidos/presu_publ/capacita/2026/25092026_Atencion_emergencias_reduccion_riesgo_desastres_Fenomeno_El_Nino.pdf", "estado": "verificado"},
+      {"nombre": "INDECI – Exposición ante la Comisión de Vivienda del Congreso (17-mar-2026)", "url": "https://www3.congreso.gob.pe/Docs/comisiones2025/vivienda/files/indeci/indeci-17-03-2026_vf_2.pdf", "estado": "verificado"},
+      {"nombre": "OPS/OMS – Reporte de Situación Regional N.° 1, Fenómeno El Niño (sep-2026)", "url": "https://www.paho.org/sites/default/files/2026/09/sitrep-1-paho-fenomenonino-11sept-2026-es.pdf", "estado": "verificado"},
+      {"nombre": "DS N.° 009-2025-PCM – Plan Multisectorial ante Heladas y Friaje 2025-2027", "url": "https://busquedas.elperuano.pe/api/visor_html/2363371-1", "estado": "verificado"},
+      {"nombre": "Defensoría del Pueblo – Informe Defensorial N.° 227 (vaciante amazónica 2024)", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+      {"nombre": "CDC (EE. UU.) – MMWR: Dengue Outbreak, Peru 2023", "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7304a4.htm", "estado": "verificado"},
+      {"nombre": "CAF – El Fenómeno El Niño 1997-1998: memoria, retos y soluciones. Vol. V Perú", "url": "https://dipecholac.net/docs/files/996-publicacion-caf-peru-nino-97-98.pdf", "estado": "verificado"}
+    ],
+    "advertencias": [
+      "Esta página resume planes y lecciones públicas; no reemplaza las indicaciones de INDECI, del COE de tu región ni de tu municipalidad.",
+      "Las cifras tienen fechas de corte distintas; cada una indica su fuente. No se deben sumar entre sí.",
+      "Los escenarios de CENEPRED son referenciales y se actualizan con nuevos pronósticos; la versión de septiembre del escenario por déficit hídrico (397 distritos en riesgo muy alto, según prensa) difiere de la de agosto (484).",
+      "Cuando la fuente no nombra al responsable de una acción, se indica «No precisado en la fuente».",
+      "gob.pe y cdn.www.gob.pe bloquearon la descarga automática (418/403): varias notas de MIDAGRI, MINSA, PCM y Sierra Azul solo se pudieron ver vía prensa y quedan como «referencial».",
+      "No hay aún un pronóstico oficial de la vaciante amazónica de 2027; ese peligro se planifica con la experiencia de 2024."
+    ]
+  },
+  "peligros": [
+    {
+      "id": "lluvias_costa",
+      "nombre": "Lluvias intensas, inundaciones y huaicos (costa norte y centro)",
+      "regiones": ["Tumbes", "Piura", "Lambayeque", "La Libertad", "Áncash", "Lima", "Ica"],
+      "meses": "Ene–abr 2027 (lluvias localizadas desde nov-2026 en la costa norte)",
+      "resumen": "CENEPRED estima 905,850 personas en centros poblados con riesgo muy alto de inundación y 1,165,433 con riesgo muy alto de huaicos y deslizamientos (todo el país).",
+      "antes": [
+        {"accion": "Priorizar las zonas de riesgo muy alto: 1,110 centros poblados por inundación y 18,453 por huaicos y deslizamientos.", "responsable": "Gobiernos regionales y locales, con CENEPRED", "fuente": "CENEPRED, escenario de riesgo por lluvias verano 2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22390/descargar", "estado": "verificado"},
+        {"accion": "Atender los 1,247 puntos críticos de inundación y las 1,109 zonas críticas de huaicos con obras de protección.", "responsable": "ANA, INGEMMET, gobiernos regionales y locales", "fuente": "CENEPRED, escenario de riesgo por lluvias verano 2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22390/descargar", "estado": "verificado"},
+        {"accion": "Limpiar y descolmatar cauces de ríos y quebradas en puntos críticos (S/ 25.5 millones para 55 puntos en 8 regiones).", "responsable": "Ministerio de Vivienda (MVCS), con INDECI", "fuente": "El Peruano, 8-sep-2026", "url": "https://elperuano.pe/noticia/304254-gobierno-intervendra-55-puntos-criticos-ante-el-fenomeno-el-nino", "estado": "referencial"},
+        {"accion": "Gastar a tiempo el presupuesto de prevención: a septiembre de 2026 solo se había ejecutado 45 % del PP 0068.", "responsable": "Gobierno nacional, gobiernos regionales y locales (MEF supervisa)", "fuente": "MEF, presentación del 25-sep-2026", "url": "https://www.mef.gob.pe/contenidos/presu_publ/capacita/2026/25092026_Atencion_emergencias_reduccion_riesgo_desastres_Fenomeno_El_Nino.pdf", "estado": "verificado"},
+        {"accion": "Tener ayuda humanitaria lista en almacenes adelantados (Arequipa y Lambayeque) y 130 especialistas listos para desplegarse.", "responsable": "INDECI", "fuente": "INDECI, exposición al Congreso, 17-mar-2026", "url": "https://www3.congreso.gob.pe/Docs/comisiones2025/vivienda/files/indeci/indeci-17-03-2026_vf_2.pdf", "estado": "verificado"},
+        {"accion": "Avisar a la población por celular (SISMATE) y seguir los avisos de ENFEN y SENAMHI.", "responsable": "INDECI, ENFEN, SENAMHI", "fuente": "INDECI, exposición al Congreso, 17-mar-2026; ENFEN N.° 14-2026", "url": "https://www3.congreso.gob.pe/Docs/comisiones2025/vivienda/files/indeci/indeci-17-03-2026_vf_2.pdf", "estado": "verificado"}
+      ],
+      "durante": [
+        {"accion": "Declarar estado de emergencia para actuar y comprar rápido (hoy: 893 distritos, DS N.° 124-2026-PCM).", "responsable": "PCM, a pedido de gobiernos regionales; INDECI coordina", "fuente": "OPS/OMS, reporte regional N.° 1", "url": "https://www.paho.org/sites/default/files/2026/09/sitrep-1-paho-fenomenonino-11sept-2026-es.pdf", "estado": "verificado"},
+        {"accion": "Evaluar daños (EDAN) y repartir bienes de ayuda: el distrito actúa primero; si lo supera, apoya la provincia, la región y luego INDECI.", "responsable": "Municipalidad distrital → provincial → gobierno regional → INDECI", "fuente": "INDECI, exposición al Congreso, 17-mar-2026", "url": "https://www3.congreso.gob.pe/Docs/comisiones2025/vivienda/files/indeci/indeci-17-03-2026_vf_2.pdf", "estado": "verificado"},
+        {"accion": "Mantener abiertos los establecimientos de salud: en 2026 ya hubo 633 de 8,714 afectados por lluvias.", "responsable": "MINSA y gobiernos regionales", "fuente": "OPS/OMS, reporte regional N.° 1", "url": "https://www.paho.org/sites/default/files/2026/09/sitrep-1-paho-fenomenonino-11sept-2026-es.pdf", "estado": "verificado"},
+        {"accion": "Instalar puentes modulares para que los pueblos no queden aislados (52 previstos).", "responsable": "Ministerio de Transportes (MTC)", "fuente": "El Peruano, 7-jul-2026", "url": "https://elperuano.pe/noticia/299724-gobierno-asigna-mas-de-s-4200-millones-para-reduccion-y-preparacion-ante-el-riesgo-de-desastres", "estado": "referencial"},
+        {"accion": "Seguir con las clases en domos educativos (85 instalados y 161 más previstos).", "responsable": "Ministerio de Educación", "fuente": "El Peruano, 7-jul-2026", "url": "https://elperuano.pe/noticia/299724-gobierno-asigna-mas-de-s-4200-millones-para-reduccion-y-preparacion-ante-el-riesgo-de-desastres", "estado": "referencial"},
+        {"accion": "Visitar hogares en riesgo y ubicar a adultos mayores y personas con discapacidad que necesiten ayuda para evacuar.", "responsable": "MIDIS (Juntos, Cuna Más, PAIS)", "fuente": "El Peruano, 1-sep-2026", "url": "https://elperuano.pe/noticia/303819-midis-ratifica-compromiso-con-la-proteccion-social-en-escenarios-de-emergencia-por-el-nino", "estado": "referencial"}
+      ],
+      "despues": [
+        {"accion": "Bono de Arrendamiento: S/ 500 al mes, hasta 2 años, para familias con vivienda colapsada o inhabitable.", "responsable": "MVCS y Fondo MIVIVIENDA; la municipalidad envía el padrón de damnificados", "fuente": "El Peruano, 20-may-2026 (RM N.° 202-2026-VIVIENDA)", "url": "https://elperuano.pe/noticia/296153-familias-damnificadas-por-lluvias-recibiran-bono-de-s500-al-mes-para-acceder-a-un-hogar-seguro", "estado": "referencial"},
+        {"accion": "Rehabilitar agua, pistas y defensas con fondos de emergencia (FONDES e inversiones de rehabilitación IOARR).", "responsable": "Gobiernos regionales y locales; INDECI evalúa; MEF transfiere", "fuente": "MEF, presentación del 25-sep-2026", "url": "https://www.mef.gob.pe/contenidos/presu_publ/capacita/2026/25092026_Atencion_emergencias_reduccion_riesgo_desastres_Fenomeno_El_Nino.pdf", "estado": "verificado"},
+        {"accion": "Reportar de inmediato los cultivos dañados para cobrar el Seguro Agrícola Catastrófico (hasta S/ 1,000 por hectárea).", "responsable": "MIDAGRI (FOGASA) y agencias agrarias", "fuente": "Agraria.pe, dic-2025", "url": "https://agraria.pe/index.php/noticias/midagri-mantiene-activo-el-seguro-agricola-ante-eventos-clim-41299", "estado": "referencial"},
+        {"accion": "Reconstruir con soluciones de fondo (drenaje pluvial, quebradas), no solo reponer lo dañado: en 2023 el drenaje de la Reconstrucción de 2017 iba en 1 %.", "responsable": "ANIN (antes ARCC), gobiernos regionales y locales", "fuente": "Gestión, 15-mar-2023", "url": "https://gestion.pe/economia/sin-contar-emergencia-actual-reconstruccion-con-cambios-cuesta-casi-s-51000-millones-noticia/", "estado": "referencial"}
+      ],
+      "programas": [
+        {"nombre": "Programa Presupuestal 0068 (reducción de vulnerabilidad y atención de emergencias)", "que_hace": "Financia prevención, preparación y actividades de emergencia en los tres niveles de gobierno.", "cifra": "2026: presupuesto S/ 4,253 millones; ejecutado S/ 1,915 millones (45 %) a septiembre", "fuente": "MEF, 25-sep-2026 (Consulta Amigable)", "url": "https://www.mef.gob.pe/contenidos/presu_publ/capacita/2026/25092026_Atencion_emergencias_reduccion_riesgo_desastres_Fenomeno_El_Nino.pdf", "estado": "verificado"},
+        {"nombre": "Plan Multisectorial ante Lluvias Intensas y Peligros Asociados (PLIA) 2025-2027", "que_hace": "Coordina 38 intervenciones de ocho sectores ante lluvias.", "cifra": "S/ 798 millones; 66 % de avance financiero a mayo de 2026", "fuente": "El Peruano, 7-jul-2026", "url": "https://elperuano.pe/noticia/299724-gobierno-asigna-mas-de-s-4200-millones-para-reduccion-y-preparacion-ante-el-riesgo-de-desastres", "estado": "referencial"},
+        {"nombre": "Limpieza y descolmatación de cauces", "que_hace": "Retira sedimentos de ríos y quebradas y protege riberas.", "cifra": "735 km de ríos y quebradas limpiados; 118 km de riberas protegidas (a jul-2026)", "fuente": "El Peruano, 7-jul-2026", "url": "https://elperuano.pe/noticia/299724-gobierno-asigna-mas-de-s-4200-millones-para-reduccion-y-preparacion-ante-el-riesgo-de-desastres", "estado": "referencial"},
+        {"nombre": "Bienes de ayuda humanitaria (BAH) de INDECI", "que_hace": "Alimentos y bienes no alimentarios (techo, abrigo, enseres) que INDECI entrega a gobiernos regionales.", "cifra": "8,852.89 toneladas en 22 almacenes; 737.93 t entregadas a 49,095 personas por lluvias (al 16-mar-2026)", "fuente": "INDECI, exposición al Congreso, 17-mar-2026", "url": "https://www3.congreso.gob.pe/Docs/comisiones2025/vivienda/files/indeci/indeci-17-03-2026_vf_2.pdf", "estado": "verificado"},
+        {"nombre": "Fondos contingentes", "que_hace": "Dinero de reserva para responder a emergencias grandes.", "cifra": "Más de US$ 2,000 millones", "fuente": "El Peruano, 7-jul-2026", "url": "https://elperuano.pe/noticia/299724-gobierno-asigna-mas-de-s-4200-millones-para-reduccion-y-preparacion-ante-el-riesgo-de-desastres", "estado": "referencial"},
+        {"nombre": "Bono de Arrendamiento de Vivienda para Emergencias (BAE)", "que_hace": "Paga alquiler a familias que perdieron su casa.", "cifra": "S/ 500 al mes, hasta 24 meses", "fuente": "El Peruano, 20-may-2026", "url": "https://elperuano.pe/noticia/296153-familias-damnificadas-por-lluvias-recibiran-bono-de-s500-al-mes-para-acceder-a-un-hogar-seguro", "estado": "referencial"}
+      ]
+    },
+    {
+      "id": "sequia_sierra_sur",
+      "nombre": "Sequía en la sierra sur: agricultura de secano, ganado altoandino y agua",
+      "regiones": ["Puno", "Cusco", "Apurímac", "Ayacucho", "Huancavelica", "Arequipa", "Moquegua", "Tacna"],
+      "meses": "Dic-2026 a mar-2027",
+      "resumen": "CENEPRED identifica 76 distritos en riesgo muy alto por sequía (622,301 personas, 170,284 ha de cultivo en secano, 1.13 millones de alpacas) y 614 en riesgo alto.",
+      "antes": [
+        {"accion": "Rehabilitar reservorios, canales y riego; cosechar y guardar agua.", "responsable": "MIDAGRI, gobiernos regionales y direcciones agrarias", "fuente": "CENEPRED, escenario de riesgo por sequías 2026-2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22312/descargar", "estado": "verificado"},
+        {"accion": "Manejar pastos y almacenar forraje para el ganado altoandino.", "responsable": "MIDAGRI, gobiernos regionales y direcciones agrarias", "fuente": "CENEPRED, escenario de riesgo por sequías 2026-2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22312/descargar", "estado": "verificado"},
+        {"accion": "Hacer planes de acción contra la sequía, empezando por los 76 distritos de riesgo muy alto, junto con comunidades y juntas de usuarios.", "responsable": "Gobiernos regionales y locales", "fuente": "CENEPRED, escenario de riesgo por sequías 2026-2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22312/descargar", "estado": "verificado"},
+        {"accion": "Proteger bofedales, humedales y cabeceras de cuenca; prevenir incendios forestales.", "responsable": "MINAM, SERNANP, SERFOR y autoridades ambientales regionales", "fuente": "CENEPRED, escenario de riesgo por sequías 2026-2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22312/descargar", "estado": "verificado"},
+        {"accion": "Vigilar lluvias, ríos, embalses y también heladas (sin nubes, las noches son más frías), con umbrales que activen medidas.", "responsable": "SENAMHI y ANA", "fuente": "CENEPRED, escenario de riesgo por sequías 2026-2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22312/descargar", "estado": "verificado"}
+      ],
+      "durante": [
+        {"accion": "Declarar emergencia por déficit hídrico para actuar rápido (agosto 2026: 607 distritos de 16 departamentos).", "responsable": "PCM, a pedido de gobiernos regionales", "fuente": "OPS/OMS, reporte regional N.° 1", "url": "https://www.paho.org/sites/default/files/2026/09/sitrep-1-paho-fenomenonino-11sept-2026-es.pdf", "estado": "verificado"},
+        {"accion": "Combinar agua, salud, alimentación y protección de medios de vida en los distritos afectados.", "responsable": "No precisado en la fuente (sectores y gobiernos subnacionales)", "fuente": "CENEPRED, escenario de riesgo por sequías 2026-2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22312/descargar", "estado": "verificado"},
+        {"accion": "Entregar kits veterinarios, semillas de pastos y cobertizos para proteger al ganado.", "responsable": "MIDAGRI – AGRO RURAL", "fuente": "El Peruano, 17-feb-2026", "url": "https://elperuano.pe/noticia/289421-estado-protegera-a-mas-de-2-millones-de-cabezas-de-ganado", "estado": "referencial"},
+        {"accion": "Repartir kits de abrigo a población vulnerable (vía subprefectos).", "responsable": "Ministerio de la Mujer (MIMP) y Ministerio del Interior", "fuente": "DS N.° 009-2025-PCM", "url": "https://busquedas.elperuano.pe/api/visor_html/2363371-1", "estado": "verificado"}
+      ],
+      "despues": [
+        {"accion": "Pagar el Seguro Agrícola Catastrófico a productores que reportaron pérdidas (hasta S/ 1,000 por hectárea).", "responsable": "MIDAGRI (FOGASA)", "fuente": "Agraria.pe, dic-2025", "url": "https://agraria.pe/index.php/noticias/midagri-mantiene-activo-el-seguro-agricola-ante-eventos-clim-41299", "estado": "referencial"},
+        {"accion": "Hacer obras de mediano plazo para no depender solo de la lluvia (agua, riego, ecosistemas).", "responsable": "Gobiernos regionales y locales", "fuente": "CENEPRED, escenario de riesgo por sequías 2026-2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22312/descargar", "estado": "verificado"},
+        {"accion": "Actualizar el escenario con lluvias reales y hacer un balance de agua por cuenca.", "responsable": "CENEPRED y ANA", "fuente": "CENEPRED, escenario de riesgo por déficit hídrico 2026-2027", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22328/descargar", "estado": "verificado"}
+      ],
+      "programas": [
+        {"nombre": "Escenario de riesgo por sequías (CENEPRED)", "que_hace": "Ubica los distritos donde la sequía haría más daño.", "cifra": "76 distritos muy alto (622,301 personas); 614 alto (3,675,808 personas)", "fuente": "CENEPRED, jul-2026", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22312/descargar", "estado": "verificado"},
+        {"nombre": "Escenario de riesgo por déficit hídrico 2026-2027 (CENEPRED)", "que_hace": "Mide la falta de agua por distrito durante la temporada de lluvias.", "cifra": "484 distritos muy alto, ~2,796,692 habitantes (versión ago-2026)", "fuente": "CENEPRED, ago-2026", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22328/descargar", "estado": "verificado"},
+        {"nombre": "Plan Multisectorial ante Heladas y Friaje 2025-2027 (DS N.° 009-2025-PCM)", "que_hace": "Coordina a 11 ministerios en distritos de alto riesgo por heladas y friaje.", "cifra": "1,088 distritos; sin fondos adicionales del Tesoro (cada entidad usa su presupuesto)", "fuente": "DS N.° 009-2025-PCM", "url": "https://busquedas.elperuano.pe/api/visor_html/2363371-1", "estado": "verificado"},
+        {"nombre": "AGRO RURAL – heladas y friaje 2026", "que_hace": "Kits veterinarios, semillas de pastos, cobertizos y fitotoldos.", "cifra": "2,232,420 cabezas de ganado; 43,000 familias; 3,766 cobertizos; 3,290 fitotoldos; 17,805 kits veterinarios", "fuente": "El Peruano, 17-feb-2026", "url": "https://elperuano.pe/noticia/289421-estado-protegera-a-mas-de-2-millones-de-cabezas-de-ganado", "estado": "referencial"},
+        {"nombre": "Seguro Agrícola Catastrófico (SAC)", "que_hace": "Seguro gratuito y automático para pequeños productores ante sequía, helada, lluvias, plagas.", "cifra": "Hasta S/ 1,000 por hectárea (antes S/ 800); más de 2 millones de ha en 24 departamentos (2025-2026)", "fuente": "Agraria.pe / El Peruano", "url": "https://agraria.pe/index.php/noticias/midagri-mantiene-activo-el-seguro-agricola-ante-eventos-clim-41299", "estado": "referencial"},
+        {"nombre": "Fondo Sierra Azul (siembra y cosecha de agua)", "que_hace": "Construye qochas, zanjas de infiltración y reforesta en cabeceras de cuenca.", "cifra": "sin dato verificado (gob.pe bloqueó la descarga)", "fuente": "MIDAGRI – Sierra Azul (gob.pe)", "url": "https://www.gob.pe/institucion/sierraazul/noticias", "estado": "sin_dato"}
+      ]
+    },
+    {
+      "id": "rios_amazonicos_bajos",
+      "nombre": "Ríos amazónicos muy bajos (vaciante): aislamiento, transporte, abastecimiento y agua",
+      "regiones": ["Loreto", "Ucayali", "Madre de Dios"],
+      "meses": "Ago–nov 2027 (vaciante); caudales de normal a bajos ya en oct–dic 2026",
+      "resumen": "Tras El Niño 2023, la vaciante de 2024 aisló a 112 comunidades nativas en Loreto y 19 en Ucayali. Para 2026-2027 la ANA prevé deficiencias de agua en la selva central y sur (Madre de Dios, Ucayali).",
+      "antes": [
+        {"accion": "Hacer la lista de comunidades nativas que pueden quedar aisladas, con su pueblo indígena, familias y personas.", "responsable": "Gobiernos regionales (COER) y municipalidades", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"accion": "Planificar con las organizaciones indígenas y con enfoque intercultural.", "responsable": "Gobiernos regionales de Loreto y Ucayali", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"accion": "Preparar un plan para que no se pierdan clases y mantener los accesos a las escuelas.", "responsable": "MINEDU, direcciones regionales y UGEL", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"accion": "Revisar el stock de ayuda en la selva: en marzo de 2026 el almacén de INDECI en Loreto tenía 25.97 t y el de Ucayali 107.59 t.", "responsable": "INDECI y gobiernos regionales", "fuente": "INDECI, exposición al Congreso, 17-mar-2026", "url": "https://www3.congreso.gob.pe/Docs/comisiones2025/vivienda/files/indeci/indeci-17-03-2026_vf_2.pdf", "estado": "verificado"},
+        {"accion": "Seguir el monitoreo de SENAMHI sobre el nivel de los ríos amazónicos.", "responsable": "SENAMHI", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"}
+      ],
+      "durante": [
+        {"accion": "Abrir puentes aéreos con kits de alimentos y agua para comunidades aisladas.", "responsable": "Ministerio de Defensa (Fuerzas Armadas) con gobiernos regionales", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"accion": "Enviar brigadas médicas con especialistas a comunidades aisladas.", "responsable": "MINSA", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"accion": "Proteger primero a niñas, niños, adultos mayores y gestantes.", "responsable": "Ministerio de la Mujer (MIMP)", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"accion": "Vigilar el abastecimiento: en 2024 faltaron alimentos y agua en 17 distritos y 102 comunidades aisladas de Loreto.", "responsable": "Gobiernos regionales y locales (COE)", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"accion": "Navegar con cuidado: los bancos de arena causaron naufragios (4 muertos el 3-sep-2024, ruta Mazán–Iquitos).", "responsable": "No precisado en la fuente", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"}
+      ],
+      "despues": [
+        {"accion": "Registrar y publicar qué comunidades nativas fueron afectadas (con variable étnica).", "responsable": "INDECI (COEN) y gobiernos regionales y locales", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"accion": "Rehabilitar con participación de los pueblos indígenas (Convenio 169 de la OIT).", "responsable": "INDECI y entidades de respuesta", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"accion": "Crear una política de Estado para prevenir y responder a vaciantes cada vez más largas.", "responsable": "Estado en su conjunto (no precisa entidad)", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"}
+      ],
+      "programas": [
+        {"nombre": "Declaratoria de emergencia por déficit hídrico en Loreto (DS N.° 095-2024-PCM)", "que_hace": "Habilitó la respuesta rápida en la vaciante de 2024.", "cifra": "883,510 personas expuestas; 2,217 ha de cultivo; 277 locales educativos (INDECI, 21-sep-2024)", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"},
+        {"nombre": "Puente aéreo de las Fuerzas Armadas (2024)", "que_hace": "Llevó ayuda humanitaria, combustible y equipos de agua a Loreto.", "cifra": "3 aviones (FAP, Ejército, Marina); toneladas no reportadas", "fuente": "Andina, 15-sep-2024", "url": "https://andina.pe/agencia/noticia-ff-aa-listas-para-iniciar-puente-aereo-iquitos-ante-emergencia-deficit-hidrico-1000592.aspx", "estado": "referencial"},
+        {"nombre": "Escenario de déficit hídrico 2026-2027 (CENEPRED, con ANA)", "que_hace": "Señala deficiencias de agua previstas en la selva central y sur.", "cifra": "Incluye Madre de Dios y Ucayali; sin cifra propia para la vaciante", "fuente": "CENEPRED, ago-2026", "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/22328/descargar", "estado": "verificado"},
+        {"nombre": "Pronóstico oficial de vaciante 2027", "que_hace": "Indicaría cuándo y cuánto bajarán los ríos.", "cifra": "sin dato (aún no publicado)", "fuente": "SENAMHI", "url": "https://www.senamhi.gob.pe/", "estado": "sin_dato"}
+      ]
+    },
+    {
+      "id": "dengue",
+      "nombre": "Dengue y otras enfermedades tras las lluvias",
+      "regiones": ["Tumbes", "Piura", "Lambayeque", "La Libertad", "Lima", "Ica"],
+      "meses": "Feb–jun 2027 (tras las lluvias); los casos ya subían en 2026",
+      "resumen": "En 2023 el Perú tuvo su peor brote de dengue: 222,620 casos y 381 muertes solo entre enero y julio, unas 10 veces el promedio.",
+      "antes": [
+        {"accion": "Eliminar criaderos y aplicar larvicida en el agua guardada de las viviendas.", "responsable": "MINSA, direcciones regionales de salud y municipalidades", "fuente": "CDC, MMWR dengue Perú 2023", "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7304a4.htm", "estado": "verificado"},
+        {"accion": "Reforzar vigilancia, laboratorio, medicamentos, insumos y personal capacitado.", "responsable": "MINSA, con gobiernos regionales y locales", "fuente": "Gestión, 22-oct-2026 (alerta epidemiológica por El Niño)", "url": "https://gestion.pe/peru/minsa-emite-alerta-epidemiologica-por-riesgos-sanitarios-relacionados-al-fenomeno-el-nino-noticia/", "estado": "referencial"},
+        {"accion": "Promover la vacunación contra el dengue en los grupos priorizados.", "responsable": "MINSA", "fuente": "Gestión, 22-oct-2026", "url": "https://gestion.pe/peru/minsa-emite-alerta-epidemiologica-por-riesgos-sanitarios-relacionados-al-fenomeno-el-nino-noticia/", "estado": "referencial"},
+        {"accion": "Capacitar a médicos y enfermeras del norte en el manejo del dengue.", "responsable": "MINSA", "fuente": "MINSA (gob.pe), vía buscador; no se pudo abrir", "url": "https://www.gob.pe/institucion/minsa/noticias/1446622-minsa-prepara-a-mas-de-100-profesionales-de-la-salud-del-norte-para-fortalecer-respuesta-frente-al-dengue-ante-el-nino", "estado": "referencial"}
+      ],
+      "durante": [
+        {"accion": "Fumigar en los barrios con brotes y seguir con el larvicida.", "responsable": "MINSA y direcciones regionales de salud", "fuente": "CDC, MMWR dengue Perú 2023", "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7304a4.htm", "estado": "verificado"},
+        {"accion": "Instalar carpas de triaje para personas con fiebre y unidades de vigilancia clínica en zonas de brote.", "responsable": "MINSA y hospitales", "fuente": "CDC, MMWR dengue Perú 2023", "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7304a4.htm", "estado": "verificado"},
+        {"accion": "Cuidar a los adultos mayores: en 2023 fueron el 54 % de los fallecidos.", "responsable": "MINSA y familias", "fuente": "CDC, MMWR dengue Perú 2023", "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7304a4.htm", "estado": "verificado"},
+        {"accion": "Mantener la alerta amarilla en los establecimientos de salud por lluvias.", "responsable": "MINSA", "fuente": "OPS/OMS, reporte regional N.° 1", "url": "https://www.paho.org/sites/default/files/2026/09/sitrep-1-paho-fenomenonino-11sept-2026-es.pdf", "estado": "verificado"}
+      ],
+      "despues": [
+        {"accion": "Seguir con el control del zancudo: el agua estancada tras las lluvias multiplica criaderos de dengue, malaria y cólera.", "responsable": "MINSA y municipalidades", "fuente": "CAF, El Niño 1997-98 en Perú", "url": "https://dipecholac.net/docs/files/996-publicacion-caf-peru-nino-97-98.pdf", "estado": "verificado"},
+        {"accion": "Vigilar también leptospirosis y diarreas.", "responsable": "MINSA", "fuente": "OPS/OMS, reporte regional N.° 1", "url": "https://www.paho.org/sites/default/files/2026/09/sitrep-1-paho-fenomenonino-11sept-2026-es.pdf", "estado": "verificado"}
+      ],
+      "programas": [
+        {"nombre": "Alerta epidemiológica por El Niño 2026-2027", "que_hace": "Ordena reforzar vigilancia, diagnóstico y control de zancudos.", "cifra": "71,256 casos de dengue hasta la semana 40 de 2026 (+122 % frente a 2025)", "fuente": "Gestión, 22-oct-2026", "url": "https://gestion.pe/peru/minsa-emite-alerta-epidemiologica-por-riesgos-sanitarios-relacionados-al-fenomeno-el-nino-noticia/", "estado": "referencial"},
+        {"nombre": "Plan de Prevención y Control del Dengue 2026 (MINSA)", "que_hace": "Plan anual de prevención y control.", "cifra": "sin dato de presupuesto", "fuente": "MINSA (gob.pe), vía buscador", "url": "https://www.gob.pe/institucion/minsa/noticias/1419291-minsa-realiza-videoconferencia-internacional-estrategias-integrales-para-el-control-del-dengue-frente-al-cambio-climatico-y-el-nino", "estado": "sin_dato"},
+        {"nombre": "Referencia 2023 (año récord)", "que_hace": "Sirve para dimensionar la respuesta.", "cifra": "222,620 casos y 381 muertes (ene–jul 2023); Piura 130 y Lambayeque 115 muertes", "fuente": "CDC, MMWR 73(4)", "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7304a4.htm", "estado": "verificado"}
+      ]
+    },
+    {
+      "id": "pesca_empleo",
+      "nombre": "Pesca artesanal, anchoveta, maricultura y empleo",
+      "regiones": ["Tumbes", "Piura", "Lambayeque", "La Libertad", "Áncash", "Lima", "Callao", "Ica", "Arequipa", "Moquegua", "Tacna"],
+      "meses": "Toda la temporada; ENFEN prevé volver a condición neutra desde mayo de 2027",
+      "resumen": "Con el mar caliente, la anchoveta se va más al fondo y cerca de la costa central; llegan especies tropicales (perico, atún, pez sierra). La pesca y la acuicultura están en emergencia desde agosto de 2026.",
+      "antes": [
+        {"accion": "Seguir los reportes de ENFEN e IMARPE sobre dónde está la anchoveta y qué especies llegan.", "responsable": "ENFEN e IMARPE", "fuente": "ENFEN, Comunicado N.° 14-2026", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Comunicado_Of_ENFEN%20N%C2%B0%2014-2026_0.pdf", "estado": "verificado"},
+        {"accion": "Aprobar y aplicar un plan de emergencia de pesca y acuicultura (investigación, ordenamiento, comercialización, financiamiento).", "responsable": "PRODUCE", "fuente": "El Peruano, 23-ago-2026 (DS N.° 012-2026-PRODUCE)", "url": "https://elperuano.pe/noticia/303097-gobierno-declara-en-emergencia-por-120-dias-a-pesca-y-acuicultura-ante-el-nino", "estado": "referencial"},
+        {"accion": "Ordenar la pesca para aprovechar especies de oportunidad que traen las aguas cálidas.", "responsable": "PRODUCE, con IMARPE", "fuente": "El Peruano, 23-ago-2026 (DS N.° 012-2026-PRODUCE)", "url": "https://elperuano.pe/noticia/303097-gobierno-declara-en-emergencia-por-120-dias-a-pesca-y-acuicultura-ante-el-nino", "estado": "referencial"}
+      ],
+      "durante": [
+        {"accion": "Bono para pescadores artesanales: dos pagos de S/ 750 (diciembre y febrero).", "responsable": "PRODUCE", "fuente": "El Peruano, 19-nov-2026", "url": "https://elperuano.pe/noticia/309335-gobierno-dara-bonos-de-s-1500-a-pescadores-artesanales-afectados-por-fenomeno-el-nino", "estado": "referencial"},
+        {"accion": "Financiamiento para unos 20,000 trabajadores formales de la pesca industrial.", "responsable": "PRODUCE", "fuente": "El Peruano, 19-nov-2026", "url": "https://elperuano.pe/noticia/309335-gobierno-dara-bonos-de-s-1500-a-pescadores-artesanales-afectados-por-fenomeno-el-nino", "estado": "referencial"},
+        {"accion": "Dar facilidades para pagar multas y para que las plantas adapten su procesamiento.", "responsable": "PRODUCE", "fuente": "El Peruano, 23-ago-2026 (DS N.° 012-2026-PRODUCE)", "url": "https://elperuano.pe/noticia/303097-gobierno-declara-en-emergencia-por-120-dias-a-pesca-y-acuicultura-ante-el-nino", "estado": "referencial"},
+        {"accion": "No abrir temporadas de anchoveta si hay demasiados juveniles, para que el recurso se recupere.", "responsable": "PRODUCE, con IMARPE", "fuente": "Gestión, 1-ene-2024 (lección 2023)", "url": "https://gestion.pe/economia/pesca-fue-el-sector-mas-golpeado-en-el-2023-que-expectativas-hay-para-el-2024-noticia/", "estado": "referencial"}
+      ],
+      "despues": [
+        {"accion": "Promover la venta de productos del mar y el acceso a crédito para reactivar la actividad.", "responsable": "PRODUCE", "fuente": "El Peruano, 23-ago-2026 (DS N.° 012-2026-PRODUCE)", "url": "https://elperuano.pe/noticia/303097-gobierno-declara-en-emergencia-por-120-dias-a-pesca-y-acuicultura-ante-el-nino", "estado": "referencial"},
+        {"accion": "Reabrir la pesca industrial cuando IMARPE confirme la recuperación (PRODUCE la estima hacia mayo de 2027).", "responsable": "PRODUCE e IMARPE", "fuente": "Infomercado", "url": "https://infomercado.pe/anchoveta-repuntaria-en-mayo-de-2027-y-produce-alista-bonos-a-pescadores/", "estado": "referencial"}
+      ],
+      "programas": [
+        {"nombre": "Emergencia en pesca y acuicultura (DS N.° 012-2026-PRODUCE)", "que_hace": "120 días de medidas de respuesta y reactivación.", "cifra": "120 días desde el 23-ago-2026; plan con 6 líneas de acción", "fuente": "El Peruano, 23-ago-2026", "url": "https://elperuano.pe/noticia/303097-gobierno-declara-en-emergencia-por-120-dias-a-pesca-y-acuicultura-ante-el-nino", "estado": "referencial"},
+        {"nombre": "Bono para pescadores artesanales 2026-2027", "que_hace": "Ayuda directa por la caída de ingresos.", "cifra": "S/ 1,500 por pescador (2 × S/ 750) para ~60,000 pescadores registrados", "fuente": "El Peruano, 19-nov-2026", "url": "https://elperuano.pe/noticia/309335-gobierno-dara-bonos-de-s-1500-a-pescadores-artesanales-afectados-por-fenomeno-el-nino", "estado": "referencial"},
+        {"nombre": "Bono del Pescador Artesanal 2023 (referencia)", "que_hace": "Antecedente de El Niño 2023.", "cifra": "S/ 700 a más de 47,500 pescadores (DU N.° 038-2023); antes, más de S/ 16 millones a 32,689 (DU N.° 004-2023)", "fuente": "Andina, 1-ene-2024", "url": "https://andina.pe/agencia/noticia-produce-aprobo-mas-80000-bonos-para-pescadores-artesanales-968774.aspx", "estado": "referencial"},
+        {"nombre": "Maricultura (concha de abanico, etc.)", "que_hace": "Apoyo específico a acuicultores marinos.", "cifra": "sin dato (no se encontró medida ni cifra oficial)", "fuente": "—", "url": "", "estado": "sin_dato"}
+      ]
+    }
+  ],
+  "lecciones": [
+    {"texto": "1997-98: lo que más rinde para reducir daños es cuidar las cuencas y los cauces de los ríos, antes de que llueva.", "fuente": "CAF, El Niño 1997-98, Vol. V Perú, p. 47", "url": "https://dipecholac.net/docs/files/996-publicacion-caf-peru-nino-97-98.pdf", "estado": "verificado"},
+    {"texto": "1997-98: aun gastando el 4 % del gasto público en mitigación, los daños llegaron a US$ 3,500 millones (más de 4.5 % del PBI). Hay que prepararse antes y mejor.", "fuente": "CAF, El Niño 1997-98, Vol. V Perú, cap. III", "url": "https://dipecholac.net/docs/files/996-publicacion-caf-peru-nino-97-98.pdf", "estado": "verificado"},
+    {"texto": "2017: el Niño Costero dejó 162 muertos y cerca de 1.5 millones de afectados. La Reconstrucción con Cambios (S/ 25,655 millones en 2017) puso la prevención en segundo plano: en 2023 el drenaje pluvial iba en 1 % y las soluciones de quebradas en 9 %.", "fuente": "Andina; Gestión, 15-mar-2023; Infobae, 16-mar-2023", "url": "https://gestion.pe/economia/sin-contar-emergencia-actual-reconstruccion-con-cambios-cuesta-casi-s-51000-millones-noticia/", "estado": "referencial"},
+    {"texto": "2023: tras las lluvias del ciclón Yaku, el dengue batió récord en la costa norte (Piura 130 y Lambayeque 115 muertes). El control del zancudo debe empezar antes de las lluvias, no después.", "fuente": "CDC, MMWR 73(4)", "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7304a4.htm", "estado": "verificado"},
+    {"texto": "2023: no se abrió la primera temporada de anchoveta; se dejaron de exportar US$ 1,400 millones y la pesca cayó 17.6 % (proyección BCRP). Los bonos a pescadores llegaron después.", "fuente": "Gestión, 1-ene-2024; Andina, 1-ene-2024", "url": "https://gestion.pe/economia/pesca-fue-el-sector-mas-golpeado-en-el-2023-que-expectativas-hay-para-el-2024-noticia/", "estado": "referencial"},
+    {"texto": "2023-24: El Niño 2023 restó lluvia a la Amazonía y en 2024 vino una vaciante histórica. El Estado no tenía la lista de comunidades nativas afectadas: sin esa lista no se puede llevar ayuda a tiempo.", "fuente": "Defensoría del Pueblo, Informe N.° 227", "url": "https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Informe-defensorial-n.%C2%B0-227-.pdf", "estado": "verificado"}
+  ]
+}
