@@ -66,6 +66,7 @@ if (caja) {
     $("#riesgo-meses").hidden = $("#riesgo-peligros").hidden = est.vista === "dist";
     $("#riesgo-pd").hidden = est.vista !== "dist";
     $("#riesgo-zoom").textContent = est.caja ? "Ver todo el Perú" : "Acercar a la región";
+    $("#riesgo-ley").innerHTML = est.vista === "dist" ? [["bajo", 0], ["medio", 1], ["alto", 2], ["muy alto", 3], ["sin dato / no evaluado", -1]].map(([n, v]) => `<span><i style="background:${COL_D(v)}"></i>${n}</span>`).join("") : M.niveles.map((n, i) => `<span><i style="background:${NIVEL_COL[i]}"></i>${n}</span>`).join("");
     ficha(); if (est.vista === "dist" && DIST) listaDist();
   }
 
@@ -94,7 +95,7 @@ if (caja) {
     const mar = tm ? `<p class="r-dato">Mar frente a la costa${est.mes >= 0 ? ` en ${etMes(M.meses[est.mes])}` : ", pico"}: <b>${est.mes >= 0 ? `${tm.rapido[est.mes] ?? "—"} a ${tm.extra[est.mes] ?? "—"} °C` : `${Math.max(...tm.rapido.filter(Number.isFinite))} a ${Math.max(...tm.extra.filter(Number.isFinite))} °C`}</b> <small>(si se apaga rápido / como 1983-98)</small></p>` : "";
     const d17 = d.danos_2017;
     $("#riesgo-ficha").innerHTML = `${fichaDist}<h3>${esc(d.nombre)}${fd ? " <small>(región)</small>" : ""}</h3>
-      <p class="r-dato">Población: <b>${num(d.poblacion?.valor)}</b> <small>(censo ${d.poblacion?.anio ?? ""})</small>${d17 ? ` · En 2017: <b>${num(d17.damnificados)}</b> damnificados y <b>${num(d17.afectados)}</b> afectados` : ""}${d.exposicion_quebradas ? ` · <b>${num(d.exposicion_quebradas.poblacion)}</b> personas viven junto a quebradas activables` : ""}</p>
+      <p class="r-dato">Población: <b>${num(d.poblacion?.valor)}</b> <small>(censo ${d.poblacion?.anio ?? ""})</small>${d17 ? ` · En 2017: <b>${num(d17.damnificados)}</b> damnificados y <b>${num(d17.afectados)}</b> afectados` : ""}${d.exposicion_quebradas?.poblacion > 0 ? ` · <b>${num(d.exposicion_quebradas.poblacion)}</b> personas viven junto a quebradas activables` : ""}</p>
       ${mar}
       ${activos.length ? activos.map(([id, p]) => `<div class="r-peligro"><p><i style="background:${p.color}"></i><b>${esc(p.nombre)}</b> <small>${esc(p.estado)}</small></p>${barra(id)}${acciones(id)}</div>`).join("") : `<p class="r-dato">Sin una señal clara de El Niño para esta temporada en esta síntesis. Eso no significa que no haya riesgo: revisa los avisos de SENAMHI e INDECI.</p>`}
       ${pesca ? `<div class="r-peligro"><p><i style="background:#14b8a6"></i><b>${esc(pesca.nombre)}</b></p>${planDe(pesca, false)}</div>` : ""}`;
@@ -119,7 +120,7 @@ if (caja) {
     const dep = est.caja ? deps.find((x) => x.id === est.dep) : null;
     const filas = [...DIST.values()].filter((f) => nivelDist(f) === 3 && (!dep || f[3] === dep.id)).sort((a, b) => (b[4] || 0) - (a[4] || 0));
     const total = filas.reduce((s2, f) => s2 + (f[4] || 0), 0);
-    $("#riesgo-lista").innerHTML = `<p class="r-dato"><b>${filas.length}</b> distritos con riesgo <b>muy alto</b> de ${PD[est.pd].nombre.toLowerCase()}${dep ? ` en ${esc(dep.nombre)}` : " en el Perú"}, donde viven <b>${num(total)}</b> personas (2020). Los de más población:</p>
+    $("#riesgo-lista").innerHTML = `<p class="r-dato"><b>${filas.length}</b> distritos con riesgo <b>muy alto</b> de ${PD[est.pd].nombre.replace(/^L/, "l").replace(/^S/, "s").replace(/^H/, "h")}${dep ? ` en ${esc(dep.nombre)}` : " en el Perú"}, donde viven <b>${num(total)}</b> personas (2020). Los de más población:</p>
       <div class="tabla-caja"><table class="tabla-imp"><tr><th>Distrito</th><th>Provincia</th><th>Región</th><th>Población</th><th>Pobreza</th></tr>${filas.slice(0, 15).map((f) => `<tr><td>${esc(f[1])}</td><td>${esc(f[2])}</td><td>${esc(deps.find((x) => x.id === f[3])?.nombre || f[3])}</td><td class="n">${num(f[4])}</td><td class="n">${f[5] != null ? f[5].toLocaleString("es-PE") + " %" : "s/d"}</td></tr>`).join("")}</table></div>`;
   }
   $("#riesgo-vista").onclick = async (e) => { const v = e.target.closest("button")?.dataset.v; if (!v) return; if (v === "dist") await cargarDist(); est.vista = v; if (v === "dep") { $("#riesgo-lista").innerHTML = ""; est.dist = null; } pintar(); };
