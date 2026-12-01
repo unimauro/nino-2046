@@ -132,5 +132,11 @@ if (caja) {
   $("#riesgo-dep").value = est.dep; $("#riesgo-dep").onchange = (e) => { est.dep = e.target.value; est.dist = null; if (est.caja) { est.caja = null; $("#riesgo-zoom").click(); } else pintar(); };
   if (plan?.lecciones?.length) $("#riesgo-lecciones").innerHTML = `<h3>Lecciones de 1998, 2017 y 2023</h3><ul class="linea">${plan.lecciones.map((l) => `<li>${esc(l.texto)}${l.url ? ` <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.fuente || "fuente")}</a>` : ""}</li>`).join("")}</ul>`;
   $("#riesgo-reglas").innerHTML = Object.values(P).map((p) => `<li><b>${esc(p.nombre)}</b> (${esc(p.estado)}): ${esc(p.regla)}</li>`).join("");
+  { // enlaces directos: ?riesgo=distrito&region=LIMA&peligro=sequia
+    const qs = new URLSearchParams(location.search), reg = (qs.get("region") || "").toUpperCase();
+    if (deps.some((x) => x.id === reg)) { est.dep = reg; $("#riesgo-dep").value = reg; }
+    if (PD[qs.get("peligro")]) est.pd = qs.get("peligro");
+    if (qs.get("riesgo") === "distrito") { await cargarDist(); est.vista = "dist"; if (reg) { const d = deps.find((x) => x.id === est.dep); const [a2, b2, c2, d2] = cajaDe(d.poligonos); est.caja = [a2 - 0.2, b2 - 0.2, c2 + 0.2, d2 + 0.2]; } }
+  }
   new ResizeObserver(() => { const r = caja.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2.5); W = r.width; H = r.height; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); pintar(); }).observe(caja);
 }
