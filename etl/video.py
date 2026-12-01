@@ -312,7 +312,9 @@ class Grafico:
             mezcla = tuple(int(FONDO[j] + (c[j] - FONDO[j]) * 0.24) for j in range(3))
             d.rectangle([x0, self.mt * S, max(x1, x0 + 2 * S), (self.h - self.mb) * S], fill=mezcla)
             if eti:
-                texto(d, ((x0 + x1) / 2, (self.mt + 15 * k) * S), eti, F("sans_b", 10.5 * k * S), c, "ms")
+                fe = F("sans_b", 10.5 * k * S)
+                xm = min((x0 + x1) / 2, (self.w - self.mr) * S - d.textlength(eti, font=fe) / 2)
+                texto(d, (xm, (self.mt + 15 * k) * S), eti, fe, c, "ms")
         for v in yticks:
             y = self.Y(v) * S
             d.line([(self.ml * S, y), ((self.w - self.mr) * S, y)], fill=(70, 92, 110) if v == 0 else REJA, width=S)
@@ -724,7 +726,7 @@ def video_planeta(Gl, P, mundo, obs, n34):
     picos[n - 1] = f"{MESN[Gl['meses'][-1][1] - 1].capitalize()} {Gl['meses'][-1][0]} · datos preliminares"
     cuadros = guion(n, 3, picos, intro_s=1.2, final_s=3.5, pausa_s=1.5)
 
-    enc = Codificador(SALIDA / "planeta-1970-2026.mp4", W, H, crf=21)
+    enc = Codificador(SALIDA / "planeta-1970-2026.mp4", W, H, crf=22)
     muestra_t = float(n - 1)
     for t, rot in cuadros:
         fr = base.copy()
@@ -741,7 +743,7 @@ def video_planeta(Gl, P, mundo, obs, n34):
         a, m = Gl["meses"][ix]
         texto(d, (W - 40, 80), f"{MESL[m - 1]} {a}", F("serif_b", 58), BLANCO, "rs")
         vg, v34 = interp(glob, t), interp(n34, t)
-        s1 = f"Océanos {sg(vg)}"
+        s1 = f"Promedio de los océanos {sg(vg)}"
         texto(d, (40, 523), s1, F("sans_b", 22), color_txt(vg))
         x = 40 + d.textlength(s1, font=F("sans_b", 22))
         texto(d, (x + 12, 523), "·", F("sans_b", 22), TENUE)
