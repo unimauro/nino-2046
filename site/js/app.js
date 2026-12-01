@@ -549,7 +549,7 @@ function seccionImpacto() {
   $("#imp-stats").innerHTML =
     t("Niños muy fuertes 2027-2100", `${f1(r.mf)}`, `uno cada ${f1(74 / Math.max(0.1, r.mf))} años (8 de cada 10 futuros: ${r.mf10} a ${r.mf90}) · con el promedio 1950-2025: ${f1(b.mf)}`, 3) +
     t("De impacto alto en el Perú", `${f1(r.alto)}`, `si 2 de cada 3 golpean la costa, como 1983 y 1998 (2015-16 no)`, 2) +
-    t("Pérdida acumulada del Perú", `${fmt(r.alto * IMP.peruPib[0])}–${fmt(r.alto * IMP.peruPib[1])} <small>% del PBI</small>`, `a ${IMP.peruPib[0]}-${IMP.peruPib[1]} % del PBI por golpe, como 1998 y 1983 (CAF)`, 1) +
+    t("Pérdida acumulada del Perú", `${fmt(r.alto * IMP.peruPib[0])}–${fmt(r.alto * IMP.peruPib[1])} <small>% de un PBI anual</small>`, `suma de golpes de ${IMP.peruPib[0]}-${IMP.peruPib[1]} % del PBI de su año, como 1998 y 1983 (CAF), repartida en 74 años · con el promedio: ${fmt(b.alto * IMP.peruPib[0])}–${fmt(b.alto * IMP.peruPib[1])} %`, 1) +
     t("Tiempo reconstruyendo", pct(r.rec.enRec), `de los años 2027-2100, si cada Niño fuerte toma 5 años · con el promedio: ${pct(b.rec.enRec)}`, 0);
   $("#imp-tabla").innerHTML = `<caption>Si cada Niño de impacto alto costara lo mismo que los de 1982-83 y 1997-98 (dólares de 1998, sin ajustar por crecimiento de población ni de infraestructura)</caption>
     <tr><th></th><th>Por golpe</th><th>Total 2027-2100</th></tr>
